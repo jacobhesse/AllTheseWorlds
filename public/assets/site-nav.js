@@ -57,7 +57,7 @@
       ['Solar Slider App', '/846-2/']
     ]}
   ];
-  var EXTRA = [['Blog', '/blog/'], ['About', '/about/'], ['Site map', '/site-map/']];
+  var EXTRA = [['Blog', '/blog/'], ['About', '/about/'], ['Site map', '/site-map/'], ['Cookie settings', '/privacy/#cookies', 'cookies']];
 
   var CSS = [
     ':host{all:initial}',
@@ -143,7 +143,10 @@
       html += '<details data-section="' + esc(g.title) + '"' + (inside ? ' open' : '') + '><summary>' + esc(g.title) + '</summary><ul>' +
         items.map(function (l) { return '<li>' + link(l[0], l[1]) + '</li>'; }).join('') + '</ul></details>';
     });
-    html += '<div class="extra">' + EXTRA.map(function (l) { return link(l[0], l[1]); }).join('') + '</div></nav></div>';
+    html += '<div class="extra">' + EXTRA.map(function (l) {
+      var a = link(l[0], l[1]);
+      return l[2] === 'cookies' ? a.replace('<a ', '<a data-atw-cookie-settings ') : a;
+    }).join('') + '</div></nav></div>';
 
     var host = document.createElement('atw-site-nav');
     var root = host.attachShadow({ mode: 'open' });
@@ -182,6 +185,7 @@
     panel.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a');
       if (!a) return;
+      if (a.hasAttribute('data-atw-cookie-settings')) { close(false); return; }
       var d = a.closest('details');
       track('site_menu_click', {
         link_text: a.textContent.trim(),
