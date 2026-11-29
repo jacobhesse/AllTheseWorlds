@@ -36,6 +36,7 @@
       ['Terraforming Venus', '/terraforming-venus/']
     ]},
     { title: 'Compliance & Infosec', href: '/compliance/', links: [
+      ['SOC 2 Path', '/soc-2/'],
       ['AI Governance', '/ai-governance/'],
       ['AIGP Course (Free)', '/ai-line-of-sight/'],
       ['Throughline AI Governance Kit', '/throughline/'],

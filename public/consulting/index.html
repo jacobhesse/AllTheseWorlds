@@ -33,72 +33,7 @@
   "knowsAbout": ["vCISO", "SOC 2", "ISO 27001", "HIPAA", "AI governance", "NIST AI RMF", "ISO/IEC 42001", "Project management", "Digital transformation"]
 }
 </script>
-<style>
-  .cx{--panel:#1d1330;--panel2:#241842;--line:#3d2f5a;--ink:#f1ecf8;--muted:#c3b9d6;--faint:#9d92b4;--accent:#c4b0ff;--teal:#7ee0cf;
-      color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;
-      max-width:1120px;margin:0 auto;padding:48px 20px 72px;box-sizing:border-box}
-  .cx *{box-sizing:border-box}
-  .cx a{color:var(--accent)}
-  .cx h1,.cx h2,.cx h3{color:var(--ink);letter-spacing:-.01em;margin:0}
-  .cx .eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 14px}
-  .cx .hero h1{font-size:clamp(32px,5vw,54px);line-height:1.08;font-weight:700;max-width:18ch}
-  .cx .lede{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:62ch;margin:18px 0 26px}
-  .cx .ctas{display:flex;flex-wrap:wrap;gap:12px}
-  .cx .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:24px;font-weight:700;font-size:16px;text-decoration:none;border:1px solid var(--line)}
-  .cx .btn.primary{background:linear-gradient(135deg,#8be3d3,#a99bff);color:#140c22;border:0}
-  .cx .btn.ghost{color:var(--ink);background:rgba(255,255,255,.03)}
-  .cx .btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  .cx .creds{margin:30px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(29,19,48,.6);color:var(--muted);font-size:15px}
-  .cx .creds strong{color:var(--ink)}
-  .cx section{margin-top:72px}
-  .cx h2{font-size:clamp(24px,3vw,32px);font-weight:700}
-  .cx .sub{color:var(--muted);margin:10px 0 26px;max-width:66ch}
-  .cx .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:18px}
-  .cx .line{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
-  .cx .line .tag{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
-  .cx .line h3{font-size:22px;margin:8px 0 8px}
-  .cx .line p{color:var(--muted);margin:0 0 16px}
-  .cx .offers{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-  .cx .offers li{border-bottom:1px solid var(--line)}
-  .cx .offers a{display:flex;justify-content:space-between;gap:16px;padding:12px 2px;text-decoration:none;color:var(--ink)}
-  .cx .offers a:hover .name{color:var(--accent)}
-  .cx .offers .price{color:var(--teal);white-space:nowrap;font-weight:600;font-size:15px}
-  .cx .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;counter-reset:step}
-  .cx .step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
-  .cx .step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);color:var(--teal);font-weight:700;margin-bottom:12px}
-  .cx .step h3{font-size:18px;margin-bottom:6px}
-  .cx .step p{color:var(--muted);margin:0}
-  .cx .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
-  .cx .tile{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink)}
-  .cx .tile:hover{border-color:var(--accent)}
-  .cx .tile .k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
-  .cx .tile strong{display:block;font-size:17px;margin:6px 0 4px}
-  .cx .tile span.d{color:var(--muted);font-size:15px}
-  .cx .about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
-  .cx .about p{color:var(--muted);margin:0 0 14px}
-  .cx .credlist{list-style:none;margin:0;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
-  .cx .credlist li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
-  .cx .credlist li:last-child{border-bottom:0}
-  .cx .credlist span{color:var(--faint);font-size:14px;text-align:right}
-  .cx .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start}
-  .cx .contact p{color:var(--muted)}
-  .cx form{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:14px}
-  .cx label{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:var(--ink)}
-  .cx form input,.cx form select,.cx form textarea{width:100%!important;padding:12px 14px!important;border-radius:10px!important;border:1px solid #5a4a80!important;
-      background:#120b20!important;color:var(--ink)!important;font-family:inherit!important;font-size:16px!important;line-height:1.4!important;box-shadow:none!important;min-height:48px}
-  .cx form select{-webkit-appearance:none;appearance:none;padding-right:40px!important;
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23c4b0ff' stroke-width='2'/%3E%3C/svg%3E")!important;
-      background-repeat:no-repeat!important;background-position:right 14px center!important}
-  .cx form textarea{min-height:130px}
-  .cx form ::placeholder{color:#8f84a8!important;opacity:1}
-  .cx form input:focus,.cx form select:focus,.cx form textarea:focus{outline:2px solid var(--accent)!important;outline-offset:1px;border-color:var(--accent)!important}
-  .cx .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .cx form button[type=submit]{height:48px!important;border:0!important;border-radius:24px!important;background:linear-gradient(135deg,#8be3d3,#a99bff)!important;
-      color:#140c22!important;font-family:inherit!important;font-weight:700!important;font-size:16px!important;cursor:pointer;padding:0 22px!important}
-  .cx form button[type=submit]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  .cx .note{font-size:14px;color:var(--faint);margin:0}
-  @media (max-width:760px){.cx .about,.cx .contact,.cx .row2{grid-template-columns:1fr}.cx{padding-top:32px}.cx section{margin-top:56px}}
-</style>
+<link rel="stylesheet" href="/assets/consulting.css">
 </head>
 <body>
 <a class="skip-link screen-reader-text" href="#wp--skip-link--target">Skip to content</a>
@@ -117,6 +52,7 @@
       <a class="btn primary" href="#contact">Start a conversation</a>
       <a class="btn ghost" href="#services">See the ways to work together</a>
     </div>
+    <p class="capacity">Taking on three new clients in the first quarter of 2027</p>
     <p class="creds"><strong>Jacob Hesse</strong> · CISM · ISO 27001 Lead Implementer · PMP · MBA, MPM · Twenty years running delivery, operations and security governance for services and software companies.</p>
   </header>
 
@@ -140,12 +76,13 @@
         <h3>SOC 2, ISO 27001 and HIPAA</h3>
         <p>Fixed-fee sprints that turn a looming audit or customer requirement into scope, policies, controls and evidence your team can keep running after the engagement ends.</p>
         <ul class="offers">
-          <li><a href="/soc-2-kickstarter/"><span class="name">SOC 2 Kickstart Sprint</span><span class="price">from $4,900</span></a></li>
-          <li><a href="/soc-2-readiness-sprint-for-saas-teams/"><span class="name">SOC 2 Readiness Sprint for SaaS teams</span><span class="price">$5,000–$12,000</span></a></li>
-          <li><a href="/soc-2-six-week-sprint/"><span class="name">SOC 2 six-week program</span><span class="price">$15,000</span></a></li>
+          <li><a href="/soc-2-kickstarter/"><span class="name">SOC 2 step 1: Kickstart Sprint</span><span class="price">from $4,900</span></a></li>
+          <li><a href="/soc-2-six-week-sprint/"><span class="name">SOC 2 step 2: Readiness Program</span><span class="price">$15,000</span></a></li>
+          <li><a href="/soc-2/#path"><span class="name">SOC 2 step 3: Fractional Compliance Lead</span><span class="price">from $3,500/mo</span></a></li>
           <li><a href="/iso-27001-readiness/"><span class="name">ISO 27001:2022 readiness</span><span class="price">Scoped to you</span></a></li>
           <li><a href="/hipaa-kit/"><span class="name">HIPAA Compliance Starter Kit + implementation help</span><span class="price">Free kit</span></a></li>
         </ul>
+        <a href="/soc-2/" style="margin-top:14px;font-weight:700;text-decoration:none">Compare the SOC 2 path →</a>
       </article>
 
       <article class="line">
@@ -201,6 +138,7 @@
     <div class="about">
       <div>
         <p style="margin-top:18px">I’m Jacob Hesse, founder of All These Worlds Are Yours, LLC. I’ve spent twenty years running delivery, operations and security governance for services and software companies, including eDiscovery and legal-tech SaaS, often with teams split between the United States and India.</p>
+        <p>I also teach operations management, project management, business and digital transformation, so I’m used to explaining complex work in plain language to people who need to act on it.</p>
         <p>I bring a project manager’s discipline to security and compliance: a clear scope, named owners, steady progress, and evidence you can put in front of an auditor or a customer. You work with me directly, not a rotating bench.</p>
       </div>
       <ul class="credlist" aria-label="Credentials">
@@ -213,9 +151,22 @@
     </div>
   </section>
 
+  <section id="teaching" aria-labelledby="teaching-h">
+    <h2 id="teaching-h">Teaching and speaking</h2>
+    <p class="sub">I teach these subjects and am glad to lead a guest lecture, a workshop for your team, or a conference talk on any of them.</p>
+    <ul class="topics">
+      <li><a href="/intro-to-operations-management/">Operations management</a></li>
+      <li><a href="/project-management-3/">Project management</a></li>
+      <li><a href="/introduction-to-business-management/">Introduction to business</a></li>
+      <li><a href="/digital-transformation-home/">Digital transformation</a></li>
+      <li><a href="/managing-international-projects-in-security/">Managing multi-shore teams</a></li>
+    </ul>
+    <div class="ctas"><a class="btn ghost" href="mailto:jacob.hesse@alltheseworlds.us?subject=Teaching%20or%20speaking%20inquiry">Ask about teaching or speaking</a></div>
+  </section>
+
   <section id="more" aria-labelledby="more-h">
     <h2 id="more-h">Beyond consulting</h2>
-    <p class="sub">All These Worlds is also where I teach, build and explore. If one of these sparks an idea for teaching, speaking or a collaboration, get in touch about that too.</p>
+    <p class="sub">All These Worlds is also where I build and explore. If one of these sparks an idea for a collaboration, get in touch about that too.</p>
     <div class="tiles">
       <a class="tile" href="/courses/"><span class="k">Courses</span><strong>Aerospace engineering</strong><span class="d">Free, self-paced university-level courses in calculus, chemistry, physics and aerospace.</span></a>
       <a class="tile" href="/space/"><span class="k">Space</span><strong>Space and astronomy</strong><span class="d">Mars transfers, nearby stars, exoplanets, solar physics and spaceflight.</span></a>
