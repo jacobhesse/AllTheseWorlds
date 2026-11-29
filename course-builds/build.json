@@ -1,0 +1,126 @@
+{
+  "courses": {
+    "math151": {
+      "code": "MATH 151",
+      "title": "Calculus I",
+      "source": {
+        "url": "https://claude.ai/artifact/MmsQUrpYF3TJMmBitJH64y",
+        "version": "1790889800-6461",
+        "exported_at": "2026-11-28"
+      },
+      "packaged_at": "2026-11-28T04:38:36+00:00",
+      "files": {
+        "index.html": {
+          "bytes": 1415689,
+          "sha256": "eca76996e0da81ef59a9b06719d8b2d06a72743ab7023b534d1bdbfc20e08a0c"
+        },
+        "katex.css": {
+          "bytes": 368013,
+          "sha256": "5699d1aaee22c6bcda5728704d39c21e4383618568579fad0aaa81d6d685f336"
+        },
+        "mathplot.js": {
+          "bytes": 12134,
+          "sha256": "562cd6a094e036e404de45ed303df90325b07c9e9fd4de22d2324dd925d435e4"
+        },
+        "mathui.js": {
+          "bytes": 2849,
+          "sha256": "c55e522f81bcfaa5cc56469545157e393c36703a914245e7bde3a53a2b08387c"
+        },
+        "mathx.js": {
+          "bytes": 23321,
+          "sha256": "1d58f7d426f218e484b09ca8837b94757eb9aea8a6c37b06923b98a0a42a9477"
+        }
+      }
+    },
+    "chem121": {
+      "code": "CHEM 121",
+      "title": "Chemistry for Engineers",
+      "source": {
+        "url": "https://claude.ai/artifact/3EaaaGQG95bunLgZ21r25b",
+        "version": "1790368622-8d71",
+        "exported_at": "2026-11-28"
+      },
+      "packaged_at": "2026-11-28T04:38:36+00:00",
+      "files": {
+        "index.html": {
+          "bytes": 1070199,
+          "sha256": "f16ba4da1eb172bb14ac5b3faaa23431ba877a411cada91893dd0d68a23ede24"
+        }
+      }
+    },
+    "phys171": {
+      "code": "PHYS 171",
+      "title": "Physics I: Mechanics",
+      "source": {
+        "url": "https://claude.ai/artifact/UFc2WcuX35rXb48Ty7kgGp",
+        "version": "1795840227-7e1c",
+        "exported_at": "2026-11-28"
+      },
+      "packaged_at": "2026-11-28T04:38:36+00:00",
+      "files": {
+        "index.html": {
+          "bytes": 1838181,
+          "sha256": "64220c1d314d29bbe1b369d535fa6bed4054a69b25c363ca400e84013186a218"
+        },
+        "katex.css": {
+          "bytes": 368013,
+          "sha256": "5699d1aaee22c6bcda5728704d39c21e4383618568579fad0aaa81d6d685f336"
+        },
+        "mathplot.js": {
+          "bytes": 12134,
+          "sha256": "562cd6a094e036e404de45ed303df90325b07c9e9fd4de22d2324dd925d435e4"
+        },
+        "mathui.js": {
+          "bytes": 2849,
+          "sha256": "c55e522f81bcfaa5cc56469545157e393c36703a914245e7bde3a53a2b08387c"
+        },
+        "mathx.js": {
+          "bytes": 26184,
+          "sha256": "b43c5d85bcaa820ebf80f95be3eb244875bfe0e0364df198f2b22cb95f6f37ba"
+        },
+        "mech.js": {
+          "bytes": 155631,
+          "sha256": "327264ad3f4136953ed517672aa78b29cd6bfdffe2e0fe9fbf6a64fc0dd33318"
+        }
+      }
+    },
+    "ae100": {
+      "code": "AE 100",
+      "title": "Introduction to Aerospace Engineering",
+      "source": {
+        "url": "https://claude.ai/artifact/Nzm7Jr96ZJhcw85Kp7UC4y",
+        "version": "1791741122-3d5d",
+        "exported_at": "2026-11-28"
+      },
+      "packaged_at": "2026-11-28T04:38:37+00:00",
+      "files": {
+        "index.html": {
+          "bytes": 1013046,
+          "sha256": "3745e124821829f5353cc0020513eba24a36a69548e1f0656158e0e353f6473a"
+        },
+        "katex.css": {
+          "bytes": 368013,
+          "sha256": "5699d1aaee22c6bcda5728704d39c21e4383618568579fad0aaa81d6d685f336"
+        },
+        "mathplot.js": {
+          "bytes": 12134,
+          "sha256": "562cd6a094e036e404de45ed303df90325b07c9e9fd4de22d2324dd925d435e4"
+        },
+        "mathui.js": {
+          "bytes": 2849,
+          "sha256": "c55e522f81bcfaa5cc56469545157e393c36703a914245e7bde3a53a2b08387c"
+        },
+        "mathx.js": {
+          "bytes": 23321,
+          "sha256": "1d58f7d426f218e484b09ca8837b94757eb9aea8a6c37b06923b98a0a42a9477"
+        },
+        "vehicle.js": {
+          "bytes": 125183,
+          "sha256": "ae96d8cc667b1078073774258cace90a577c81bbef3bcc3f9d0b288f7faac7b4"
+        }
+      }
+    }
+  },
+  "site": "alltheseworlds.us",
+  "built_at": "2026-11-28T04:38:37+00:00"
+}
