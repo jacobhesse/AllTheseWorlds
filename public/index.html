@@ -243,23 +243,6 @@
     /* Simple client-side filtering */
     .hidden{ display: none !important; }
   </style>
-
-  <script>
-    // Simple client-side search: filters cards by title + description keywords
-    function filterCards(q){
-      q = (q || "").trim().toLowerCase();
-      const cards = document.querySelectorAll("[data-card]");
-      cards.forEach(card => {
-        const hay = (card.getAttribute("data-keywords") || "").toLowerCase();
-        card.classList.toggle("hidden", q && !hay.includes(q));
-      });
-    }
-    window.addEventListener("DOMContentLoaded", () => {
-      const input = document.getElementById("cardSearch");
-      if(!input) return;
-      input.addEventListener("input", (e) => filterCards(e.target.value));
-    });
-  </script>
 <link rel="canonical" href="https://alltheseworlds.us/" />
 <meta property="og:url" content="https://alltheseworlds.us/" />
 </head>
@@ -276,19 +259,12 @@
       <div class="brand">
         <div>
           <h1>All These Worlds Are Yours</h1>
-          <p>Pick a section to explore. .</p>
+          <p>Pick a section to explore.</p>
         </div>
 
         
       </div>
     </header>
-
-    <div class="hero">
-      <div class="search" role="search" aria-label="Search site sections">
-        <input id="cardSearch" type="search" placeholder="Search cards (e.g., security, space, project)..." autocomplete="off" />
-        <a class="btn" href="/site-map/" aria-label="Site map">Site Map</a>
-      </div>
-    </div>
 
     <main>
       <div class="section-title">Featured</div>
