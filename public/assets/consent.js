@@ -12,7 +12,11 @@
    reached, a Europe/* time zone is treated as needing consent.
    Testing aid: add ?consent-region=DE (or any country code) to a URL to simulate a country.
 
-   Any element with data-atw-cookie-settings opens the banner; so does window.atwConsent.open(). */
+   Any element with data-atw-cookie-settings opens the banner; so does window.atwConsent.open().
+
+   Lead tracking: every Formspree form submission and every email-link click is sent to
+   Google Analytics as a "generate_lead" event (lead_type: form | email, lead_detail: the
+   form ID or email subject). Like all analytics, nothing is sent unless analytics is on. */
 (function () {
   'use strict';
   if (window.atwConsent) return;
@@ -155,6 +159,41 @@
       }
     }
   });
+
+  /* ---------- lead tracking ---------- */
+  function trackLead(type, detail) {
+    if (!loaded) return; // analytics off: send nothing, queue nothing
+    try { gtag('event', 'generate_lead', { lead_type: type, lead_detail: detail || '', page_path: location.pathname }); } catch (e) {}
+  }
+  // Cloudflare rewrites email links to /cdn-cgi/l/email-protection#<hex>; decode to read the subject.
+  function decodeCfEmail(hex) {
+    try {
+      var key = parseInt(hex.substr(0, 2), 16), out = '';
+      for (var i = 2; i < hex.length; i += 2) out += String.fromCharCode(parseInt(hex.substr(i, 2), 16) ^ key);
+      return decodeURIComponent(escape(out));
+    } catch (e) { return ''; }
+  }
+  function emailSubject(href) {
+    var m = /email-protection#([0-9a-f]+)/i.exec(href);
+    var addr = m ? decodeCfEmail(m[1]) : href.replace(/^mailto:/i, '');
+    var sm = /[?&]subject=([^&]*)/i.exec(addr);
+    try { return sm ? decodeURIComponent(sm[1]) : 'email link'; } catch (e) { return 'email link'; }
+  }
+  document.addEventListener('submit', function (e) {
+    var f = e.target, action = (f && f.getAttribute && f.getAttribute('action')) || '';
+    if (/formspree\.io\/f\//.test(action)) trackLead('form', action.split('/').pop());
+  }, true);
+  document.addEventListener('click', function (e) {
+    var path = e.composedPath ? e.composedPath() : [e.target];
+    for (var i = 0; i < path.length; i++) {
+      var a = path[i];
+      if (a && a.tagName === 'A') {
+        var href = a.getAttribute('href') || '';
+        if (/^mailto:/i.test(href) || href.indexOf('/cdn-cgi/l/email-protection') !== -1) trackLead('email', emailSubject(href));
+        return;
+      }
+    }
+  }, true);
 
   /* ---------- start ---------- */
   var choice = getChoice();

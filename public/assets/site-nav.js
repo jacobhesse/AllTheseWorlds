@@ -38,8 +38,8 @@
     { title: 'Compliance & Infosec', href: '/compliance/', links: [
       ['AI Governance', '/ai-governance/'],
       ['AIGP Course (Free)', '/ai-line-of-sight/'],
-      ['Throughline Starter', '/839-2/'],
-      ['Throughline Assessment', '/842-2/'],
+      ['Throughline AI Governance Kit', '/throughline/'],
+      ['AI Governance Scorecard', '/ai-governance-scorecard/'],
       ['Email Retention', '/how-long-will-they-keep-my-emails/'],
       ['Cyber Roles and AI', '/cybersecurity-roles-and-ai/']
     ]},
@@ -54,7 +54,7 @@
       ['AE 100 Intro to Aerospace Engineering', '/courses/ae100/']
     ]},
     { title: 'Marketplace', links: [
-      ['Solar Slider App', '/846-2/']
+      ['Solar Sizer', '/solar-sizer/']
     ]}
   ];
   var EXTRA = [['Blog', '/blog/'], ['About', '/about/'], ['Site map', '/site-map/'], ['Cookie settings', '/privacy/#cookies', 'cookies']];
@@ -83,6 +83,9 @@
     '.x{background:none;border:0;color:var(--muted);width:34px;height:34px;border-radius:8px;cursor:pointer;font:inherit;display:grid;place-items:center}',
     '.x:hover{background:var(--bg2);color:var(--ink)}',
     '.x svg{width:18px;height:18px}',
+    '.cta{display:block;margin:6px 12px 8px;padding:11px 14px;border-radius:10px;background:linear-gradient(135deg,#8be3d3,#a99bff);color:#140c22;font-weight:700;text-decoration:none;text-align:center}',
+    '.cta:hover{filter:brightness(1.05)}',
+    '.cta:focus-visible{outline:2px solid var(--accent);outline-offset:2px}',
     'details{border-bottom:1px solid var(--line)}',
     'summary{list-style:none;cursor:pointer;padding:11px 18px;font-weight:600;display:flex;justify-content:space-between;align-items:center}',
     'summary::-webkit-details-marker{display:none}',
@@ -117,11 +120,19 @@
     '.open:hover{background:#2a1d44}',
     '.brand:focus-visible,.open:focus-visible{outline:2px solid #c4b0ff;outline-offset:2px}',
     '.open svg{width:18px;height:18px}',
+    '.right{display:flex;align-items:center;gap:10px}',
+    '.work{display:flex;align-items:center;height:36px;padding:0 16px;border-radius:18px;background:linear-gradient(135deg,#8be3d3,#a99bff);color:#140c22;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}',
+    '.work:hover{filter:brightness(1.05)}',
+    '.work:focus-visible{outline:2px solid #c4b0ff;outline-offset:2px}',
+    '@media (max-width:480px){.work{display:none}}',
     '@media print{.top{display:none}}'
   ].join('\n');
 
   function track(name, params) {
-    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
+    try {
+      var st = window.atwConsent && window.atwConsent.status();
+      if ((st === 'granted' || st === 'default-on') && typeof window.gtag === 'function') window.gtag('event', name, params || {});
+    } catch (e) {}
   }
 
   function norm(p) { p = (p || '/').split(/[?#]/)[0]; return p.charAt(p.length - 1) === '/' ? p : p + '/'; }
@@ -136,7 +147,8 @@
       '<button class="btn" type="button" aria-expanded="false" aria-controls="atw-panel">' + ICON_MENU + '<span>Menu</span></button>' +
       '<nav class="panel" id="atw-panel" aria-label="Site menu" hidden>' +
       '<div class="head">' + link('All These Worlds', '/').replace('<a ', '<a class="home" ') +
-      '<button class="x" type="button" aria-label="Close menu">' + ICON_X + '</button></div>';
+      '<button class="x" type="button" aria-label="Close menu">' + ICON_X + '</button></div>' +
+      link('Work with me →', '/consulting/').replace('<a ', '<a class="cta" ');
     MENU.forEach(function (g) {
       var items = (g.href ? [['Overview', g.href]] : []).concat(g.links);
       var inside = items.some(function (l) { return norm(l[1]) === here; });
@@ -190,7 +202,7 @@
       track('site_menu_click', {
         link_text: a.textContent.trim(),
         link_url: a.getAttribute('href'),
-        menu_section: d ? d.getAttribute('data-section') : (a.classList.contains('home') ? 'Home' : 'Footer links')
+        menu_section: d ? d.getAttribute('data-section') : (a.classList.contains('home') ? 'Home' : a.classList.contains('cta') ? 'Consulting CTA' : 'Footer links')
       });
     });
 
@@ -200,9 +212,13 @@
       var troot = topHost.attachShadow({ mode: 'open' });
       troot.innerHTML = '<style>' + TOP_CSS + '</style><div class="top" role="banner">' +
         '<a class="brand" href="/">All These Worlds</a>' +
-        '<button class="open" type="button" aria-expanded="false" aria-controls="atw-panel">' + ICON_MENU + '<span>Menu</span></button></div>';
+        '<div class="right"><a class="work" href="/consulting/">Work with me</a>' +
+        '<button class="open" type="button" aria-expanded="false" aria-controls="atw-panel">' + ICON_MENU + '<span>Menu</span></button></div></div>';
       topBtn = troot.querySelector('.open');
       topBtn.addEventListener('click', function () { isOpen() ? close(true) : open('topbar'); });
+      troot.querySelector('.work').addEventListener('click', function () {
+        track('site_menu_click', { link_text: 'Work with me', link_url: '/consulting/', menu_section: 'Top strip' });
+      });
       troot.querySelector('.brand').addEventListener('click', function () {
         track('site_menu_click', { link_text: 'All These Worlds', link_url: '/', menu_section: 'Top strip' });
       });
