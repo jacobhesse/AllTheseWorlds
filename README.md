@@ -12,7 +12,8 @@ public/               ← the website (this is what gets deployed)
   wp-content/uploads/ ← images & downloads (same paths as WordPress)
   _redirects          ← old/broken URLs → new ones (Cloudflare Pages format)
   sitemap.xml, robots.txt, 404.html
-partials/header.html  ← the Stargazer nav bar (edit the menu HERE)
+public/assets/site-nav.js ← the floating site menu (edit the menu links HERE, then upload)
+partials/header.html  ← placeholder for the top strip (drawn by site-nav.js); old top bar saved in partials/header-old-topbar.html
 partials/footer.html  ← the site footer
 tools/apply_partials.py   ← copies the header/footer into every page after you edit them
 tools/import_theme.py     ← one-time: captured theme CSS/header/footer from WordPress (already run)
@@ -29,7 +30,8 @@ wp-export/            ← raw JSON pulled from the WordPress API (backup of the 
 
 - **Edit a page:** open `public/<slug>/index.html`. Each page is a self-contained HTML file with its own `<style>`, the same HTML you pasted into WordPress.
 - **Add a page:** copy an existing folder, rename it, and edit what's between the header and footer. Keep the `theme.css` link and the `<!-- site-header -->` / `<!-- site-footer -->` markers.
-- **Change the menu or footer:** edit `partials/header.html` or `partials/footer.html`, then run `python3 tools/apply_partials.py` to update every page.
+- **Change the menu:** edit the `MENU` list at the top of `public/assets/site-nav.js`. No page needs touching.
+- **Change the footer:** edit `partials/footer.html`, then run `python3 tools/apply_partials.py` to update every page (it also adds the analytics and menu tags to any new page).
 - **Add a blog post:** copy `public/stellar-classification/`, edit it, then add an entry to `public/blog/index.html`, `sitemap.xml` and `site-map/index.html`.
 - Claude Code works well here: ask it things like "add a new Space page about pulsars styled like stellar-classes".
 
