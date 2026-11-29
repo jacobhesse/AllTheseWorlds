@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Copy partials/header.html and partials/footer.html into every page in public/.
+Copy partials/header.html, partials/footer.html and partials/analytics.html
+(the Google Analytics tag, placed right after <head>) into every page in public/.
 
 Edit the menu or footer in partials/, then run:
     python3 tools/apply_partials.py
@@ -15,10 +16,12 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def main():
     parts = {name: (ROOT / "partials" / f"{name}.html").read_text().strip()
-             for name in ("header", "footer")}
+             for name in ("header", "footer", "analytics")}
     changed = 0
     for page in sorted((ROOT / "public").rglob("*.html")):
         s = original = page.read_text(encoding="utf-8")
+        if "<!-- site-analytics -->" not in s:
+            s = s.replace("<head>", "<head>\n<!-- site-analytics -->\n\n<!-- /site-analytics -->", 1)
         for name, markup in parts.items():
             s = re.sub(rf"(<!-- site-{name} -->\n).*?(\n<!-- /site-{name} -->)",
                        lambda m: m.group(1) + markup + m.group(2), s, flags=re.S)
