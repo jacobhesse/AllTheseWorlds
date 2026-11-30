@@ -15,400 +15,29 @@
   <title>Phases of Project Management</title>
 <meta name="description" content="The five phases of project management (initiation, planning, execution, monitoring and closure) explained with practical guidance for any methodology." />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <style>
-    :root {
-      --bg-deep: #020314;
-      --bg-card: #0b1020;
-      --bg-card-soft: #101630;
-      --accent-mint: #00f5a0;
-      --accent-cyan: #00d9f5;
-      --accent-soft: rgba(0, 245, 160, 0.08);
-      --text-main: #e6f0ff;
-      --text-muted: #9aa3c2;
-      --border-subtle: rgba(255, 255, 255, 0.06);
-      --shadow-soft: 0 22px 45px rgba(0, 0, 0, 0.75);
-      --radius-xl: 1.5rem;
-      --radius-lg: 1rem;
-      --radius-pill: 999px;
-      --transition-fast: 180ms ease-out;
-      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
-        "Segoe UI", sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: var(--font-sans);
-      color: var(--text-main);
-      background:
-        radial-gradient(circle at top, #0c1638 0, transparent 55%),
-        radial-gradient(circle at bottom right, #07101f 0, transparent 55%),
-        radial-gradient(circle at bottom left, #05101a 0, transparent 55%),
-        linear-gradient(145deg, #020307 0%, #020314 60%, #01010a 100%);
-      display: flex;
-      align-items: stretch;
-      justify-content: center;
-      padding: 3rem 1.5rem;
-    }
-
-    .page-wrapper {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
-    .hero {
-      background: radial-gradient(circle at top left, rgba(0, 245, 160, 0.06), transparent 60%),
-        radial-gradient(circle at top right, rgba(0, 217, 245, 0.08), transparent 60%),
-        linear-gradient(135deg, rgba(8, 14, 36, 0.98), rgba(5, 9, 25, 0.98));
-      border-radius: 2rem;
-      padding: 2.5rem 2.25rem 2.25rem;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      box-shadow: var(--shadow-soft);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: -40%;
-      background:
-        radial-gradient(circle at 10% 0%, rgba(0, 245, 160, 0.1), transparent 55%),
-        radial-gradient(circle at 90% 0%, rgba(0, 217, 245, 0.16), transparent 55%);
-      opacity: 0.4;
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 1;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.25rem 0.9rem;
-      border-radius: var(--radius-pill);
-      background: rgba(2, 6, 23, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.4);
-      color: var(--accent-cyan);
-      font-size: 0.76rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin-bottom: 0.9rem;
-    }
-
-    .eyebrow-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: radial-gradient(circle at 30% 30%, #ffffff, #00d9f5);
-    }
-
-    h1 {
-      font-size: clamp(2rem, 3vw, 2.6rem);
-      margin: 0 0 0.75rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .hero-highlight {
-      background: linear-gradient(120deg, var(--accent-mint), var(--accent-cyan));
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-
-    .hero-subtitle {
-      max-width: 640px;
-      color: var(--text-muted);
-      font-size: 0.98rem;
-      line-height: 1.6;
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-top: 1.5rem;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .hero-meta span {
-      padding: 0.35rem 0.9rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(148, 163, 184, 0.5);
-      background: rgba(15, 23, 42, 0.8);
-      backdrop-filter: blur(10px);
-    }
-
-    /* Main layout */
-
-    .content-grid {
-      margin-top: 2rem;
-      display: grid;
-      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.4fr);
-      gap: 1.75rem;
-    }
-
-    @media (max-width: 900px) {
-      body {
-        padding: 2.25rem 1rem;
-      }
-      .hero {
-        padding: 2rem 1.5rem 1.8rem;
-        border-radius: 1.5rem;
-      }
-      .content-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    /* Phase cards */
-
-    .phase-card {
-      background: radial-gradient(circle at top left, rgba(0, 245, 160, 0.08), transparent 60%),
-        radial-gradient(circle at bottom right, rgba(15, 23, 42, 0.95), #050818);
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--border-subtle);
-      padding: 1.6rem 1.55rem;
-      margin-bottom: 1.2rem;
-      position: relative;
-      overflow: hidden;
-      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
-    }
-
-    .phase-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at top right, rgba(0, 217, 245, 0.16), transparent 60%);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity var(--transition-fast);
-    }
-
-    .phase-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 26px 50px rgba(0, 0, 0, 0.85);
-      border-color: rgba(148, 163, 184, 0.6);
-    }
-
-    .phase-card:hover::after {
-      opacity: 1;
-    }
-
-    .phase-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.8rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent-mint);
-      margin-bottom: 0.25rem;
-    }
-
-    .phase-index {
-      width: 1.6rem;
-      height: 1.6rem;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.6);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      color: var(--accent-cyan);
-      background: radial-gradient(circle at 30% 30%, rgba(248, 250, 252, 0.15), rgba(15, 23, 42, 0.95));
-    }
-
-    .phase-card h2 {
-      font-size: 1.1rem;
-      margin: 0 0 0.35rem;
-    }
-
-    .phase-tagline {
-      font-size: 0.9rem;
-      color: var(--accent-cyan);
-      margin-bottom: 0.6rem;
-    }
-
-    .phase-text {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-      margin: 0.4rem 0 0.6rem;
-    }
-
-    .phase-keyline {
-      font-size: 0.86rem;
-      color: var(--text-main);
-      margin-top: 0.35rem;
-    }
-
-    .phase-keyline strong {
-      color: var(--accent-mint);
-      font-weight: 600;
-    }
-
-    /* Timeline strip */
-
-    .timeline {
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(10, 16, 35, 0.98));
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--border-subtle);
-      padding: 1.4rem 1.25rem 1.3rem;
-      margin-top: 0.4rem;
-    }
-
-    .timeline-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .timeline-title {
-      font-size: 0.95rem;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--text-muted);
-    }
-
-    .timeline-chip {
-      font-size: 0.75rem;
-      padding: 0.25rem 0.8rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(148, 163, 184, 0.5);
-      color: var(--accent-cyan);
-      background: rgba(15, 23, 42, 0.9);
-    }
-
-    .timeline-row {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 0.4rem;
-      font-size: 0.76rem;
-    }
-
-    .timeline-step {
-      position: relative;
-      padding: 0.5rem 0.45rem 0.45rem;
-      border-radius: 0.9rem;
-      border: 1px solid rgba(148, 163, 184, 0.45);
-      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.92));
-      text-align: left;
-      line-height: 1.4;
-    }
-
-    .timeline-step span {
-      display: block;
-    }
-
-    .step-label {
-      font-size: 0.67rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(148, 163, 184, 0.9);
-      margin-bottom: 0.1rem;
-    }
-
-    .step-name {
-      font-size: 0.8rem;
-      color: var(--text-main);
-    }
-
-    .step-focus {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      margin-top: 0.15rem;
-    }
-
-    @media (max-width: 800px) {
-      .timeline-row {
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      }
-    }
-
-    /* Sidebar */
-
-    .sidebar-card {
-      background: linear-gradient(155deg, rgba(15, 23, 42, 0.98), rgba(2, 6, 23, 0.98));
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--border-subtle);
-      padding: 1.5rem 1.4rem;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .sidebar-title {
-      font-size: 0.96rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 0.6rem;
-    }
-
-    .sidebar-heading {
-      font-size: 1.05rem;
-      margin: 0 0 0.55rem;
-    }
-
-    .sidebar-text {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin-bottom: 0.85rem;
-    }
-
-    .sidebar-pill-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 0.9rem;
-    }
-
-    .sidebar-pill {
-      font-size: 0.78rem;
-      padding: 0.25rem 0.75rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(148, 163, 184, 0.65);
-      background: rgba(15, 23, 42, 0.9);
-      color: var(--accent-mint);
-      white-space: nowrap;
-    }
-
-    .sidebar-note {
-      border-radius: var(--radius-lg);
-      background: radial-gradient(circle at top left, var(--accent-soft), rgba(15, 23, 42, 0.98));
-      border: 1px solid rgba(148, 163, 184, 0.6);
-      padding: 0.9rem 0.9rem;
-      font-size: 0.83rem;
-      color: var(--text-main);
-      line-height: 1.6;
-    }
-
-    .sidebar-note strong {
-      color: var(--accent-cyan);
-      font-weight: 600;
-    }
-
-    a {
-      color: var(--accent-cyan);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-  </style>
 <link rel="canonical" href="https://alltheseworlds.us/phases-of-project-management/" />
+
+<link rel="stylesheet" href="/assets/atw.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The Five Phases of Project Management",
+  "description": "Modern projects live at the intersection of strategy, technology, and people. The classic five-phase project lifecycle gives you a shared language and a repeatable structure so work can move from idea to impact without chaos.",
+  "url": "https://alltheseworlds.us/phases-of-project-management/",
+  "author": {
+    "@type": "Person",
+    "name": "Jacob Hesse",
+    "url": "https://alltheseworlds.us/consulting/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "All These Worlds Are Yours, LLC",
+    "url": "https://alltheseworlds.us/"
+  },
+  "articleSection": "Project Management"
+}
+</script>
 </head>
 <body>
 <a class="skip-link screen-reader-text" href="#wp--skip-link--target">Skip to content</a>
@@ -416,232 +45,109 @@
 <!-- site-header -->
 <div data-atw-topbar style="height:52px"></div>
 <!-- /site-header -->
-<div class="entry-content alignfull wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained">
-<main class="page-wrapper">
-    <section class="hero">
-      <div class="hero-inner">
-        <div class="eyebrow">
-          <span class="eyebrow-dot"></span>
-          <span>Project Management Fundamentals</span>
-        </div>
-        <h1>
-          The Five Phases of <span class="hero-highlight">Project Management</span>
-        </h1>
-        <p class="hero-subtitle">
-          Modern projects live at the intersection of strategy, technology, and people.
-          The classic five-phase project lifecycle gives you a shared language and
-          a repeatable structure so work can move from idea to impact without chaos.
-        </p>
-        <div class="hero-meta">
-          <span>Works for any industry or methodology</span>
-          <span>Align teams, expectations, and outcomes</span>
-          <span>Bridge the gap between vision and delivery</span>
-        </div>
+<main class="atw article" id="wp--skip-link--target">
+
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/project-management-3/">Project Management</a></nav>
+
+  <header class="art-head">
+    <svg class="icon lg" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-build"/></svg>
+    <div>
+      <span class="eyebrow">Project management · Guide</span>
+      <h1>The Five Phases of Project Management</h1>
+      <p class="dek">Modern projects live at the intersection of strategy, technology, and people. The classic five-phase project lifecycle gives you a shared language and a repeatable structure so work can move from idea to impact without chaos.</p>
+      <div class="byline"><span>By <strong>Jacob Hesse</strong>, CISM, PMP</span><span class="dot" aria-hidden="true"></span><span>3 min read</span></div>
+    </div>
+  </header>
+
+  <div class="art-body">
+    <article class="prose">
+<p>Works for any industry or methodology Align teams, expectations, and outcomes Bridge the gap between vision and delivery</p>
+<img src="/wp-content/uploads/2026/04/Phases-of-project-management-illustration.png" alt="Project Management Phases" loading="lazy">
+<p>01 Initiation</p>
+<h2 id="define-why-the-project-exists">Define why the project exists</h2>
+<p>From vague idea to clear business case.</p>
+<p>Initiation answers the question, “Why are we doing this at all?” You clarify the problem or opportunity, define high-level goals, identify key stakeholders, and confirm whether the work is feasible and worth the investment.</p>
+<p>Typical outputs include a business case, a high-level scope statement, initial risks and assumptions, and a named sponsor who owns the outcome.</p>
+<p><strong>Key outcome:</strong> a go / no-go decision backed by a shared understanding of value.</p>02 Planning
+<h2 id="design-how-the-work-will-happen">Design how the work will happen</h2>
+<p>Turning intent into a realistic roadmap.</p>
+<p>Planning translates the vision into a concrete path. You break down deliverables into smaller pieces of work, estimate effort and cost, define timelines, and clarify roles, responsibilities, and decision rights.</p>
+<p>This phase often produces the project plan, schedule, budget, communication plan, risk register, and success metrics that will guide execution and governance.</p>
+<p><strong>Key outcome:</strong> a plan that is achievable, visible to stakeholders, and flexible enough to adapt.</p>03 Execution
+<h2 id="deliver-the-work-with-the-team">Deliver the work with the team</h2>
+<p>Coordinating people, tasks, and decisions.</p>
+<p>Execution is where the plan becomes reality. The project team performs the work, builds deliverables, and collaborates with stakeholders while the project manager removes roadblocks and keeps everyone aligned.</p>
+<p>Communication, coordination, and coaching matter as much as tasks and timelines. The best execution blends structure with enough flexibility to respond to new information.</p>
+<p><strong>Key outcome:</strong> working deliverables that move the project measurably closer to its goals.</p>04 Monitoring &amp; Controlling
+<h2 id="keep-the-project-on-course">Keep the project on course</h2>
+<p>Measure, adjust, and protect the value.</p>
+<p>Monitoring and controlling runs alongside execution. You track progress against the plan, compare actuals to forecasts, and use data to decide when to change scope, timing, or resources.</p>
+<p>This is where risk management, issue management, and change control live. Instead of surprises at the end, you surface variances early and fix them while they are still small.</p>
+<p><strong>Key outcome:</strong> a project that stays aligned with objectives even as reality shifts.</p>05 Closing
+<h2 id="finish-well-and-capture-the-learning">Finish well and capture the learning</h2>
+<p>Formal handoff and honest reflection.</p>
+<p>Closing is more than “the work is done.” You verify that all deliverables meet acceptance criteria, obtain formal sign-off, and ensure that operations or support teams are ready to own the solution going forward.</p>
+<p>You also review what worked, what did not, and why. Lessons learned, documentation, and updated standards turn one project’s experience into reusable knowledge for the next.</p>
+<p><strong>Key outcome:</strong> a clean finish, documented value, and insights you can apply to future projects.</p>The lifecycle at a glance
+<p>Idea → Delivery → Learning</p>
+<p>01 Initiation Why this project, why now?</p>
+<p>02 Planning What we will do and how.</p>
+<p>03 Execution Doing the work with the team.</p>
+<p>04 Monitor &amp; Control Staying on scope, time, and value.</p>
+<p>05 Closing Handoff and lessons learned.</p>
+<p>Using the phases</p>
+<h3>Make the lifecycle work for you</h3>
+<p>Frameworks like waterfall, agile, or hybrid all move through these same ideas, even if they use different labels. The five phases give you a way to talk about where you are, what comes next, and what “done” looks like at each step.</p>
+<p>In practice, phases often overlap. You may refine plans during execution or perform mini-closures at the end of each iteration. The goal is not rigid steps, but clarity and intentionality.</p>Clarify scope Align stakeholders Reduce risk Protect budget Deliver value
+<p><strong>Practical tip:</strong> when a project feels chaotic, ask “Which phase are we actually in?” and “What have we not completed from the earlier phases?” Often, the fix is not more effort, but returning to clarify purpose, scope, or success criteria.</p>
+    </article>
+    <aside class="toc" aria-label="On this page">
+      <b>On this page</b>
+      <ol><li><a href="#define-why-the-project-exists">Define why the project exists</a></li><li><a href="#design-how-the-work-will-happen">Design how the work will happen</a></li><li><a href="#deliver-the-work-with-the-team">Deliver the work with the team</a></li><li><a href="#keep-the-project-on-course">Keep the project on course</a></li><li><a href="#finish-well-and-capture-the-learning">Finish well and capture the learning</a></li></ol>
+      <a class="toc-cta" href="/project-management/">Project management services →</a>
+    </aside>
+  </div>
+
+  <div class="author">
+    <div class="av" aria-hidden="true">JH</div>
+    <div><b>Jacob Hesse</b> · CISM, ISO 27001 Lead Implementer, PMP
+      <p>Founder of All These Worlds Consulting. Twenty years running delivery, operations and security governance for services and software companies. <a href="/consulting/">Work with me</a>.</p>
+    </div>
+  </div>
+
+  <section class="next" aria-labelledby="next-h">
+    <h2 id="next-h" class="eyebrow" style="margin-bottom:14px">Keep going</h2>
+    <div class="offer">
+      <svg class="icon lg" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-delivery"/></svg>
+      <div><span class="k">Put this into practice</span><h3>Project management as a service</h3><p>A two-week Project Kickstart for $4,500, or a fractional project manager from $3,500 a month.</p></div>
+      <a class="btn primary" href="/project-management/">See the options</a>
+    </div>
+    <div class="related">
+      <h2>Related reading</h2>
+      <div class="cards">
+      <a class="card" href="/project-management-core-concepts/">
+        <div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-guide"/></svg><span class="tag guide">4 min</span></div>
+        <h3>Project management core concepts and formulas</h3>
+        <p>University-level Project Management reference: scope/WBS, scheduling (CPM/PERT), cost &amp; Earned Value Management (EVM), risk…</p>
+        <span class="go">Read more →</span>
+      </a>
+      <a class="card" href="/project-management-formulas/">
+        <div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-triage"/></svg><span class="tag guide">5 min</span></div>
+        <h3>Project management formulas by domain</h3>
+        <p>A structured HTML reference page listing and describing common project management formulas, grouped by domain.</p>
+        <span class="go">Read more →</span>
+      </a>
+      <a class="card" href="/ai-in-project-management/">
+        <div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-ai"/></svg><span class="tag guide">4 min</span></div>
+        <h3>How AI is influencing project management</h3>
+        <p>An overview of how artificial intelligence is changing project management today, plus a five-year forecast, practical…</p>
+        <span class="go">Read more →</span>
+      </a>
       </div>
-    </section>
+    </div>
+  </section>
 
-
-<div style="text-align:center;">
-  <img decoding="async" 
-    src="/wp-content/uploads/2026/04/Phases-of-project-management-illustration.png" 
-    alt="Project Management Phases"
-    style="width:65%; max-width:1000px; height:auto;"
-  >
-</div>
-
-    <section class="content-grid">
-      <div>
-        <!-- Phase 1 -->
-        <article class="phase-card">
-          <div class="phase-label">
-            <span class="phase-index">01</span>
-            <span>Initiation</span>
-          </div>
-          <h2>Define why the project exists</h2>
-          <p class="phase-tagline">From vague idea to clear business case.</p>
-          <p class="phase-text">
-            Initiation answers the question, “Why are we doing this at all?”
-            You clarify the problem or opportunity, define high-level goals,
-            identify key stakeholders, and confirm whether the work is feasible
-            and worth the investment.
-          </p>
-          <p class="phase-text">
-            Typical outputs include a business case, a high-level scope statement,
-            initial risks and assumptions, and a named sponsor who owns the outcome.
-          </p>
-          <p class="phase-keyline">
-            <strong>Key outcome:</strong> a go / no-go decision backed by
-            a shared understanding of value.
-          </p>
-        </article>
-
-        <!-- Phase 2 -->
-        <article class="phase-card">
-          <div class="phase-label">
-            <span class="phase-index">02</span>
-            <span>Planning</span>
-          </div>
-          <h2>Design how the work will happen</h2>
-          <p class="phase-tagline">Turning intent into a realistic roadmap.</p>
-          <p class="phase-text">
-            Planning translates the vision into a concrete path. You break down
-            deliverables into smaller pieces of work, estimate effort and cost,
-            define timelines, and clarify roles, responsibilities, and decision rights.
-          </p>
-          <p class="phase-text">
-            This phase often produces the project plan, schedule, budget,
-            communication plan, risk register, and success metrics that will
-            guide execution and governance.
-          </p>
-          <p class="phase-keyline">
-            <strong>Key outcome:</strong> a plan that is achievable, visible to
-            stakeholders, and flexible enough to adapt.
-          </p>
-        </article>
-
-        <!-- Phase 3 -->
-        <article class="phase-card">
-          <div class="phase-label">
-            <span class="phase-index">03</span>
-            <span>Execution</span>
-          </div>
-          <h2>Deliver the work with the team</h2>
-          <p class="phase-tagline">Coordinating people, tasks, and decisions.</p>
-          <p class="phase-text">
-            Execution is where the plan becomes reality. The project team performs
-            the work, builds deliverables, and collaborates with stakeholders
-            while the project manager removes roadblocks and keeps everyone aligned.
-          </p>
-          <p class="phase-text">
-            Communication, coordination, and coaching matter as much as tasks
-            and timelines. The best execution blends structure with enough
-            flexibility to respond to new information.
-          </p>
-          <p class="phase-keyline">
-            <strong>Key outcome:</strong> working deliverables that move the
-            project measurably closer to its goals.
-          </p>
-        </article>
-
-        <!-- Phase 4 -->
-        <article class="phase-card">
-          <div class="phase-label">
-            <span class="phase-index">04</span>
-            <span>Monitoring &amp; Controlling</span>
-          </div>
-          <h2>Keep the project on course</h2>
-          <p class="phase-tagline">Measure, adjust, and protect the value.</p>
-          <p class="phase-text">
-            Monitoring and controlling runs alongside execution. You track
-            progress against the plan, compare actuals to forecasts, and use
-            data to decide when to change scope, timing, or resources.
-          </p>
-          <p class="phase-text">
-            This is where risk management, issue management, and change control
-            live. Instead of surprises at the end, you surface variances early
-            and fix them while they are still small.
-          </p>
-          <p class="phase-keyline">
-            <strong>Key outcome:</strong> a project that stays aligned with
-            objectives even as reality shifts.
-          </p>
-        </article>
-
-        <!-- Phase 5 -->
-        <article class="phase-card">
-          <div class="phase-label">
-            <span class="phase-index">05</span>
-            <span>Closing</span>
-          </div>
-          <h2>Finish well and capture the learning</h2>
-          <p class="phase-tagline">Formal handoff and honest reflection.</p>
-          <p class="phase-text">
-            Closing is more than “the work is done.” You verify that all
-            deliverables meet acceptance criteria, obtain formal sign-off,
-            and ensure that operations or support teams are ready to own
-            the solution going forward.
-          </p>
-          <p class="phase-text">
-            You also review what worked, what did not, and why. Lessons learned,
-            documentation, and updated standards turn one project’s experience
-            into reusable knowledge for the next.
-          </p>
-          <p class="phase-keyline">
-            <strong>Key outcome:</strong> a clean finish, documented value,
-            and insights you can apply to future projects.
-          </p>
-        </article>
-
-        <!-- Compact visual timeline -->
-        <section class="timeline">
-          <div class="timeline-header">
-            <div class="timeline-title">The lifecycle at a glance</div>
-            <div class="timeline-chip">Idea → Delivery → Learning</div>
-          </div>
-          <div class="timeline-row">
-            <div class="timeline-step">
-              <span class="step-label">01</span>
-              <span class="step-name">Initiation</span>
-              <span class="step-focus">Why this project, why now?</span>
-            </div>
-            <div class="timeline-step">
-              <span class="step-label">02</span>
-              <span class="step-name">Planning</span>
-              <span class="step-focus">What we will do and how.</span>
-            </div>
-            <div class="timeline-step">
-              <span class="step-label">03</span>
-              <span class="step-name">Execution</span>
-              <span class="step-focus">Doing the work with the team.</span>
-            </div>
-            <div class="timeline-step">
-              <span class="step-label">04</span>
-              <span class="step-name">Monitor &amp; Control</span>
-              <span class="step-focus">Staying on scope, time, and value.</span>
-            </div>
-            <div class="timeline-step">
-              <span class="step-label">05</span>
-              <span class="step-name">Closing</span>
-              <span class="step-focus">Handoff and lessons learned.</span>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- Sidebar -->
-      <aside class="sidebar-card">
-        <div class="sidebar-title">Using the phases</div>
-        <h3 class="sidebar-heading">Make the lifecycle work for you</h3>
-        <p class="sidebar-text">
-          Frameworks like waterfall, agile, or hybrid all move through these
-          same ideas, even if they use different labels. The five phases give
-          you a way to talk about where you are, what comes next, and what
-          “done” looks like at each step.
-        </p>
-        <p class="sidebar-text">
-          In practice, phases often overlap. You may refine plans during
-          execution or perform mini-closures at the end of each iteration.
-          The goal is not rigid steps, but clarity and intentionality.
-        </p>
-
-        <div class="sidebar-pill-list">
-          <span class="sidebar-pill">Clarify scope</span>
-          <span class="sidebar-pill">Align stakeholders</span>
-          <span class="sidebar-pill">Reduce risk</span>
-          <span class="sidebar-pill">Protect budget</span>
-          <span class="sidebar-pill">Deliver value</span>
-        </div>
-
-        <div class="sidebar-note">
-          <strong>Practical tip:</strong> when a project feels chaotic, ask
-          “Which phase are we actually in?” and “What have we not completed
-          from the earlier phases?” Often, the fix is not more effort, but
-          returning to clarify purpose, scope, or success criteria.
-        </div>
-      </aside>
-    </section>
-  </main>
-</div>
+</main>
 <!-- site-footer -->
 <footer class="wp-block-template-part">
 <div class="wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--50)">

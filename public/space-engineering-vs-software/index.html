@@ -15,6 +15,28 @@
 <link rel="stylesheet" href="/assets/theme.css">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="canonical" href="https://alltheseworlds.us/space-engineering-vs-software/" />
+
+<link rel="stylesheet" href="/assets/atw.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Why Space Engineering Is Harder Than Software",
+  "description": "Software is difficult because it is complex. Space engineering is difficult because it is complex and unforgiving. In software, you can ship updates, roll back, and patch. In space, you often get one shot—under extreme physics, tight mass budgets, long timelines, and environments that punish small mistakes with total mission loss.",
+  "url": "https://alltheseworlds.us/space-engineering-vs-software/",
+  "author": {
+    "@type": "Person",
+    "name": "Jacob Hesse",
+    "url": "https://alltheseworlds.us/consulting/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "All These Worlds Are Yours, LLC",
+    "url": "https://alltheseworlds.us/"
+  },
+  "articleSection": "Space & Astrophysics"
+}
+</script>
 </head>
 <body>
 <a class="skip-link screen-reader-text" href="#wp--skip-link--target">Skip to content</a>
@@ -22,348 +44,106 @@
 <!-- site-header -->
 <div data-atw-topbar style="height:52px"></div>
 <!-- /site-header -->
-<div class="entry-content alignfull wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained">
-<!-- All These Worlds Consulting | WordPress-ready HTML page -->
-<div class="stargazer-page">
-  <style>
-    .stargazer-page{
-      --bg0:#070A12;
-      --bg1:#0B1220;
-      --card:#0F1B2D;
-      --text:#EAF0FF;
-      --muted:rgba(234,240,255,.78);
-      --soft:rgba(234,240,255,.12);
-      --line:rgba(234,240,255,.18);
-      --accent:#7C5CFF;
-      --accent2:#29D3FF;
-      --warn:#FFCF5A;
-      --ok:#35E6A5;
-      --danger:#FF5C7A;
-      --shadow: 0 14px 38px rgba(0,0,0,.38);
-      color:var(--text);
-      background: radial-gradient(1100px 700px at 15% 0%, rgba(124,92,255,.18), transparent 55%),
-                  radial-gradient(900px 600px at 85% 20%, rgba(41,211,255,.14), transparent 50%),
-                  linear-gradient(180deg, var(--bg0), var(--bg1));
-      border:1px solid var(--line);
-      border-radius:18px;
-      padding: clamp(18px, 2.6vw, 34px);
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Helvetica Neue", sans-serif;
-      box-shadow: var(--shadow);
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    .sg-header{
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 22px;
-    }
-    .sg-kicker{
-      display:inline-block;
-      padding: 6px 10px;
-      border:1px solid var(--soft);
-      border-radius: 999px;
-      background: rgba(234,240,255,.06);
-      color: var(--muted);
-      font-size: 12.5px;
-      letter-spacing:.2px;
-    }
-    .sg-title{
-      margin: 12px 0 8px;
-      line-height:1.1;
-      font-size: clamp(30px, 3.2vw, 44px);
-      letter-spacing: -0.6px;
-    }
-    .sg-subtitle{
-      margin: 0;
-      color: var(--muted);
-      max-width: 80ch;
-      font-size: 16.5px;
-      line-height:1.55;
-    }
-    .sg-grid{
-      display:grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap: 18px;
-      align-items:start;
-    }
-    @media (max-width: 920px){
-      .sg-grid{ grid-template-columns: 1fr; }
-    }
-    .sg-card{
-      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 18px;
-    }
-    .sg-card h2, .sg-card h3{
-      margin: 0 0 10px;
-      letter-spacing: -0.3px;
-    }
-    .sg-card h2{ font-size: 20px; }
-    .sg-card h3{ font-size: 16px; color: var(--text); }
-    .sg-card p{
-      margin: 0 0 12px;
-      color: var(--muted);
-      line-height: 1.62;
-      font-size: 15.5px;
-    }
-    .sg-card p:last-child{ margin-bottom:0; }
-    .sg-highlight{
-      border-left: 3px solid var(--accent2);
-      padding: 10px 12px;
-      background: rgba(41,211,255,.06);
-      border-radius: 12px;
-      margin-top: 12px;
-    }
-    .sg-quote{
-      border: 1px solid var(--line);
-      background: rgba(234,240,255,.05);
-      border-radius: 16px;
-      padding: 14px 14px;
-      margin-top: 14px;
-    }
-    .sg-quote p{ margin:0; }
-    .sg-quote .sg-mini{ margin-top:8px; }
-    .sg-list{ margin: 10px 0 0; padding-left: 18px; color: var(--muted); }
-    .sg-list li{ margin: 8px 0; line-height: 1.55; }
-    .sg-hr{ height: 1px; background: var(--line); margin: 16px 0; }
-    .sg-badge{
-      display:inline-block;
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.05);
-      color: var(--text);
-      white-space: nowrap;
-    }
-    .sg-badge.warn{ border-color: rgba(255,207,90,.35); background: rgba(255,207,90,.08); }
-    .sg-badge.ok{ border-color: rgba(53,230,165,.35); background: rgba(53,230,165,.08); }
-    .sg-badge.danger{ border-color: rgba(255,92,122,.35); background: rgba(255,92,122,.10); }
-    .sg-callout{
-      display:flex;
-      gap: 12px;
-      align-items:flex-start;
-      padding: 14px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: rgba(124,92,255,.07);
-      margin-top: 14px;
-    }
-    .sg-dot{
-      width: 10px; height: 10px;
-      border-radius: 999px;
-      margin-top: 6px;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      box-shadow: 0 0 0 4px rgba(124,92,255,.12);
-      flex: 0 0 auto;
-    }
-    .sg-cta{
-      margin-top: 14px;
-      display:flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items:center;
-    }
-    .sg-btn{
-      display:inline-block;
-      text-decoration:none;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      color: var(--text);
-      background: rgba(234,240,255,.07);
-      transition: transform .12s ease, background .12s ease, border-color .12s ease;
-      font-weight: 600;
-      letter-spacing: .2px;
-      font-size: 14px;
-    }
-    .sg-btn:hover{
-      transform: translateY(-1px);
-      border-color: rgba(234,240,255,.35);
-      background: rgba(234,240,255,.10);
-    }
-    .sg-btn.primary{
-      background: linear-gradient(135deg, rgba(124,92,255,.95), rgba(41,211,255,.92));
-      border: 0;
-      color: #08101C;
-    }
-    .sg-mini{
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .sg-two{
-      display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 10px;
-    }
-    @media (max-width: 640px){
-      .sg-two{ grid-template-columns: 1fr; }
-    }
-    .sg-pillbox{
-      border:1px solid var(--line);
-      background: rgba(255,255,255,.03);
-      border-radius: 16px;
-      padding: 14px;
-    }
-    .sg-pillbox h3{ margin:0 0 8px; }
-    .sg-pillbox p{ margin:0; }
-  </style>
+<main class="atw article" id="wp--skip-link--target">
 
-  <header class="sg-header">
-    <span class="sg-kicker">All These Worlds Are Yours • Systems thinking for ambitious engineers</span>
-    <h1 class="sg-title">Why Space Engineering Is Harder Than Software</h1>
-    <p class="sg-subtitle">
-      Software is difficult because it is complex. Space engineering is difficult because it is complex <em>and</em> unforgiving.
-      In software, you can ship updates, roll back, and patch. In space, you often get one shot—under extreme physics, tight mass budgets,
-      long timelines, and environments that punish small mistakes with total mission loss.
-    </p>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/space/">Space &amp; Astrophysics</a></nav>
+
+  <header class="art-head">
+    <svg class="icon lg" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-rocket"/></svg>
+    <div>
+      <span class="eyebrow">Space · Essay</span>
+      <h1>Why Space Engineering Is Harder Than Software</h1>
+      <p class="dek">Software is difficult because it is complex. Space engineering is difficult because it is complex and unforgiving. In software, you can ship updates, roll back, and patch. In space, you often get one shot—under extreme physics, tight mass budgets, long timelines, and environments that punish small mistakes with total mission loss.</p>
+      <div class="byline"><span>By <strong>Jacob Hesse</strong></span><span class="dot" aria-hidden="true"></span><span>3 min read</span></div>
+    </div>
   </header>
 
-  <div class="sg-grid">
-    <main class="sg-card">
-      <h2>1) You can’t “hotfix” orbit</h2>
-      <p>
-        The most important difference is reversibility. Most software failures are recoverable: you can redeploy, revert, patch, add logging, or scale infrastructure.
-        Space systems are frequently <strong>non-repairable</strong> once deployed, especially beyond low Earth orbit. That changes everything about how you design,
-        test, validate, and manage risk.
-      </p>
-      <div class="sg-highlight">
-        <p>
-          Space engineering is closer to building a self-contained, autonomous factory that must run perfectly in a hostile environment—without maintenance—
-          than it is to building an app.
-        </p>
-      </div>
-
-      <div class="sg-hr"></div>
-
-      <h2>2) Physics is not negotiable</h2>
-      <p>
-        Software is constrained by logic, compute, and human requirements. Space engineering is constrained by <strong>thermodynamics, radiation, orbital mechanics,
-        vibration, material fatigue, and propulsion limits</strong>. If your heat rejection is insufficient, things overheat. If your structural margins are wrong,
-        things break. If your delta-v budget is off, you miss the target.
-      </p>
-
-      <div class="sg-hr"></div>
-
-      <h2>3) Every gram is a tax on everything else</h2>
-      <p>
-        In software, adding a feature costs time and complexity. In spacecraft, adding a feature often costs <strong>mass, power, volume, thermal load, and integration effort</strong>.
-        Those tradeoffs cascade. More power needs bigger solar arrays. Bigger arrays increase mass and drag. More mass demands more propulsion.
-        That can change the vehicle architecture.
-      </p>
-
-      <div class="sg-two">
-        <div class="sg-pillbox">
-          <h3>Software cost curve</h3>
-          <p>More features usually increase complexity and maintenance risk, but are often reversible with updates.</p>
-        </div>
-        <div class="sg-pillbox">
-          <h3>Space hardware cost curve</h3>
-          <p>More capability drives mass/power/thermal changes that propagate into structural, propulsion, and verification scope.</p>
-        </div>
-      </div>
-
-      <div class="sg-hr"></div>
-
-      <h2>4) The environment is actively hostile</h2>
-      <p>
-        Space is not “empty.” It is radiation, vacuum, thermal cycling, atomic oxygen (in LEO), micrometeoroids, charging, and outgassing.
-        Materials behave differently. Lubricants behave differently. Electronics degrade. Even simple assumptions (like “plastic is fine”) become risk decisions.
-      </p>
-
-      <div class="sg-hr"></div>
-
-      <h2>5) Verification is a first-class product</h2>
-      <p>
-        In many software organizations, testing is treated as a cost center. In space engineering, verification is part of the product.
-        You must demonstrate performance across operating modes and environments: vibration tests, thermal vacuum tests, EMI/EMC,
-        redundancy behavior, fault detection and recovery, and more.
-      </p>
-      <p>
-        This is why “it works on my machine” is not just funny in aerospace—it is disqualifying. There is no “my machine.” There is only the mission.
-      </p>
-
-      <div class="sg-hr"></div>
-
-      <h2>6) Integration is where dreams go to die</h2>
-      <p>
-        Spacecraft are multi-domain systems: mechanical, electrical, propulsion, thermal, software, radio frequency, ground systems, operations.
-        The interfaces between these domains are where many failures hide—timing assumptions, power transients, thermal interactions, EMI coupling,
-        connector pinouts, harness routing, and mechanical tolerances.
-      </p>
-
-      <div class="sg-quote">
-        <p>
-          <strong>Aerospace reality:</strong> you can be “right” in every subsystem and still fail at the system level.
-        </p>
-        <p class="sg-mini">
-          Systems engineering is not bureaucracy here—it is survival.
-        </p>
-      </div>
-
-      <div class="sg-hr"></div>
-
-      <h2>7) The economics enforce conservatism</h2>
-      <p>
-        Software can tolerate rapid iteration because marginal distribution is cheap. Space missions have high fixed costs:
-        specialized teams, long lead times, expensive test facilities, launch windows, and insurance considerations.
-        When a mistake can consume years and tens (or hundreds) of millions, the entire system evolves to resist casual change.
-      </p>
-
-      <div class="sg-callout">
-        <div class="sg-dot" aria-hidden="true"></div>
-        <div>
-          <h3 style="margin:0 0 6px;">The “one sentence” summary</h3>
-          <p style="margin:0;">
-            Software is complex work in a forgiving medium; space engineering is complex work in a medium that penalizes small mistakes with irreversible failure.
-          </p>
-        </div>
-      </div>
-    </main>
-
-    <aside class="sg-card">
-      <h2>What this teaches software teams</h2>
-      <p>
-        The space mindset is not just for rockets. It is a blueprint for building resilient systems when failure is expensive:
-        safety-critical tools, regulated environments, security operations, incident response, financial infrastructure, and medical platforms.
-      </p>
-
-      <div class="sg-hr"></div>
-
-      <h2>Borrow these “space habits”</h2>
-      <ul class="sg-list">
-        <li><span class="sg-badge ok">Design for failure</span> Build detection, containment, and recovery as requirements—not afterthoughts.</li>
-        <li><span class="sg-badge warn">Prove it works</span> Treat evidence as part of delivery: tests, telemetry, runbooks, and change control.</li>
-        <li><span class="sg-badge danger">Respect interfaces</span> Integration risk is where most “it should work” assumptions go wrong.</li>
-        <li><span class="sg-badge ok">Simplify ruthlessly</span> Complexity compounds; in space, “clever” is often the enemy of reliable.</li>
-      </ul>
-
-      <div class="sg-hr"></div>
-
-      <h2>Related reading</h2>
-      <p class="sg-mini" style="margin-bottom:10px;">
-        If you like systems thinking across domains, you can use this framing to explain security, compliance, and reliability to business leaders
-        without drowning them in jargon.
-      </p>
-
-      <div class="sg-cta">
-        <a class="sg-btn primary" href="/contact/">Work with me</a>
-        <a class="sg-btn" href="/digital-transformation/">Digital transformation</a>
-        <a class="sg-btn" href="/vciso/">Virtual CISO</a>
-      </div>
+  <div class="art-body">
+    <article class="prose">
+<h2 id="1-you-can-t-hotfix-orbit">1) You can’t “hotfix” orbit</h2>
+<p>The most important difference is reversibility. Most software failures are recoverable: you can redeploy, revert, patch, add logging, or scale infrastructure. Space systems are frequently <strong>non-repairable</strong> once deployed, especially beyond low Earth orbit. That changes everything about how you design, test, validate, and manage risk.</p>
+<p>Space engineering is closer to building a self-contained, autonomous factory that must run perfectly in a hostile environment—without maintenance— than it is to building an app.</p>
+<h2 id="2-physics-is-not-negotiable">2) Physics is not negotiable</h2>
+<p>Software is constrained by logic, compute, and human requirements. Space engineering is constrained by <strong>thermodynamics, radiation, orbital mechanics, vibration, material fatigue, and propulsion limits</strong>. If your heat rejection is insufficient, things overheat. If your structural margins are wrong, things break. If your delta-v budget is off, you miss the target.</p>
+<h2 id="3-every-gram-is-a-tax-on-everything-else">3) Every gram is a tax on everything else</h2>
+<p>In software, adding a feature costs time and complexity. In spacecraft, adding a feature often costs <strong>mass, power, volume, thermal load, and integration effort</strong>. Those tradeoffs cascade. More power needs bigger solar arrays. Bigger arrays increase mass and drag. More mass demands more propulsion. That can change the vehicle architecture.</p>
+<h3>Software cost curve</h3>
+<p>More features usually increase complexity and maintenance risk, but are often reversible with updates.</p>
+<h3>Space hardware cost curve</h3>
+<p>More capability drives mass/power/thermal changes that propagate into structural, propulsion, and verification scope.</p>
+<h2 id="4-the-environment-is-actively-hostile">4) The environment is actively hostile</h2>
+<p>Space is not “empty.” It is radiation, vacuum, thermal cycling, atomic oxygen (in LEO), micrometeoroids, charging, and outgassing. Materials behave differently. Lubricants behave differently. Electronics degrade. Even simple assumptions (like “plastic is fine”) become risk decisions.</p>
+<h2 id="5-verification-is-a-first-class-product">5) Verification is a first-class product</h2>
+<p>In many software organizations, testing is treated as a cost center. In space engineering, verification is part of the product. You must demonstrate performance across operating modes and environments: vibration tests, thermal vacuum tests, EMI/EMC, redundancy behavior, fault detection and recovery, and more.</p>
+<p>This is why “it works on my machine” is not just funny in aerospace—it is disqualifying. There is no “my machine.” There is only the mission.</p>
+<h2 id="6-integration-is-where-dreams-go-to-die">6) Integration is where dreams go to die</h2>
+<p>Spacecraft are multi-domain systems: mechanical, electrical, propulsion, thermal, software, radio frequency, ground systems, operations. The interfaces between these domains are where many failures hide—timing assumptions, power transients, thermal interactions, EMI coupling, connector pinouts, harness routing, and mechanical tolerances.</p>
+<p><strong>Aerospace reality:</strong> you can be “right” in every subsystem and still fail at the system level.</p>
+<p>Systems engineering is not bureaucracy here—it is survival.</p>
+<h2 id="7-the-economics-enforce-conservatism">7) The economics enforce conservatism</h2>
+<p>Software can tolerate rapid iteration because marginal distribution is cheap. Space missions have high fixed costs: specialized teams, long lead times, expensive test facilities, launch windows, and insurance considerations. When a mistake can consume years and tens (or hundreds) of millions, the entire system evolves to resist casual change.</p>
+<h3>The “one sentence” summary</h3>
+<p>Software is complex work in a forgiving medium; space engineering is complex work in a medium that penalizes small mistakes with irreversible failure.</p>
+<h2 id="what-this-teaches-software-teams">What this teaches software teams</h2>
+<p>The space mindset is not just for rockets. It is a blueprint for building resilient systems when failure is expensive: safety-critical tools, regulated environments, security operations, incident response, financial infrastructure, and medical platforms.</p>
+<h2 id="borrow-these-space-habits">Borrow these “space habits”</h2>
+<ul>
+<li>Design for failure Build detection, containment, and recovery as requirements—not afterthoughts.</li>
+<li>Prove it works Treat evidence as part of delivery: tests, telemetry, runbooks, and change control.</li>
+<li>Respect interfaces Integration risk is where most “it should work” assumptions go wrong.</li>
+<li>Simplify ruthlessly Complexity compounds; in space, “clever” is often the enemy of reliable.</li>
+</ul>
+<h2 id="related-reading">Related reading</h2>
+<p>If you like systems thinking across domains, you can use this framing to explain security, compliance, and reliability to business leaders without drowning them in jargon.</p><a href="/contact/">Work with me</a> <a href="/digital-transformation/">Digital transformation</a> <a href="/vciso/">Virtual CISO</a>
+<p>Note: This piece is conceptual and intended for education. Specific mission profiles (LEO vs deep space, human-rated vs uncrewed, new-space vs legacy) change the tradeoffs, but the underlying principle holds: space is an unforgiving deployment environment.</p>
+    </article>
+    <aside class="toc" aria-label="On this page">
+      <b>On this page</b>
+      <ol><li><a href="#1-you-can-t-hotfix-orbit">1) You can’t “hotfix” orbit</a></li><li><a href="#2-physics-is-not-negotiable">2) Physics is not negotiable</a></li><li><a href="#3-every-gram-is-a-tax-on-everything-else">3) Every gram is a tax on everything else</a></li><li><a href="#4-the-environment-is-actively-hostile">4) The environment is actively hostile</a></li><li><a href="#5-verification-is-a-first-class-product">5) Verification is a first-class product</a></li><li><a href="#6-integration-is-where-dreams-go-to-die">6) Integration is where dreams go to die</a></li><li><a href="#7-the-economics-enforce-conservatism">7) The economics enforce conservatism</a></li><li><a href="#what-this-teaches-software-teams">What this teaches software teams</a></li><li><a href="#borrow-these-space-habits">Borrow these “space habits”</a></li><li><a href="#related-reading">Related reading</a></li></ol>
+      <a class="toc-cta" href="/courses/">Free aerospace courses →</a>
     </aside>
   </div>
 
-  <footer style="margin-top:20px; padding-top:14px; border-top:1px solid var(--line);">
-    <p class="sg-mini" style="margin:0;">
-      Note: This piece is conceptual and intended for education. Specific mission profiles (LEO vs deep space, human-rated vs uncrewed, new-space vs legacy)
-      change the tradeoffs, but the underlying principle holds: space is an unforgiving deployment environment.
-    </p>
-  </footer>
-</div>
-</div>
+  <div class="author">
+    <div class="av" aria-hidden="true">JH</div>
+    <div><b>Jacob Hesse</b> · CISM, ISO 27001 Lead Implementer, PMP
+      <p>Founder of All These Worlds. Writes about spaceflight, stars and other worlds, and builds free courses in aerospace engineering. <a href="/courses/">See the courses</a>.</p>
+    </div>
+  </div>
+
+  <section class="next" aria-labelledby="next-h">
+    <h2 id="next-h" class="eyebrow" style="margin-bottom:14px">Keep going</h2>
+    <div class="offer">
+      <svg class="icon lg" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-rocket"/></svg>
+      <div><span class="k">Go deeper, for free</span><h3>Aerospace engineering courses</h3><p>Four free, self-paced, university-level courses: calculus, chemistry, physics and an introduction to aerospace engineering.</p></div>
+      <a class="btn primary" href="/courses/">Explore the courses</a>
+    </div>
+    <div class="related">
+      <h2>Related reading</h2>
+      <div class="cards">
+      <a class="card" href="/lets-go-to-mars/">
+        <div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-guide"/></svg><span class="tag guide">4 min</span></div>
+        <h3>Let’s go to Mars: Hohmann transfers, worked</h3>
+        <p>Worked examples of Earth–Mars Hohmann transfers: transfer time, orbital speeds, delta-v and the launch phase angle for…</p>
+        <span class="go">Read more →</span>
+      </a>
+      <a class="card" href="/stellar-classes/">
+        <div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-guide"/></svg><span class="tag guide">3 min</span></div>
+        <h3>Stellar and sub-stellar classes</h3>
+        <p>A practical reference for stellar spectral classes (O, B, A, F, G, K, M) and sub-stellar classes (L, T, Y): what they are…</p>
+        <span class="go">Read more →</span>
+      </a>
+      <a class="card" href="/stellar-classification/">
+        <div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-guide"/></svg><span class="tag guide">2 min</span></div>
+        <h3>Stellar classification: the tidy letters that hide a spark</h3>
+        <p>Stellar classification is one of those ideas that quietly hides a spark.</p>
+        <span class="go">Read more →</span>
+      </a>
+      </div>
+    </div>
+  </section>
+
+</main>
 <!-- site-footer -->
 <footer class="wp-block-template-part">
 <div class="wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--50)">
