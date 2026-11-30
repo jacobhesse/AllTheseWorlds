@@ -1,6 +1,7 @@
 /* Shared styles for the consulting pages (/consulting/, /soc-2/). Scoped to .cx. */
-.cx{--panel:#1d1330;--panel2:#241842;--line:#3d2f5a;--ink:#f1ecf8;--muted:#c3b9d6;--faint:#9d92b4;--accent:#c4b0ff;--teal:#7ee0cf;
-    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;
+/* Colors and type come from the design system in /assets/atw.css */
+.cx{--panel:var(--atw-panel);--panel2:var(--atw-panel-2);--line:var(--atw-line);--ink:var(--atw-ink);--muted:var(--atw-ink-2);--faint:var(--atw-muted);--accent:var(--atw-violet);--teal:var(--atw-teal);
+    color:var(--ink);font-family:var(--atw-font);font-weight:450;line-height:1.6;
     max-width:1120px;margin:0 auto;padding:48px 20px 72px;box-sizing:border-box}
 .cx *{box-sizing:border-box}
 .cx a{color:var(--accent)}
