@@ -180,6 +180,23 @@ section.band { background: var(--band); }
 footer.site { border-top: 1px solid var(--rule); padding-block: 28px 40px; font-size: 13px; color: var(--ink-soft); display: grid; gap: 10px; }
 </style>
 <link rel="canonical" href="https://alltheseworlds.us/throughline/" />
+<style>
+/* All These Worlds icons and loop diagram (added) */
+.tl-ic{display:block;width:42px;height:42px;padding:7px;border:1px solid var(--rule);border-radius:var(--radius);background:var(--sheet);color:var(--accent);--ic-accent:var(--accent-wash);--ic-solid:var(--sheet);box-sizing:border-box}
+.tl-cycle{margin:0 0 22px;padding:18px 12px 8px;border:1px solid var(--rule);border-radius:var(--radius);background:var(--sheet)}
+.tl-cycle svg{display:block;width:100%;max-width:760px;height:auto;margin:0 auto;font-family:var(--font-body)}
+.tl-cycle .n{fill:var(--sheet);stroke:var(--rule-strong);stroke-width:1.5}
+.tl-cycle .hub{fill:var(--accent-wash);stroke:var(--accent);stroke-width:1.5}
+.tl-cycle .arc{fill:none;stroke:var(--accent);stroke-width:2.2}
+.tl-cycle .spoke{stroke:var(--rule-strong);stroke-width:1.5;stroke-dasharray:3 5}
+.tl-cycle .ah{fill:var(--accent)}
+.tl-cycle .k{fill:var(--ink-soft);font-size:11.5px;font-weight:700;letter-spacing:.08em}
+.tl-cycle .t{fill:var(--ink);font-size:14px;font-weight:700}
+.tl-cycle .i{fill:var(--accent);font-family:var(--font-mono);font-size:12px}
+.tl-cycle .soft{fill:var(--ink-soft);font-size:12.5px}
+.tl-cycle .big{fill:var(--accent);font-family:var(--font-mono);font-size:19px;font-weight:700}
+@media (max-width:640px){.tl-cycle{display:none}}
+</style>
 </head>
 <body>
 <a class="skip-link screen-reader-text" href="#wp--skip-link--target">Skip to content</a>
@@ -250,11 +267,28 @@ footer.site { border-top: 1px solid var(--rule); padding-block: 28px 40px; font-
         <h2>One loop. Every record traces back to one system ID.</h2>
         <p>The policy says the loop must run. The workbook is where it runs. The answer bank is how you show customers it runs.</p>
       </div>
+      <figure class="tl-cycle"><svg viewBox="0 0 740 440" role="img" aria-labelledby="tlc-t tlc-d">
+  <title id="tlc-t">The Throughline loop</title>
+  <desc id="tlc-d">A cycle of four steps around one system ID, AIS-###. 1, Register: every AI tool gets a record. 2, Triage: eight questions set the tier, T0 to T3. 3, Assess and review: depth follows risk, with risk assessments and vendor reviews. 4, Approve and prove: decide, then answer customers with answers AB-01 to AB-30. Then each system is re-reviewed on the cadence its tier sets, and the loop repeats.</desc>
+  <defs><marker id="tlc-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0 10 5 0 10Z"/></marker></defs>
+  <path class="spoke" d="M370 152V108M370 288V332M304 220H246M436 220H494"/>
+  <path class="arc" d="M484 70Q606 70 606 176" marker-end="url(#tlc-ah)"/>
+  <path class="arc" d="M606 264Q606 370 484 370" marker-end="url(#tlc-ah)"/>
+  <path class="arc" d="M256 370Q134 370 134 264" marker-end="url(#tlc-ah)"/>
+  <path class="arc" d="M134 176Q134 70 256 70" marker-end="url(#tlc-ah)"/>
+  <circle class="hub" cx="370" cy="220" r="66"/>
+  <text class="big" x="370" y="214" text-anchor="middle">AIS-###</text>
+  <text class="soft" x="370" y="236" text-anchor="middle">one system ID</text>
+  <text class="soft" x="370" y="253" text-anchor="middle">links every record</text>
+  <rect class="n" x="258" y="33" width="224" height="74" rx="6"/><text class="k" x="370" y="54" text-anchor="middle">1 · REGISTER</text><text class="t" x="370" y="76" text-anchor="middle">Every AI tool gets a record</text><text class="i" x="370" y="95" text-anchor="middle">AIS-###</text><rect class="n" x="494" y="183" width="224" height="74" rx="6"/><text class="k" x="606" y="204" text-anchor="middle">2 · TRIAGE</text><text class="t" x="606" y="226" text-anchor="middle">Eight questions set the tier</text><text class="i" x="606" y="245" text-anchor="middle">T0 to T3</text><rect class="n" x="258" y="333" width="224" height="74" rx="6"/><text class="k" x="370" y="354" text-anchor="middle">3 · ASSESS AND REVIEW</text><text class="t" x="370" y="376" text-anchor="middle">Depth follows risk</text><text class="i" x="370" y="395" text-anchor="middle">RA · VR</text><rect class="n" x="22" y="183" width="224" height="74" rx="6"/><text class="k" x="134" y="204" text-anchor="middle">4 · APPROVE AND PROVE</text><text class="t" x="134" y="226" text-anchor="middle">Decide, then answer customers</text><text class="i" x="134" y="245" text-anchor="middle">AB-01 to AB-30</text>
+  <text class="soft" x="66" y="100" text-anchor="middle">Re-review on the</text>
+  <text class="soft" x="66" y="117" text-anchor="middle">cadence your tier sets</text>
+</svg></figure>
       <div class="loop">
-        <div><span class="step">1 · Register</span><span class="id">AIS-###</span><h3>Every AI tool gets a record</h3><p>Owner, purpose, our role, data class and regulatory flags. Staff must ask before using anything new.</p></div>
-        <div><span class="step">2 · Triage</span><span class="id">T0 to T3</span><h3>Eight questions set the tier</h3><p>The tier decides the approver, the depth of assessment, the depth of vendor review and the review cadence.</p></div>
-        <div><span class="step">3 · Assess and review</span><span class="id">RA · VR</span><h3>Depth follows risk</h3><p>Risk and impact assessments with 5 × 5 scoring. Vendor reviews sent as a web questionnaire. Red flags need executive sign-off.</p></div>
-        <div><span class="step">4 · Approve and prove</span><span class="id">AB-01 to AB-30</span><h3>Decide, then answer customers</h3><p>Approval conditions are recorded. Thirty ready answers turn your records into questionnaire responses.</p></div>
+        <div><svg class="tl-ic" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-register"/></svg><span class="step">1 · Register</span><span class="id">AIS-###</span><h3>Every AI tool gets a record</h3><p>Owner, purpose, our role, data class and regulatory flags. Staff must ask before using anything new.</p></div>
+        <div><svg class="tl-ic" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-triage"/></svg><span class="step">2 · Triage</span><span class="id">T0 to T3</span><h3>Eight questions set the tier</h3><p>The tier decides the approver, the depth of assessment, the depth of vendor review and the review cadence.</p></div>
+        <div><svg class="tl-ic" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-assess"/></svg><span class="step">3 · Assess and review</span><span class="id">RA · VR</span><h3>Depth follows risk</h3><p>Risk and impact assessments with 5 × 5 scoring. Vendor reviews sent as a web questionnaire. Red flags need executive sign-off.</p></div>
+        <div><svg class="tl-ic" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-approve"/></svg><span class="step">4 · Approve and prove</span><span class="id">AB-01 to AB-30</span><h3>Decide, then answer customers</h3><p>Approval conditions are recorded. Thirty ready answers turn your records into questionnaire responses.</p></div>
       </div>
       <p class="note">AI risks use your existing ISO 27001 risk scale and land in the same risk register, internal audit and management review.</p>
     </div>

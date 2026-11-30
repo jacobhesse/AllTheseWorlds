@@ -306,6 +306,22 @@
     .mono{font-family:var(--mono); font-size:.92rem}
   </style>
 <link rel="canonical" href="https://alltheseworlds.us/vciso/" />
+<style>
+/* All These Worlds icons and diagram (added) */
+.atw-ic{display:block;width:48px;height:48px;padding:9px;margin:0 0 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);color:var(--accent);--ic-accent:rgba(122,167,255,.25);--ic-solid:var(--card2);box-sizing:border-box}
+.atw-ic.sm{display:inline-block;width:38px;height:38px;padding:6px;margin:0 12px 0 0;vertical-align:middle;flex:none}
+.atw-h{display:flex;align-items:center}
+.atw-month{margin:28px 0 0;padding:22px 20px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.atw-month h3{margin:0 0 4px;font-size:1.15rem}
+.atw-month .atw-sub{margin:0 0 16px;color:var(--muted)}
+.atw-month svg{display:block;width:100%;height:auto}
+.atw-month .atw-cap{margin:14px 0 0;color:var(--muted);font-size:.92rem;line-height:1.55}
+.atw-month ol{display:none;list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+.atw-month ol li{position:relative;margin:0 0 18px;color:var(--muted)}
+.atw-month ol li::before{content:"";position:absolute;left:-30px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--card)}
+.atw-month ol b{display:block;color:var(--ink);margin-bottom:2px}
+@media (max-width:700px){.atw-month svg{display:none}.atw-month ol{display:block}}
+</style>
 </head>
 <body>
 <a class="skip-link screen-reader-text" href="#wp--skip-link--target">Skip to content</a>
@@ -415,6 +431,7 @@
         <!-- Package 1 -->
         <div class="pkg">
           <div class="head">
+            <svg class="atw-ic" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-foundation"/></svg>
             <div class="tag">Foundations</div>
             <h3>vCISO Foundations</h3>
             <p class="who">Best for early maturity teams that need a credible baseline and a practical roadmap.</p>
@@ -440,6 +457,7 @@
         <!-- Package 2 -->
         <div class="pkg" style="border-color: rgba(111,211,199,.45)">
           <div class="head">
+            <svg class="atw-ic" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-gear"/></svg>
             <div class="tag">Core</div>
             <h3>vCISO Core</h3>
             <p class="who">Best for teams approaching enterprise scrutiny, SOC 2/ISO timelines, or meaningful platform scale.</p>
@@ -466,6 +484,7 @@
         <!-- Package 3 -->
         <div class="pkg">
           <div class="head">
+            <svg class="atw-ic" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-partner"/></svg>
             <div class="tag">Partner</div>
             <h3>vCISO Partner</h3>
             <p class="who">Best for higher-risk environments that need sustained security leadership and executive presence.</p>
@@ -508,18 +527,18 @@
 
       <div class="two">
         <div class="card">
-          <h3>1) Diagnose what matters</h3>
+          <h3 class="atw-h"><svg class="atw-ic sm" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-assess"/></svg>1) Diagnose what matters</h3>
           <p>
             Establish a clear baseline: current controls, real operational behaviors, customer expectations, compliance targets,
             and where the business is taking risk without realizing it.
           </p>
           <div class="divider"></div>
-          <h3>2) Build the operating model</h3>
+          <h3 class="atw-h"><svg class="atw-ic sm" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-build"/></svg>2) Build the operating model</h3>
           <p>
             Define decision rights, risk acceptance, exception handling, control ownership, and the cadence for ongoing posture management.
           </p>
           <div class="divider"></div>
-          <h3>3) Execute with governance</h3>
+          <h3 class="atw-h"><svg class="atw-ic sm" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-delivery"/></svg>3) Execute with governance</h3>
           <p>
             Drive a prioritized roadmap with evidence and accountability. Avoid “checkbox security” and focus on controls you can sustain.
           </p>
@@ -536,6 +555,37 @@
           </p>
         </div>
       </div>
+      <figure class="atw-month" aria-labelledby="atw-m-h">
+        <h3 id="atw-m-h">A month with your vCISO</h3>
+        <p class="atw-sub">The same rhythm every month, so security progress is predictable and visible.</p>
+        <svg viewBox="0 0 1000 266" role="img" aria-labelledby="atw-m-t atw-m-d" style="font-family:var(--sans)">
+  <title id="atw-m-t">A month with your vCISO</title>
+  <desc id="atw-m-d">Each week, Core and Partner clients have a working session to make progress, unblock work and assign owners. All month, every package includes async execution support: evidence review, policy and control drafting, and vendor and customer responses. At the end of the month, every package has an executive review of risk posture, decisions needed and progress against the roadmap. The result: every month you know what changed, what risk moved, which decisions are pending and next month's objectives.</desc>
+  <g fill="#9bb0cf" font-size="12" font-weight="700" letter-spacing="1.2" text-anchor="middle"><text x="262" y="28">WEEK 1</text><text x="387" y="28">WEEK 2</text><text x="512" y="28">WEEK 3</text><text x="637" y="28">WEEK 4</text></g>
+  <path d="M200 44H700" stroke="rgba(148,163,184,.35)" stroke-width="1.5"/>
+  <path d="M325 44V258M450 44V258M575 44V258" stroke="rgba(148,163,184,.28)" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <g font-size="14" font-weight="700" fill="#e8eefc"><text x="0" y="82">Working sessions</text><text x="0" y="152">Async execution</text><text x="0" y="222">Executive review</text></g>
+  <g font-size="12" fill="#9bb0cf"><text x="0" y="100">Weekly · Core and Partner</text><text x="0" y="170">All month · every package</text><text x="0" y="240">Monthly · every package</text></g>
+  <rect x="204" y="62" width="117" height="44" rx="22" fill="#6fd3c7"/><text x="262" y="89" text-anchor="middle" font-size="12.5" font-weight="700" fill="#06131f">Working session</text><rect x="329" y="62" width="117" height="44" rx="22" fill="#6fd3c7"/><text x="387" y="89" text-anchor="middle" font-size="12.5" font-weight="700" fill="#06131f">Working session</text><rect x="454" y="62" width="117" height="44" rx="22" fill="#6fd3c7"/><text x="512" y="89" text-anchor="middle" font-size="12.5" font-weight="700" fill="#06131f">Working session</text><rect x="579" y="62" width="117" height="44" rx="22" fill="#6fd3c7"/><text x="637" y="89" text-anchor="middle" font-size="12.5" font-weight="700" fill="#06131f">Working session</text>
+  <rect x="210" y="132" width="480" height="44" rx="10" fill="rgba(122,167,255,.16)" stroke="#7aa7ff" stroke-width="1.5"/>
+  <text x="450" y="159" text-anchor="middle" font-size="13" fill="#e8eefc">Evidence review · policy and control drafting · vendor and customer responses</text>
+  <rect x="585" y="200" width="105" height="56" rx="10" fill="#7aa7ff"/>
+  <text x="637" y="223" text-anchor="middle" font-size="13" font-weight="700" fill="#06131f">Executive</text>
+  <text x="637" y="241" text-anchor="middle" font-size="13" font-weight="700" fill="#06131f">review</text>
+  <path d="M692 228C722 228 716 160 740 160" fill="none" stroke="#7aa7ff" stroke-width="2"/>
+  <path d="m733 154 9 6-9 6" fill="none" stroke="#7aa7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="746" y="62" width="250" height="194" rx="12" fill="#0c1730" stroke="#6fd3c7" stroke-width="1.5"/>
+  <text x="764" y="92" font-size="15" font-weight="700" fill="#6fd3c7">Every month you know</text>
+  <path d="m764 113 4 4 8-9" fill="none" stroke="#6fd3c7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="790" y="122" font-size="14" fill="#e8eefc">What changed</text><path d="m764 148 4 4 8-9" fill="none" stroke="#6fd3c7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="790" y="157" font-size="14" fill="#e8eefc">What risk moved</text><path d="m764 183 4 4 8-9" fill="none" stroke="#6fd3c7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="790" y="192" font-size="14" fill="#e8eefc">Which decisions are pending</text><path d="m764 218 4 4 8-9" fill="none" stroke="#6fd3c7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="790" y="227" font-size="14" fill="#e8eefc">Next month’s objectives</text>
+</svg>
+        <ol>
+          <li><b>Every week · Core and Partner</b>A working session for tactical progress: unblock work and assign owners.</li>
+          <li><b>All month · every package</b>Async execution support: evidence review, policy and control drafting, vendor and customer responses.</li>
+          <li><b>End of the month · every package</b>An executive review of risk posture, decisions needed and progress against the roadmap.</li>
+          <li><b>Every month you know</b>What changed, what risk moved, which decisions are pending and next month’s objectives.</li>
+        </ol>
+        <p class="atw-cap">Cadence by package: <strong>Foundations</strong> is 2–4 hours a week of async support plus the monthly executive meeting. <strong>Core</strong> adds the weekly working session (4–8 hours a week). <strong>Partner</strong> is a standing leadership rhythm with execution support (8–12+ hours a week).</p>
+      </figure>
     </div>
   </section>
 
