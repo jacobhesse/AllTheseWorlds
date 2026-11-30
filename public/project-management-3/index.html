@@ -13,255 +13,17 @@
 <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Project Management Guides | All These Worlds</title>
-  <meta name="description" content="The five phases of project management, modern PM trends, project management formulas, AI in project management, and PM as a service." />
+  <meta name="description" content="Project management fundamentals, formulas, modern trends and AI, plus fractional project management for teams that need delivery momentum." />
 
   <!-- Optional: social sharing (edit as needed) -->
   <meta property="og:title" content="Project Management Guides | All These Worlds" />
   <meta property="og:description" content="The five phases of project management, modern PM trends, project management formulas, AI in project management, and PM as a service." />
   <meta property="og:type" content="website" />
-
-  <style>
-    :root{
-      --bg: #0b1220;
-      --panel: rgba(255,255,255,.06);
-      --panel2: rgba(255,255,255,.09);
-      --text: rgba(255,255,255,.92);
-      --muted: rgba(255,255,255,.70);
-      --border: rgba(255,255,255,.14);
-      --shadow: 0 12px 40px rgba(0,0,0,.35);
-      --radius: 18px;
-      --max: 1120px;
-      --focus: 0 0 0 4px rgba(125, 211, 252, .28);
-    }
-
-    * { box-sizing: border-box; }
-    html, body { height: 100%; }
-    body{
-      margin: 0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-      color: var(--text);
-      
-      line-height: 1.45;
-    }
-
-    a{ color: inherit; text-decoration: none; }
-    a:focus-visible{ outline: none; box-shadow: var(--focus); border-radius: 14px; }
-
-    .wrap{
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 28px 18px 60px;
-    }
-
-    header{
-      display: grid;
-      gap: 12px;
-      padding: 22px 18px;
-      border: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
-    }
-
-    .brand{
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand h1{
-      margin: 0;
-      font-size: clamp(1.4rem, 2.6vw, 2rem);
-      letter-spacing: .2px;
-    }
-
-    .brand p{
-      margin: 0;
-      color: var(--muted);
-      max-width: 70ch;
-    }
-
-    .top-actions{
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn{
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,.06);
-      transition: transform .12s ease, background .12s ease, border-color .12s ease;
-      font-weight: 600;
-      font-size: .95rem;
-      color: var(--text);
-    }
-    .btn:hover{
-      transform: translateY(-1px);
-      background: rgba(255,255,255,.09);
-      border-color: rgba(255,255,255,.22);
-    }
-
-    .hero{
-      display: grid;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .search{
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-      padding: 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: rgba(255,255,255,.05);
-      backdrop-filter: blur(10px);
-    }
-
-    .search input{
-      width: 100%;
-      padding: 12px 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,.14);
-      background: rgba(0,0,0,.18);
-      color: var(--text);
-      font-size: 1rem;
-    }
-    .search input::placeholder{ color: rgba(255,255,255,.55); }
-
-    main{
-      margin-top: 18px;
-      display: grid;
-      gap: 14px;
-    }
-
-    .section-title{
-      margin: 12px 2px 4px;
-      font-size: 1.05rem;
-      color: var(--muted);
-      letter-spacing: .2px;
-    }
-
-    .grid{
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 14px;
-    }
-
-    .card{
-      grid-column: span 12;
-      border: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.25);
-      transition: transform .14s ease, border-color .14s ease, background .14s ease;
-      position: relative;
-      overflow: hidden;
-      min-height: 120px;
-    }
-
-    .card:hover{
-      transform: translateY(-2px);
-      border-color: rgba(255,255,255,.26);
-      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
-    }
-
-    .card .kicker{
-      font-size: .82rem;
-      color: rgba(255,255,255,.72);
-      text-transform: uppercase;
-      letter-spacing: .12em;
-      margin-bottom: 8px;
-    }
-
-    .card h3{
-      margin: 0 0 6px;
-      font-size: 1.18rem;
-      letter-spacing: .2px;
-    }
-
-    .card p{
-      margin: 0;
-      color: var(--muted);
-      max-width: 70ch;
-    }
-
-    .card .meta{
-      margin-top: 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: rgba(255,255,255,.80);
-      font-weight: 600;
-      font-size: .95rem;
-    }
-
-    .card .arrow{
-      display: inline-block;
-      transform: translateX(0);
-      transition: transform .14s ease;
-    }
-    .card:hover .arrow{ transform: translateX(3px); }
-
-    /* Featured card spans wider on larger screens */
-    .card.featured{
-      min-height: 150px;
-      background: radial-gradient(1000px 400px at 15% 15%, rgba(59,130,246,.22), transparent 55%),
-                  linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
-    }
-
-    @media (min-width: 700px){
-      .card{ grid-column: span 6; }
-      .card.featured{ grid-column: span 12; }
-    }
-
-    @media (min-width: 1020px){
-      .card{ grid-column: span 4; }
-      .card.featured{ grid-column: span 12; }
-    }
-
-    footer{
-      margin-top: 22px;
-      color: rgba(255,255,255,.62);
-      font-size: .95rem;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 8px 4px;
-    }
-
-    /* Simple client-side filtering */
-    .hidden{ display: none !important; }
-  </style>
-
-  <script>
-    // Simple client-side search: filters cards by title + description keywords
-    function filterCards(q){
-      q = (q || "").trim().toLowerCase();
-      const cards = document.querySelectorAll("[data-card]");
-      cards.forEach(card => {
-        const hay = (card.getAttribute("data-keywords") || "").toLowerCase();
-        card.classList.toggle("hidden", q && !hay.includes(q));
-      });
-    }
-    window.addEventListener("DOMContentLoaded", () => {
-      const input = document.getElementById("cardSearch");
-      if(!input) return;
-      input.addEventListener("input", (e) => filterCards(e.target.value));
-    });
-  </script>
 <link rel="canonical" href="https://alltheseworlds.us/project-management-3/" />
 <meta property="og:url" content="https://alltheseworlds.us/project-management-3/" />
+
+<link rel="stylesheet" href="/assets/atw.css">
+<meta property="og:image" content="https://alltheseworlds.us/assets/img/pm-wbs.jpg" />
 </head>
 <body>
 <a class="skip-link screen-reader-text" href="#wp--skip-link--target">Skip to content</a>
@@ -269,113 +31,61 @@
 <!-- site-header -->
 <div data-atw-topbar style="height:52px"></div>
 <!-- /site-header -->
-<div class="entry-content alignfull wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained">
-<div class="wrap">
+<main class="atw" id="wp--skip-link--target">
 
-    <header>
-      <div class="brand">
-        <div>
-          <h1>All These Worlds &#8211; Project Management</h1>
-          <p>Pick a section to explore. .</p>
-        </div>
+  <header class="hero-split">
+    <div>
+      <span class="eyebrow">Project Management</span>
+      <h1>Turn plans into delivered work.</h1>
+      <p class="lede">Practical guides to the fundamentals, the formulas and the way AI is changing the work, from a PMP who has run delivery for twenty years.</p>
+      <div class="btns"><a class="btn primary" href="/phases-of-project-management/">Start with the five phases</a><a class="btn" href="/project-management/">Project management services</a></div>
+    </div>
+    <img src="/assets/img/pm-hero.jpg" alt="An illustrated leader walking through a city of blue towers with a team" width="1000" height="1000">
+  </header>
 
-      
-      </div>
-    </header>
+  <section class="section" id="start" aria-labelledby="start-h">
+    <div class="section-head"><div><h2 id="start-h">Start here</h2><p>The foundations, the toolkit and help when a project needs it.</p></div></div>
+    <div class="features">
+      <a class="feature has-img" href="/phases-of-project-management/"><img class="media" src="/assets/img/pm-phases.jpg" alt="The five phases of project management as icons in a row" loading="lazy" decoding="async" width="800" height="450"><div class="body"><span class="q">Fundamentals</span><h3>The five phases of project management</h3><p>Initiation, planning, execution, monitoring and closure: a shared language for moving from idea to impact.</p><span class="go">Learn the phases →</span></div></a>
+      <a class="feature has-img" href="/project-management-core-concepts/"><img class="media" src="/assets/img/pm-wbs.jpg" alt="A work breakdown structure on a wall of sticky notes" loading="lazy" decoding="async" width="800" height="450"><div class="body"><span class="q">Toolkit</span><h3>Core concepts and formulas</h3><p>WBS, critical path, earned value, risk and agile, in one university-level reference.</p><span class="go">Open the reference →</span></div></a>
+      <a class="feature has-img" href="/project-management/"><img class="media" src="/assets/img/pm-service.jpg" alt="A professional walking through an abstract blue landscape" loading="lazy" decoding="async" width="800" height="450"><div class="body"><span class="q">Work with me</span><h3>Project management as a service</h3><p>A two-week Project Kickstart for $4,500, or a fractional project manager from $3,500 a month.</p><span class="go">See the options →</span></div></a>
+    </div>
+  </section>
 
-   
+  <section class="section" id="fundamentals" aria-labelledby="fundamentals-h">
+    <div class="section-head"><div><h2 id="fundamentals-h">Fundamentals</h2><p>The ideas and math every project leader leans on.</p></div></div>
+    <div class="cards">
+      <a class="card" href="/project-management-formulas/"><div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-triage"/></svg><span class="tag guide">Reference</span></div><h3>Project management formulas</h3><p>Example formulas grouped by domain, from schedule to cost to risk.</p><span class="go">Read more →</span></a>
+      <a class="card" href="/project-management-vs-goal-setting/"><div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-delivery"/></svg><span class="tag guide">Essay</span></div><h3>Project management vs goal setting</h3><p>The same continuum at very different altitudes.</p><span class="go">Read more →</span></a>
+      <a class="card" href="/phases-of-project-management/"><div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-build"/></svg><span class="tag guide">Guide</span></div><h3>The five phases, in depth</h3><p>What happens in each phase and what to produce before moving on.</p><span class="go">Read more →</span></a>
+    </div>
+  </section>
 
-    <main>
-      
-      <div class="grid">
+  <section class="section" id="modern" aria-labelledby="modern-h">
+    <div class="section-head"><div><h2 id="modern-h">Modern practice</h2><p>How AI, platforms and distributed teams are changing delivery.</p></div></div>
+    <div class="cards">
+      <a class="card" href="/ai-in-project-management/"><div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-ai"/></svg><span class="tag guide">Guide</span></div><h3>AI in project management</h3><p>How AI is influencing planning, reporting and decision-making.</p><span class="go">Read more →</span></a>
+      <a class="card" href="/modern-trends-in-project-management/"><div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-gear"/></svg><span class="tag guide">Guide</span></div><h3>Modern trends in project management</h3><p>Control systems, AI, optimization and early warning.</p><span class="go">Read more →</span></a>
+      <a class="card" href="/pmo-leadership-at-the-intersection-of-ai-and-platforms/"><div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-partner"/></svg><span class="tag guide">Guide</span></div><h3>PMO leadership for AI and platforms</h3><p>Governance and portfolio choices for AI-driven transformation.</p><span class="go">Read more →</span></a>
+      <a class="card" href="/managing-international-projects-in-security/"><div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-delivery"/></svg><span class="tag service">Service · scoped</span></div><h3>Leading multi-shore teams</h3><p>Security programs delivered by teams across the US and India.</p><span class="go">See details →</span></a>
+    </div>
+  </section>
 
-     
+  <section class="section" id="related" aria-labelledby="related-h">
+    <div class="section-head"><div><h2 id="related-h">Related subjects</h2><p>Where project management meets business, operations and change.</p></div></div>
+    <div class="cards">
+      <a class="card" href="/digital-transformation/"><div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-delivery"/></svg><span class="tag service">Service</span></div><h3>Digital transformation</h3><p>Strategy, roadmap and audit-ready execution for growing companies.</p><span class="go">See details →</span></a>
+      <a class="card" href="/intro-to-operations-management/"><div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-gear"/></svg><span class="tag free">Free course</span></div><h3>Intro to operations management</h3><p>Processes, capacity, quality, inventory, supply chains and scheduling.</p><span class="go">Start the course →</span></a>
+      <a class="card" href="/foundations-of-management/"><div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-foundation"/></svg><span class="tag free">Free course</span></div><h3>Foundations of management</h3><p>An introductory course for new and aspiring managers.</p><span class="go">Start the course →</span></a>
+    </div>
+  </section>
 
-      </div>
+  <aside class="band" aria-labelledby="band-h">
+    <div><h2 id="band-h">Have a project that needs a reset?</h2><p>Whether it’s a launch that needs a plan or a program that has drifted, tell me where it stands and I’ll suggest a practical next step.</p></div>
+    <div class="btns"><a class="btn primary" href="/consulting/#contact">Start a conversation</a></div>
+  </aside>
 
-     
-      <div class="grid">
-
-        <!-- CARD 1 -->
-        <a class="card"
-           href="/phases-of-project-management/"
-           data-card
-           data-keywords="the five phases of project management"
-           aria-label="Core concepts">
-          <div class="kicker">Fundamentals</div>
-          <h3>Five Phases of Project Management</h3>
-          <p>Initiation, Planning, Execution, Monitoring, Closing.</p>
-          <div class="meta">Explore <span class="arrow">→</span></div>
-        </a>
-
-        <!-- CARD 2 -->
-        <a class="card"
-           href="/modern-trends-in-project-management/"
-           data-card
-           data-keywords="Modern trends in project management"
-           aria-label="Modern trends">
-          <div class="kicker">What&#8217;s New?</div>
-          <h3>Modern Trends in PM</h3>
-          <p>Control Systems, Artificial Intelligence, Optimization and Early Warning</p>
-          <div class="meta">Explore <span class="arrow">→</span></div>
-        </a>
-
-        <!-- CARD 3 -->
-        <a class="card"
-           href="/project-management/"
-           data-card
-           data-keywords="Project Management as a Service"
-           aria-label="PM as a Service">
-          <div class="kicker">Consulting</div>
-          <h3>Project Management as a Service</h3>
-          <p>Project Management that Lands the Work</p>
-          <div class="meta">Explore <span class="arrow">→</span></div>
-        </a>
-
-    <!-- CARD 4 -->
-        <a class="card"
-           href="/project-management-formulas/"
-           data-card
-           data-keywords="Project Management Formulas"
-           aria-label="PM Formulas">
-          <div class="kicker">Groundwork</div>
-          <h3>Project Management Formulas</h3>
-          <p>Example Project Management Formulas Grouped by Domain</p>
-          <div class="meta">Explore <span class="arrow">→</span></div>
-        </a>
-
-  <!-- CARD 5 -->
-        <a class="card"
-           href="/ai-in-project-management/"
-           data-card
-           data-keywords="AI influences on project management"
-           aria-label="AI in project management">
-          <div class="kicker">AI Pressures</div>
-          <h3>AI in Project Management</h3>
-          <p>How AI Is Influencing Modern Project Management</p>
-          <div class="meta">Explore <span class="arrow">→</span></div>
-        </a>
-    
-
-       
-
-      </div>
-    </main>
-
-    <footer>
-      <div>© <span id="y"></span> All These Worlds</div>
-      <div>
-        <a href="/privacy/">Privacy</a> ·
-        <a href="/terms/">Terms</a>
-      </div>
-    </footer>
-
-  </div>
-
-  <script>
-    document.getElementById("y").textContent = new Date().getFullYear();
-  </script>
-</div>
+</main>
 <!-- site-footer -->
 <footer class="wp-block-template-part">
 <div class="wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--50)">

@@ -185,4 +185,22 @@
     <path d="M20 14h8v6h6v8h-6v6h-8v-6h-6v-8h6Z"/>
   </g>
 </symbol>
+<!-- Space: ringed planet -->
+<symbol id="i-orbit" viewBox="0 0 48 48">
+  <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="24" cy="24" r="11" style="fill:var(--ic-accent,rgba(196,176,255,.22))"/>
+    <path d="M13.6 27.8C7 31.6 3.8 35 5 37c1.6 2.7 11.3-.6 21.7-7.4S43.4 16 41.8 13.3c-1.1-1.9-5.6-1.3-11.6 1.5"/>
+    <circle cx="40" cy="38" r="1.6" style="fill:currentColor;stroke:none"/><circle cx="9" cy="10" r="1.3" style="fill:currentColor;stroke:none"/>
+  </g>
+</symbol>
+
+<!-- Space: rocket -->
+<symbol id="i-rocket" viewBox="0 0 48 48">
+  <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 5c6 5 9 12 9 20v8H15v-8c0-8 3-15 9-20Z" style="fill:var(--ic-accent,rgba(196,176,255,.22))"/>
+    <circle cx="24" cy="19" r="3.5"/>
+    <path d="M15 26l-6 7v4h6M33 26l6 7v4h-6"/>
+    <path d="M20 37v4M24 37v6M28 37v4"/>
+  </g>
+</symbol>
 </svg>

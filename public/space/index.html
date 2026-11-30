@@ -13,255 +13,17 @@
 <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Space &amp; Astrophysics | All These Worlds</title>
-  <meta name="description" content="Space flight basics, the 50 nearest stars, habitable zones, a Mars transfer calculator, stellar classes, the Sun, solar wind and terraforming Venus." />
+  <meta name="description" content="Space flight, Mars transfers, the 50 nearest stars, stellar classes, the Sun, exoplanets and a free introduction to astrophysics: guides, calculators and lessons." />
 
   <!-- Optional: social sharing (edit as needed) -->
   <meta property="og:title" content="Space &amp; Astrophysics | All These Worlds" />
   <meta property="og:description" content="Space flight basics, the 50 nearest stars, habitable zones, a Mars transfer calculator, stellar classes, the Sun, solar wind and terraforming Venus." />
   <meta property="og:type" content="website" />
-
-  <style>
-    :root{
-      --bg: #0b1220;
-      --panel: rgba(255,255,255,.06);
-      --panel2: rgba(255,255,255,.09);
-      --text: rgba(255,255,255,.92);
-      --muted: rgba(255,255,255,.70);
-      --border: rgba(255,255,255,.14);
-      --shadow: 0 12px 40px rgba(0,0,0,.35);
-      --radius: 18px;
-      --max: 1120px;
-      --focus: 0 0 0 4px rgba(125, 211, 252, .28);
-    }
-
-    * { box-sizing: border-box; }
-    html, body { height: 100%; }
-    body{
-      margin: 0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-      color: var(--text);
-      
-      line-height: 1.45;
-    }
-
-    a{ color: inherit; text-decoration: none; }
-    a:focus-visible{ outline: none; box-shadow: var(--focus); border-radius: 14px; }
-
-    .wrap{
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 28px 18px 60px;
-    }
-
-    header{
-      display: grid;
-      gap: 12px;
-      padding: 22px 18px;
-      border: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
-    }
-
-    .brand{
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand h1{
-      margin: 0;
-      font-size: clamp(1.4rem, 2.6vw, 2rem);
-      letter-spacing: .2px;
-    }
-
-    .brand p{
-      margin: 0;
-      color: var(--muted);
-      max-width: 70ch;
-    }
-
-    .top-actions{
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn{
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,.06);
-      transition: transform .12s ease, background .12s ease, border-color .12s ease;
-      font-weight: 600;
-      font-size: .95rem;
-      color: var(--text);
-    }
-    .btn:hover{
-      transform: translateY(-1px);
-      background: rgba(255,255,255,.09);
-      border-color: rgba(255,255,255,.22);
-    }
-
-    .hero{
-      display: grid;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .search{
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-      padding: 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: rgba(255,255,255,.05);
-      backdrop-filter: blur(10px);
-    }
-
-    .search input{
-      width: 100%;
-      padding: 12px 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,.14);
-      background: rgba(0,0,0,.18);
-      color: var(--text);
-      font-size: 1rem;
-    }
-    .search input::placeholder{ color: rgba(255,255,255,.55); }
-
-    main{
-      margin-top: 18px;
-      display: grid;
-      gap: 14px;
-    }
-
-    .section-title{
-      margin: 12px 2px 4px;
-      font-size: 1.05rem;
-      color: var(--muted);
-      letter-spacing: .2px;
-    }
-
-    .grid{
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 14px;
-    }
-
-    .card{
-      grid-column: span 12;
-      border: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.25);
-      transition: transform .14s ease, border-color .14s ease, background .14s ease;
-      position: relative;
-      overflow: hidden;
-      min-height: 120px;
-    }
-
-    .card:hover{
-      transform: translateY(-2px);
-      border-color: rgba(255,255,255,.26);
-      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
-    }
-
-    .card .kicker{
-      font-size: .82rem;
-      color: rgba(255,255,255,.72);
-      text-transform: uppercase;
-      letter-spacing: .12em;
-      margin-bottom: 8px;
-    }
-
-    .card h3{
-      margin: 0 0 6px;
-      font-size: 1.18rem;
-      letter-spacing: .2px;
-    }
-
-    .card p{
-      margin: 0;
-      color: var(--muted);
-      max-width: 70ch;
-    }
-
-    .card .meta{
-      margin-top: 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: rgba(255,255,255,.80);
-      font-weight: 600;
-      font-size: .95rem;
-    }
-
-    .card .arrow{
-      display: inline-block;
-      transform: translateX(0);
-      transition: transform .14s ease;
-    }
-    .card:hover .arrow{ transform: translateX(3px); }
-
-    /* Featured card spans wider on larger screens */
-    .card.featured{
-      min-height: 150px;
-      background: radial-gradient(1000px 400px at 15% 15%, rgba(59,130,246,.22), transparent 55%),
-                  linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
-    }
-
-    @media (min-width: 700px){
-      .card{ grid-column: span 6; }
-      .card.featured{ grid-column: span 12; }
-    }
-
-    @media (min-width: 1020px){
-      .card{ grid-column: span 4; }
-      .card.featured{ grid-column: span 12; }
-    }
-
-    footer{
-      margin-top: 22px;
-      color: rgba(255,255,255,.62);
-      font-size: .95rem;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 8px 4px;
-    }
-
-    /* Simple client-side filtering */
-    .hidden{ display: none !important; }
-  </style>
-
-  <script>
-    // Simple client-side search: filters cards by title + description keywords
-    function filterCards(q){
-      q = (q || "").trim().toLowerCase();
-      const cards = document.querySelectorAll("[data-card]");
-      cards.forEach(card => {
-        const hay = (card.getAttribute("data-keywords") || "").toLowerCase();
-        card.classList.toggle("hidden", q && !hay.includes(q));
-      });
-    }
-    window.addEventListener("DOMContentLoaded", () => {
-      const input = document.getElementById("cardSearch");
-      if(!input) return;
-      input.addEventListener("input", (e) => filterCards(e.target.value));
-    });
-  </script>
 <link rel="canonical" href="https://alltheseworlds.us/space/" />
 <meta property="og:url" content="https://alltheseworlds.us/space/" />
+
+<link rel="stylesheet" href="/assets/atw.css">
+<meta property="og:image" content="https://alltheseworlds.us/assets/img/mars-lander.jpg" />
 </head>
 <body>
 <a class="skip-link screen-reader-text" href="#wp--skip-link--target">Skip to content</a>
@@ -269,182 +31,69 @@
 <!-- site-header -->
 <div data-atw-topbar style="height:52px"></div>
 <!-- /site-header -->
-<div class="entry-content alignfull wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained">
-<div class="wrap">
+<main class="atw" id="wp--skip-link--target">
 
-    <header>
-      <div class="brand">
-        <div>
-          <h1>All These Worlds &#8211; Space</h1>
-          <p>Pick a section to explore. .</p>
-        </div>
+  <header class="hero-photo" style="background-image:url(/assets/img/space-starfield.jpg)">
+      <span class="eyebrow">Space &amp; Astrophysics</span>
+      <h1>How the universe works, and how we might get out into it.</h1>
+      <p class="lede">Guides, calculators and lessons on spaceflight, stars, the Sun and other worlds, written to be understood, with the math when you want it.</p>
+      <div class="btns"><a class="btn primary" href="/lets-go-to-mars/">Start with Mars</a><a class="btn" href="/courses/">Free aerospace courses</a></div>
+  </header>
 
-      
-      </div>
-    </header>
+  <section class="section" id="start" aria-labelledby="start-h">
+    <div class="section-head"><div><h2 id="start-h">Start here</h2><p>Three favorites, from rocket basics to the colors of the stars.</p></div></div>
+    <div class="features">
+      <a class="feature has-img" href="/lets-go-to-mars/"><img class="media" src="/assets/img/mars-lander.jpg" alt="A lander and habitat modules on the surface of Mars" loading="lazy" decoding="async" width="800" height="450"><div class="body"><span class="q">Worked examples</span><h3>Let’s go to Mars</h3><p>Calculate a Hohmann transfer between Earth and Mars, outbound and return: transfer time, delta-v and the launch window.</p><span class="go">Plan the trip →</span></div></a>
+      <a class="feature has-img" href="/stellar-classes/"><img class="media" src="/assets/img/star-classes.jpg" alt="Seven stars from blue O to red M in a row" loading="lazy" decoding="async" width="800" height="450"><div class="body"><span class="q">OBAFGKM</span><h3>Stellar and sub-stellar classes</h3><p>What each spectral class means physically, typical temperatures and real examples, from blue giants to brown dwarfs.</p><span class="go">Meet the classes →</span></div></a>
+      <a class="feature has-img" href="/spaceflight/"><img class="media" src="/assets/img/rocket-launch.jpg" alt="A rocket climbing through clouds at sunrise" loading="lazy" decoding="async" width="800" height="450"><div class="body"><span class="q">Fundamentals</span><h3>Intro to spaceflight</h3><p>The foundations: orbits, the variables that matter and where to learn more.</p><span class="go">Learn the basics →</span></div></a>
+    </div>
+  </section>
 
-   
+  <section class="section" id="stars" aria-labelledby="stars-h">
+    <div class="section-head"><div><h2 id="stars-h">Stars and the Sun</h2><p>What stars are made of, how they are sorted and the ones closest to home.</p></div></div>
+    <div class="cards">
+      <a class="card has-img" href="/layers-of-the-sun/"><img class="media" src="/assets/img/sun-layers.jpg" alt="A cutaway of the Sun showing its layers" loading="lazy" decoding="async" width="800" height="450"><div class="body"><div class="top"><span class="tag guide">Guide</span></div><h3>Layers of the Sun</h3><p>From the core to the corona, layer by layer.</p><span class="go">Read more →</span></div></a>
+      <a class="card has-img" href="/stellar-classification/"><img class="media" src="/assets/img/red-supergiant.jpg" alt="A fiery red supergiant star" loading="lazy" decoding="async" width="800" height="450"><div class="body"><div class="top"><span class="tag guide">Essay</span></div><h3>Stellar classification</h3><p>The tidy letters that hide a spark: an essay on O, B, A, F, G, K, M.</p><span class="go">Read more →</span></div></a>
+      <a class="card" href="/the-nearest-50-stars/"><div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-orbit"/></svg><span class="tag guide">Reference</span></div><h3>The 50 nearest stars</h3><p>Distances, coordinates, spectral classes and known planets in a sortable table.</p><span class="go">Read more →</span></a>
+      <a class="card" href="/solar-wind/"><div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-sustain"/></svg><span class="tag guide">Guide</span></div><h3>The solar wind</h3><p>What it is, how spacecraft measure it and why it matters for satellites.</p><span class="go">Read more →</span></a>
+      <a class="card" href="/emp/"><div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-gear"/></svg><span class="tag guide">Guide</span></div><h3>Electromagnetic pulse (EMP)</h3><p>What creates one, from solar storms to weapons, and what it really does.</p><span class="go">Read more →</span></a>
+    </div>
+  </section>
 
-    <main>
-      
-      <div class="grid">
+  <section class="section" id="worlds" aria-labelledby="worlds-h">
+    <div class="section-head"><div><h2 id="worlds-h">Planets and other worlds</h2><p>Exoplanets, habitable zones and the long shot of making a world livable.</p></div></div>
+    <div class="cards">
+      <a class="card has-img" href="/known-exoplanets/"><img class="media" src="/assets/img/habitat-world.jpg" alt="Domed habitats on an alien world under a large moon" loading="lazy" decoding="async" width="800" height="450"><div class="body"><div class="top"><span class="tag guide">Guide</span></div><h3>Known exoplanets</h3><p>Super-Earths, hot Jupiters and what makes a planet habitable.</p><span class="go">Read more →</span></div></a>
+      <a class="card" href="/habitable-zone-calculator/"><div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-orbit"/></svg><span class="tag free">Calculator</span></div><h3>Habitable zone calculator</h3><p>Work out the range where liquid water could exist around a star.</p><span class="go">Open the calculator →</span></a>
+      <a class="card" href="/trappist-1/"><div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-orbit"/></svg><span class="tag guide">Guide</span></div><h3>TRAPPIST-1</h3><p>Seven Earth-sized worlds around one ultracool red dwarf, and what we know now.</p><span class="go">Read more →</span></a>
+      <a class="card" href="/terraforming-venus/"><div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-triage"/></svg><span class="tag guide">Guide</span></div><h3>Terraforming Venus</h3><p>The chemistry, constraints and resources it would take to save Venus.</p><span class="go">Read more →</span></a>
+    </div>
+  </section>
 
-     
+  <section class="section" id="getting-there" aria-labelledby="getting-there-h">
+    <div class="section-head"><div><h2 id="getting-there-h">Getting there</h2><p>Propulsion, spacecraft and why space engineering is so unforgiving.</p></div></div>
+    <div class="cards">
+      <a class="card has-img" href="/space-engines/"><img class="media" src="/assets/img/spacecraft.jpg" alt="A large spacecraft with solar arrays" loading="lazy" decoding="async" width="800" height="450"><div class="body"><div class="top"><span class="tag guide">Guide</span></div><h3>Space engines</h3><p>Engine types, terminal velocity and what is actually feasible.</p><span class="go">Read more →</span></div></a>
+      <a class="card has-img" href="/space-engineering-vs-software/"><img class="media" src="/assets/img/mars-rockets.jpg" alt="Two tall rockets and a rover on Mars" loading="lazy" decoding="async" width="800" height="450"><div class="body"><div class="top"><span class="tag guide">Essay</span></div><h3>Space engineering vs software</h3><p>No patches after launch: why space engineering is harder than software.</p><span class="go">Read more →</span></div></a>
+    </div>
+  </section>
 
-      </div>
+  <section class="section" id="learn" aria-labelledby="learn-h">
+    <div class="section-head"><div><h2 id="learn-h">Learn astrophysics</h2><p>Free, college-level lessons, and full aerospace engineering courses.</p></div><a class="more" href="/courses/">All courses →</a></div>
+    <div class="cards">
+      <a class="card has-img" href="/introduction-to-astrophysics/"><img class="media" src="/assets/img/full-moon.jpg" alt="The full Moon against a starfield" loading="lazy" decoding="async" width="800" height="450"><div class="body"><div class="top"><span class="tag free">Free course</span></div><h3>Introduction to astrophysics</h3><p>A college-level course outline: stars, galaxies, cosmology and exoplanets.</p><span class="go">See the outline →</span></div></a>
+      <a class="card" href="/astrophysics-module-1-lesson-1/"><div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-orbit"/></svg><span class="tag free">Lesson 1</span></div><h3>The scales of the universe</h3><p>Astronomical units, light-years and parsecs, and how big it all really is.</p><span class="go">Start lesson 1 →</span></a>
+      <a class="card has-img" href="/astrophysics-module-1-lesson-2/"><img class="media" src="/assets/img/pulsar.jpg" alt="A pulsar sending beams of light into space" loading="lazy" decoding="async" width="800" height="450"><div class="body"><div class="top"><span class="tag free">Lesson 2</span></div><h3>The electromagnetic spectrum</h3><p>Wavelength, frequency and energy, and what each kind of light tells us.</p><span class="go">Start lesson 2 →</span></div></a>
+      <a class="card" href="/courses/"><div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-rocket"/></svg><span class="tag free">Free courses</span></div><h3>Aerospace engineering courses</h3><p>Calculus, chemistry, physics and an introduction to aerospace engineering.</p><span class="go">Browse courses →</span></a>
+    </div>
+  </section>
 
-     
-      <div class="grid">
+  <aside class="band" aria-labelledby="band-h">
+    <div><h2 id="band-h">Want the full engineering path?</h2><p>Four free, self-paced, university-level courses take you from calculus to designing and flying a vehicle of your own.</p></div>
+    <div class="btns"><a class="btn primary" href="/courses/">Explore the courses</a></div>
+  </aside>
 
-        <!-- CARD 1 -->
-        <a class="card"
-           href="/spaceflight/"
-           data-card
-           data-keywords="foundational equations, orbits, variables, rocket equation"
-           aria-label="Core concepts">
-          <div class="kicker">Fundamentals</div>
-          <h3>Intro to Space Flight</h3>
-          <p>Foundations, variables, orbits, references</p>
-          <div class="meta">Explore <span class="arrow">→</span></div>
-        </a>
-
-        <!-- CARD 2 -->
-        <a class="card"
-           href="/the-nearest-50-stars/"
-           data-card
-           data-keywords="What are the nearest fifty stars"
-           aria-label="50 Nearest Stars">
-          <div class="kicker">Stellar Neighbors</div>
-          <h3>50 Nearest Stars</h3>
-          <p>Fifty closest stars or stellar objects, distances, coordinates, spectral classes</p>
-          <div class="meta">Explore <span class="arrow">→</span></div>
-        </a>
-
-        <!-- CARD 3 -->
-        <a class="card"
-           href="/habitable-zone-calculator/"
-           data-card
-           data-keywords="calculate the habitable zones around stars"
-           aria-label="Calculator">
-          <div class="kicker">Calculator</div>
-          <h3>Habitable Zone Calculator</h3>
-          <p>How to Calculate Habitable Zone Ranges</p>
-          <div class="meta">Explore <span class="arrow">→</span></div>
-        </a>
-
-        <!-- CARD 4 -->
-        <a class="card"
-           href="/lets-go-to-mars/"
-           data-card
-           data-keywords="WORKED EXAMPLES: EARTH–MARS HOHMANN TRANSFERS"
-           aria-label="Space">
-          <div class="kicker">Hohmann Transfers</div>
-          <h3>Let&#8217;s Go to Mars!</h3>
-          <p> Calculate a Hohmann transfer between Earth and Mars, both outbound and return.</p>
-          <div class="meta">Explore <span class="arrow">→</span></div>
-        </a>
-
-        <!-- CARD 5 -->
-        <a class="card"
-           href="/stellar-classes/"
-           data-card
-           data-keywords="stellar classes and sub-stellar classes"
-           aria-label="Stellar Classes">
-          <div class="kicker">OBAFGKM</div>
-          <h3>Stellar and Sub-Stellar Classes</h3>
-          <p>What each class means physically, typical effective temperature ranges, and real examples.</p>
-          <div class="meta">Explore <span class="arrow">→</span></div>
-        </a>
-
-        <!-- CARD 6 -->
-        <a class="card"
-           href="/layers-of-the-sun/"
-           data-card
-           data-keywords="tools templates calculators checklists downloads"
-           aria-label="Layers of the Sun">
-          <div class="kicker">Layers of the Sun</div>
-          <h3>Layers of the Sun</h3>
-          <p>Downloadables, checklists, and practical templates you can use immediately.</p>
-          <div class="meta">Explore <span class="arrow">→</span></div>
-        </a>
-
-<!-- CARD 7 -->
-        <a class="card"
-           href="/solar-wind/"
-           data-card
-           data-keywords="tools templates calculators checklists downloads"
-           aria-label="Collisionless Plasma">
-          <div class="kicker">Collisionless Plasma</div>
-          <h3>The Solar Wind</h3>
-          <p>Measuring the solar wind and how it changes over time.</p>
-          <div class="meta">Explore <span class="arrow">→</span></div>
-        </a>
-
-<!-- CARD 8 -->
-        <a class="card"
-           href="/space-engines/"
-           data-card
-           data-keywords="tools templates calculators checklists downloads"
-           aria-label="Space Engines">
-          <div class="kicker">Propulsion in Space</div>
-          <h3>Space Engines</h3>
-          <p>Engine types, terminal velocity, feasibility. </p>
-          <div class="meta">Explore <span class="arrow">→</span></div>
-        </a>
-
-<!-- CARD 9 -->
-        <a class="card"
-           href="/terraforming-venus/"
-           data-card
-           data-keywords="terraforming Venus"
-           aria-label="Venus">
-          <div class="kicker">Can Venus be saved?</div>
-          <h3>Terraforming Venus</h3>
-          <p>Chemical Reactions, System Constraints, and Resource Pathways</p>
-          <div class="meta">Explore <span class="arrow">→</span></div>
-        </a>
-
-<!-- CARD 10 -->
-        <a class="card"
-           href="/known-exoplanets/"
-           data-card
-           data-keywords="ExoPlanet, known exoplanets"
-           aria-label="Exoplanets and their stars">
-          <div class="kicker">Distant Worlds</div>
-          <h3>Known Exoplanets</h3>
-          <p>Super-Earths, hot Jupiters, and habitability</p>
-          <div class="meta">Explore <span class="arrow">→</span></div>
-        </a>
-
-<!-- CARD 11 -->
-        <a class="card"
-           href="/trappist-1/"
-           data-card
-           data-keywords="ExoPlanet, known exoplanets"
-           aria-label="Seven Worlds of TRAPPIST-1">
-          <div class="kicker">Seven Worlds of TRAPPIST-1</div>
-          <h3>TRAPPIST-1</h3>
-          <p>A cool M-class star&#8217;s seven rocky worlds are smaller than the Earth</p>
-          <div class="meta">Explore <span class="arrow">→</span></div>
-        </a>
-
-      </div>
-    </main>
-
-    <footer>
-      <div>© <span id="y"></span> All These Worlds</div>
-      <div>
-        <a href="/privacy/">Privacy</a> ·
-        <a href="/terms/">Terms</a>
-      </div>
-    </footer>
-
-  </div>
-
-  <script>
-    document.getElementById("y").textContent = new Date().getFullYear();
-  </script>
-</div>
+</main>
 <!-- site-footer -->
 <footer class="wp-block-template-part">
 <div class="wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--50)">
