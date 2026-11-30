@@ -200,3 +200,10 @@
 .atw .hero-split img{width:100%;height:auto;max-width:460px;justify-self:end;aspect-ratio:1/1;object-fit:cover;border-radius:24px;border:1px solid var(--atw-line);
   box-shadow:0 30px 80px rgba(0,0,0,.45)}
 @media (max-width:900px){.atw .hero-split{grid-template-columns:1fr}.atw .hero-split img{max-width:none;aspect-ratio:16/9;justify-self:stretch}}
+
+/* Filter chips (library) */
+.atw .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.atw .chip{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--atw-line-strong);background:transparent;color:var(--atw-ink-2);font:600 15px/1 var(--atw-font);cursor:pointer}
+.atw .chip:hover{border-color:var(--atw-violet);color:var(--atw-ink)}
+.atw .chip[aria-pressed="true"]{background:var(--atw-grad);color:var(--atw-on-grad);border-color:transparent}
+.atw .card[hidden]{display:none}

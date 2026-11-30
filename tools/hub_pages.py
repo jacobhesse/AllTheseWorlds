@@ -28,13 +28,14 @@ def img(name, alt=""):
 
 
 def card(c):
+    cat = ' data-cat="%s"' % c["cat"] if c.get("cat") else ""
     tag = '<span class="tag %s">%s</span>' % (c.get("kind", "guide"), E(c.get("label", "Guide")))
     go = '<span class="go">%s →</span>' % E(c.get("go", "Read more"))
     if c.get("img"):
-        return ('      <a class="card has-img" href="%s">%s<div class="body"><div class="top">%s</div><h3>%s</h3><p>%s</p>%s</div></a>\n'
-                % (c["href"], img(c["img"], c.get("alt", "")), tag, E(c["title"]), E(c["desc"]), go))
-    return ('      <a class="card" href="%s"><div class="top">%s%s</div><h3>%s</h3><p>%s</p>%s</a>\n'
-            % (c["href"], icon(c.get("icon", "guide")), tag, E(c["title"]), E(c["desc"]), go))
+        return ('      <a class="card has-img"%s href="%s">%s<div class="body"><div class="top">%s</div><h3>%s</h3><p>%s</p>%s</div></a>\n'
+                % (cat, c["href"], img(c["img"], c.get("alt", "")), tag, E(c["title"]), E(c["desc"]), go))
+    return ('      <a class="card"%s href="%s"><div class="top">%s%s</div><h3>%s</h3><p>%s</p>%s</a>\n'
+            % (cat, c["href"], icon(c.get("icon", "guide")), tag, E(c["title"]), E(c["desc"]), go))
 
 
 def feature(f):
@@ -53,12 +54,55 @@ def section(s):
             % (s["id"], s["id"], s["id"], E(s["title"]), E(s["sub"]), more, "".join(card(c) for c in s["cards"])))
 
 
+def library(lib):
+    """All articles with topic filter chips. Without JavaScript every card simply shows."""
+    chips = '<button type="button" class="chip" aria-pressed="true" data-f="all">All</button>' + "".join(
+        '<button type="button" class="chip" aria-pressed="false" data-f="%s">%s</button>' % (k, E(v)) for k, v in lib["cats"])
+    cards = []
+    for a in lib["articles"]:
+        c = dict(a)
+        words, desc = article_meta(a["href"])
+        c.setdefault("desc", desc)
+        c["cat"] = a["cat"]
+        c["kind"] = "guide"
+        mins = max(1, round(words / 230))
+        c["label"] = "%s · %s" % (dict(lib["cats"])[a["cat"]].split(" &")[0].split(" and")[0], a.get("kind_label") or "%d min" % mins)
+        c.setdefault("go", "Read")
+        cards.append(card(c))
+    js = """<script>
+(function(){var w=document.getElementById('library');if(!w)return;var chips=w.querySelectorAll('.chip'),cards=w.querySelectorAll('.card[data-cat]'),n=w.querySelector('.count');
+function set(f){chips.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.f===f?'true':'false')});var k=0;cards.forEach(function(c){var on=f==='all'||c.dataset.cat===f;c.hidden=!on;if(on)k++});if(n)n.textContent=k+(k===1?' article':' articles');}
+chips.forEach(function(c){c.addEventListener('click',function(){set(c.dataset.f)})});set('all');})();
+</script>"""
+    return ('  <section class="section" id="library" aria-labelledby="library-h">\n    <div class="section-head"><div><h2 id="library-h">%s</h2><p>%s</p></div><span class="count muted small" aria-live="polite"></span></div>\n'
+            '    <div class="chips" role="group" aria-label="Filter by topic">%s</div>\n    <div class="cards">\n%s    </div>\n  </section>\n%s\n\n'
+            % (E(lib["title"]), E(lib["sub"]), chips, "".join(cards), js))
+
+
+def article_meta(href):
+    s = (PUBLIC / href.strip("/") / "index.html").read_text(encoding="utf-8")
+    d = re.search(r'<meta name="description" content="([^"]*)"', s)
+    desc = html.unescape(d.group(1)) if d else ""
+    if len(desc) > 125:
+        cut = desc[:125].rsplit(" ", 1)[0].rstrip(",;:")
+        desc = (desc.split(". ")[0] + ".") if len(desc.split(". ")[0]) <= 140 else cut + "…"
+    a, b = s.find("<!-- /site-header -->"), s.find("<!-- site-footer -->")
+    body = re.sub(r"<(script|style|svg|nav)[^>]*>.*?</\1>", "", s[a:b], flags=re.S)
+    m = re.search(r'<article class="prose">(.*?)</article>', body, re.S)
+    if m:  # same count the article template uses for its byline
+        return len(re.findall(r"[A-Za-z0-9’']+", re.sub(r"<[^>]+>", " ", m.group(1)))), desc
+    words = len(re.findall(r"[A-Za-z]{2,}", html.unescape(re.sub(r"<[^>]+>", " ", body))))
+    return words, desc
+
+
 def build(cfg, old):
     h = cfg["hero"]
     btns = "".join('<a class="btn%s" href="%s">%s</a>' % (" primary" if i == 0 else "", b[1], E(b[0])) for i, b in enumerate(h["buttons"]))
     text = ('<span class="eyebrow">%s</span>\n      <h1>%s</h1>\n      <p class="lede">%s</p>\n      <div class="btns">%s</div>'
             % (E(h["eyebrow"]), E(h["title"]), E(h["lede"]), btns))
-    if h["style"] == "photo":
+    if h["style"] == "art":
+        hero = '  <header class="hero">\n    <div>\n      %s\n    </div>\n    <div class="hero-art">%s</div>\n  </header>\n' % (text, h["art"])
+    elif h["style"] == "photo":
         hero = '  <header class="hero-photo" style="background-image:url(/assets/img/%s.jpg)">\n      %s\n  </header>\n' % (h["img"], text)
     else:
         hero = ('  <header class="hero-split">\n    <div>\n      %s\n    </div>\n    <img src="/assets/img/%s.jpg" alt="%s" width="1000" height="1000">\n  </header>\n'
@@ -69,7 +113,8 @@ def build(cfg, old):
     b = cfg["band"]
     band = ('  <aside class="band" aria-labelledby="band-h">\n    <div><h2 id="band-h">%s</h2><p>%s</p></div>\n    <div class="btns"><a class="btn primary" href="%s">%s</a></div>\n  </aside>\n'
             % (E(b["title"]), E(b["text"]), b["href"], E(b["cta"])))
-    main = ('<main class="atw" id="wp--skip-link--target">\n\n' + hero + "\n" + start + "".join(section(s) for s in cfg["sections"]) + band + "\n</main>\n")
+    lib = library(cfg["library"]) if cfg.get("library") else ""
+    main = ('<main class="atw" id="wp--skip-link--target">\n\n' + hero + "\n" + start + lib + "".join(section(s) for s in cfg.get("sections", [])) + band + "\n</main>\n")
 
     head = old[:old.index("</head>")]
     head = re.sub(r"\s*<style[^>]*>.*?</style>", "", head, flags=re.S)
@@ -80,6 +125,7 @@ def build(cfg, old):
         head += '\n<link rel="stylesheet" href="/assets/atw.css">\n'
     if 'rel="canonical"' not in head:
         head += '<link rel="canonical" href="https://alltheseworlds.us/%s/" />\n' % cfg["slug"]
+    head = re.sub(r'\s*<meta property="og:image"[^>]*>', "", head)
     head += '<meta property="og:image" content="https://alltheseworlds.us/assets/img/%s.jpg" />\n' % cfg["og_image"]
     a = old.index("<!-- site-header -->")
     bh = old.index("<!-- /site-header -->") + len("<!-- /site-header -->")
@@ -88,6 +134,21 @@ def build(cfg, old):
     return (head + "</head>\n<body>\n<a class=\"skip-link screen-reader-text\" href=\"#wp--skip-link--target\">Skip to content</a>\n"
             "<div class=\"wp-site-blocks\">\n" + old[a:bh] + "\n" + main + old[f:g] + "\n</div>\n</body>\n</html>\n")
 
+
+HOME_ART = '''<svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+        <defs><radialGradient id="hm-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7ee0cf" stop-opacity=".22"/><stop offset=".55" stop-color="#a99bff" stop-opacity=".16"/><stop offset="1" stop-color="#a99bff" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="200" cy="200" r="195" fill="url(#hm-glow)"/>
+        <g fill="none" stroke="#3d2f5a" stroke-width="1.5"><ellipse cx="200" cy="200" rx="170" ry="70" transform="rotate(-24 200 200)"/><ellipse cx="200" cy="200" rx="120" ry="150" transform="rotate(18 200 200)" stroke-dasharray="3 6"/></g>
+        <circle cx="200" cy="200" r="62" fill="#241842" stroke="#7f6bd1" stroke-width="1.5"/>
+        <use href="/assets/icons.svg#i-orbit" x="160" y="160" width="80" height="80" style="color:#7ee0cf;--ic-accent:rgba(196,176,255,.3)"/>
+        <g style="color:#c4b0ff;--ic-accent:rgba(196,176,255,.22);--ic-solid:#1d1330">
+          <circle cx="62" cy="128" r="30" fill="#1d1330" stroke="#5a4a80" stroke-width="1.5"/><use href="/assets/icons.svg#i-shield" x="43" y="109" width="38" height="38"/>
+          <circle cx="340" cy="120" r="30" fill="#1d1330" stroke="#5a4a80" stroke-width="1.5"/><use href="/assets/icons.svg#i-rocket" x="321" y="101" width="38" height="38"/>
+          <circle cx="300" cy="318" r="30" fill="#1d1330" stroke="#5a4a80" stroke-width="1.5"/><use href="/assets/icons.svg#i-delivery" x="281" y="299" width="38" height="38"/>
+          <circle cx="104" cy="320" r="30" fill="#1d1330" stroke="#5a4a80" stroke-width="1.5"/><use href="/assets/icons.svg#i-ai" x="85" y="301" width="38" height="38"/>
+        </g>
+        <g fill="#7ee0cf"><circle cx="200" cy="40" r="3.5"/><circle cx="372" cy="230" r="3"/><circle cx="30" cy="250" r="2.5"/></g>
+      </svg>'''
 
 HUBS = {
     "space": {
@@ -163,10 +224,100 @@ HUBS = {
         ],
         "band": {"title": "Have a project that needs a reset?", "text": "Whether it’s a launch that needs a plan or a program that has drifted, tell me where it stands and I’ll suggest a practical next step.", "href": "/consulting/#contact", "cta": "Start a conversation"},
     },
+    "blog": {
+        "slug": "blog", "og_image": "star-classes",
+        "title": "Articles & Essays | All These Worlds",
+        "description": "Every article on All These Worlds: security and AI governance, project management and leadership, digital transformation, and space science.",
+        "hero": {"style": "photo", "img": "space-starfield", "eyebrow": "The library",
+                 "title": "Articles, essays and references.",
+                 "lede": "Security and AI governance, project delivery and leadership, digital transformation and the science of space, written to be useful and to be understood.",
+                 "buttons": [("Browse everything", "#library"), ("Work with me", "/consulting/")]},
+        "start": {"title": "Start with these", "sub": "Three pieces readers come back to.",
+                  "features": [
+                      {"href": "/why-most-soc-2-projects-become-documentation-theater/", "icon": "compliance", "q": "Essay · 8 min",
+                       "title": "Why most SOC 2 projects become documentation theater", "desc": "Why so many SOC 2 efforts look organized on the surface while failing to build a real control environment.", "go": "Read the essay"},
+                      {"href": "/ai-governance/", "icon": "ai", "q": "Guide · 5 min",
+                       "title": "What belongs in an AI governance policy", "desc": "Accountability, permitted uses, risk assessment, controls and monitoring: the sixteen elements, explained.", "go": "Read the guide"},
+                      {"href": "/lets-go-to-mars/", "img": "mars-lander", "alt": "A lander and habitat modules on the surface of Mars", "q": "Worked examples",
+                       "title": "Let’s go to Mars", "desc": "Calculate an Earth–Mars Hohmann transfer: transfer time, delta-v and the launch window.", "go": "Plan the trip"}]},
+        "library": {"title": "All articles", "sub": "Filter by topic, or browse everything.",
+            "cats": [("sec", "Security & AI"), ("pm", "Projects & leadership"), ("dt", "Transformation & work"), ("space", "Space & science")],
+            "articles": [
+                {"href": "/why-most-soc-2-projects-become-documentation-theater/", "cat": "sec", "icon": "compliance", "title": "Why most SOC 2 projects become documentation theater"},
+                {"href": "/ai-governance/", "cat": "sec", "icon": "ai", "title": "What belongs in an AI governance policy"},
+                {"href": "/iso-vs-soc-2/", "cat": "sec", "icon": "triage", "title": "ISO 27001 vs SOC 2: which do you need?"},
+                {"href": "/iso-27001/", "cat": "sec", "icon": "delivery", "title": "An ISO 27001:2022 implementation plan for small teams"},
+                {"href": "/nist-800/", "cat": "sec", "icon": "guide", "title": "The NIST SP 800 series, in plain English"},
+                {"href": "/cybersecurity-roles-and-ai/", "cat": "sec", "icon": "partner", "title": "How AI is changing cybersecurity roles"},
+                {"href": "/who-can-access-messages/", "cat": "sec", "icon": "lock", "title": "Can your employer read your messages?"},
+                {"href": "/how-long-will-they-keep-my-emails/", "cat": "sec", "icon": "lock", "title": "How long will they keep my emails?"},
+                {"href": "/phases-of-project-management/", "cat": "pm", "img": "pm-phases", "alt": "The five phases of project management", "title": "The five phases of project management"},
+                {"href": "/project-management-core-concepts/", "cat": "pm", "img": "pm-wbs", "alt": "A work breakdown structure on a wall of sticky notes", "title": "Project management core concepts and formulas"},
+                {"href": "/project-management-formulas/", "cat": "pm", "icon": "triage", "title": "Project management formulas by domain"},
+                {"href": "/ai-in-project-management/", "cat": "pm", "icon": "ai", "title": "How AI is influencing project management"},
+                {"href": "/modern-trends-in-project-management/", "cat": "pm", "icon": "gear", "title": "Modern project management: beyond admin work"},
+                {"href": "/pmo-leadership-at-the-intersection-of-ai-and-platforms/", "cat": "pm", "icon": "partner", "title": "PMO leadership at the AI and platform intersection"},
+                {"href": "/project-management-vs-goal-setting/", "cat": "pm", "icon": "delivery", "title": "Project management vs goal setting"},
+                {"href": "/when-dt-fails/", "cat": "dt", "icon": "delivery", "title": "Why digital transformation fails more often than it succeeds"},
+                {"href": "/good-leadership-is-not-universally-interpreted/", "cat": "dt", "icon": "partner", "title": "Good leadership is not universally interpreted"},
+                {"href": "/globalization-and-de-globalization/", "cat": "dt", "icon": "orbit", "title": "How globalization changed the way work is coordinated"},
+                {"href": "/why-humans-trust-software-more-than-they-should/", "cat": "dt", "icon": "guide", "title": "Why humans trust software more than they should"},
+                {"href": "/lets-go-to-mars/", "cat": "space", "img": "mars-lander", "alt": "A lander on Mars", "title": "Let’s go to Mars: Hohmann transfers, worked"},
+                {"href": "/stellar-classes/", "cat": "space", "img": "star-classes", "alt": "Seven stars from blue O to red M", "title": "Stellar and sub-stellar classes"},
+                {"href": "/stellar-classification/", "cat": "space", "img": "red-supergiant", "alt": "A red supergiant star", "title": "Stellar classification: the tidy letters that hide a spark"},
+                {"href": "/layers-of-the-sun/", "cat": "space", "img": "sun-layers", "alt": "A cutaway of the Sun", "title": "Layers of the Sun, core to corona"},
+                {"href": "/spaceflight/", "cat": "space", "img": "rocket-launch", "alt": "A rocket climbing through clouds", "title": "Introduction to spaceflight"},
+                {"href": "/space-engines/", "cat": "space", "img": "spacecraft", "alt": "A large spacecraft", "title": "Space engines: specific impulse and what’s feasible"},
+                {"href": "/space-engineering-vs-software/", "cat": "space", "img": "mars-rockets", "alt": "Rockets and a rover on Mars", "title": "Why space engineering is harder than software"},
+                {"href": "/known-exoplanets/", "cat": "space", "img": "habitat-world", "alt": "Habitats on an alien world", "title": "The closest confirmed exoplanets"},
+                {"href": "/trappist-1/", "cat": "space", "icon": "orbit", "title": "TRAPPIST-1 and its seven rocky worlds"},
+                {"href": "/solar-wind/", "cat": "space", "icon": "sustain", "title": "The solar wind: what it is and why it matters"},
+                {"href": "/terraforming-venus/", "cat": "space", "icon": "triage", "title": "Terraforming Venus: chemistry and constraints"},
+                {"href": "/emp/", "cat": "space", "icon": "gear", "title": "Electromagnetic pulse: what it really does"},
+                {"href": "/the-nearest-50-stars/", "cat": "space", "icon": "orbit", "title": "The 50 nearest stars", "kind_label": "Reference"},
+            ]},
+        "band": {"title": "Reading about a problem you actually have?", "text": "If an article describes something your team is dealing with, I can help with it directly: security, compliance, AI governance or delivery.", "href": "/consulting/", "cta": "Work with me"},
+    },
+    "home": {
+        "slug": "", "path": "", "og_image": "mars-lander",
+        "title": "All These Worlds | Security, Compliance, Projects & Space",
+        "description": "Consulting, free courses and writing from Jacob Hesse: security and compliance, AI governance, project delivery, digital transformation and space science.",
+        "hero": {"style": "art", "art": HOME_ART, "eyebrow": "All These Worlds",
+                 "title": "Ideas, tools and help for the worlds you’re building.",
+                 "lede": "Security, compliance and AI governance for growing companies. Project delivery that lands. Free courses and writing on everything from earned value to Mars transfers.",
+                 "buttons": [("Work with me", "/consulting/"), ("Browse the library", "/blog/")]},
+        "start": {"title": "Three ways in", "sub": "Pick the one that fits why you’re here.",
+                  "features": [
+                      {"href": "/consulting/", "icon": "shield", "q": "Work with me",
+                       "title": "All These Worlds Consulting", "desc": "Fractional CISO, SOC 2 and ISO 27001 readiness, AI governance and project delivery. Taking three new clients in the first quarter of 2027.", "go": "See the ways to work together"},
+                      {"href": "/courses/", "img": "rocket-launch", "alt": "A rocket climbing through clouds at sunrise", "q": "Learn",
+                       "title": "Free courses", "desc": "University-level aerospace engineering courses, a free AIGP foundations course, and courses in management and operations.", "go": "Browse the courses"},
+                      {"href": "/blog/", "img": "star-classes", "alt": "Seven stars from blue O to red M", "q": "Explore",
+                       "title": "The library", "desc": "Articles and essays on security, AI, projects, transformation and space, with calculators and references.", "go": "Start reading"}]},
+        "sections": [
+            {"id": "free", "title": "Free tools and resources", "sub": "Useful today, no sign-up required.", "cards": [
+                {"href": "/ai-governance-scorecard/", "icon": "assess", "kind": "free", "label": "Free", "title": "AI Governance Readiness Scorecard", "desc": "18 questions, about 4 minutes, to see how ready you are for customers’ AI questions.", "go": "Take the scorecard"},
+                {"href": "/ai-line-of-sight/", "icon": "approve", "kind": "free", "label": "Free course", "title": "AIGP Foundations course", "desc": "All four AIGP domains, with 108 practice questions.", "go": "Get the course"},
+                {"href": "/hipaa-kit/", "icon": "health", "kind": "free", "label": "Free kit", "title": "HIPAA Compliance Starter Kit", "desc": "Policies, procedures, templates and checklists to start a program.", "go": "Get the kit"},
+                {"href": "/fractional-ciso/", "icon": "foundation", "kind": "free", "label": "Free kit", "title": "Fractional CISO Readiness Kit", "desc": "See where your security stands and whether you need a CISO.", "go": "Get the kit"},
+                {"href": "/habitable-zone-calculator/", "icon": "orbit", "kind": "free", "label": "Calculator", "title": "Habitable zone calculator", "desc": "Where could liquid water exist around a star?", "go": "Open the calculator"},
+                {"href": "/solar-sizer/", "icon": "rocket", "kind": "free", "label": "Tool", "title": "Solar Sizer", "desc": "Size a solar system for a home, RV, cabin or single device.", "go": "Open the tool"}]},
+            {"id": "writing", "title": "Recent writing", "sub": "A few pieces worth starting with.", "more": ("/blog/", "All articles"), "cards": [
+                {"href": "/why-most-soc-2-projects-become-documentation-theater/", "icon": "compliance", "label": "Essay", "title": "Why most SOC 2 projects become documentation theater", "desc": "What goes wrong when SOC 2 turns into paperwork, and what real readiness looks like."},
+                {"href": "/ai-governance/", "icon": "ai", "label": "Guide", "title": "What belongs in an AI governance policy", "desc": "The elements every AI policy needs, from accountability to monitoring."},
+                {"href": "/space-engineering-vs-software/", "img": "mars-rockets", "alt": "Two rockets and a rover on Mars", "label": "Essay", "title": "Why space engineering is harder than software", "desc": "No patches after launch, and what that teaches every engineer."}]},
+            {"id": "subjects", "title": "Explore by subject", "sub": "Every part of the site, by topic.", "cards": [
+                {"href": "/compliance/", "icon": "shield", "label": "Section", "title": "Compliance & information security", "desc": "SOC 2, ISO 27001, HIPAA, AI governance and privacy at work.", "go": "Explore"},
+                {"href": "/project-management-3/", "img": "pm-wbs", "alt": "A work breakdown structure on a wall", "label": "Section", "title": "Project management", "desc": "Fundamentals, formulas, modern practice and delivery help.", "go": "Explore"},
+                {"href": "/space/", "img": "sun-layers", "alt": "A cutaway of the Sun", "label": "Section", "title": "Space & astrophysics", "desc": "Spaceflight, stars, the Sun, exoplanets and free lessons.", "go": "Explore"},
+                {"href": "/digital-transformation/", "icon": "delivery", "label": "Section", "title": "Digital transformation", "desc": "Change readiness, why transformations fail and how to get it right.", "go": "Explore"}]},
+        ],
+        "band": {"title": "Working on something hard?", "text": "Whether it’s an audit deadline, AI questions in a security review or a project that has drifted, tell me where it stands. I’m taking on three new clients in the first quarter of 2027.", "href": "/consulting/#contact", "cta": "Start a conversation"},
+    },
 }
 
 if __name__ == "__main__":
     for slug in sys.argv[1:]:
-        p = PUBLIC / slug / "index.html"
+        p = PUBLIC / HUBS[slug].get("path", slug) / "index.html"
         p.write_text(build(HUBS[slug], p.read_text(encoding="utf-8")), encoding="utf-8")
         print("built", slug)
