@@ -94,3 +94,20 @@
 .cx .topics a,.cx .topics span{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-size:15px}
 .cx .topics a:hover{border-color:var(--accent)}
 @media (max-width:900px){.cx .ladder{grid-template-columns:1fr}.cx .rung:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-17px;transform:translateX(50%)}}
+
+/* Icons (from /assets/icons.svg) */
+.cx .ic{display:block;width:52px;height:52px;padding:10px;margin:0 0 14px;border-radius:14px;background:#241842;border:1px solid var(--line);color:var(--teal);--ic-accent:rgba(196,176,255,.22);--ic-solid:#241842;box-sizing:border-box}
+.cx .step .ic{margin-bottom:12px}
+.cx .step::before{display:none}
+
+/* SOC 2 timeline diagram */
+.cx .tl{margin:0;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 18px 14px;-webkit-overflow-scrolling:touch}
+.cx .tl svg{display:block;width:100%;min-width:820px;height:auto}
+.cx #tl-cap{margin-top:10px}
+.cx .tl-list{display:none;list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+.cx .tl-list li{position:relative;margin:0 0 22px}
+.cx .tl-list li::before{content:"";position:absolute;left:-30px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px #140c22}
+.cx .tl-list .when{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.cx .tl-list p{margin:0 0 6px;color:var(--muted)}
+.cx .tl-list b{color:var(--ink)}
+@media (max-width:760px){.cx .tl{display:none}.cx .tl-list{display:block}}
