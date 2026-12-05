@@ -116,12 +116,6 @@ a { color: var(--accent); }
 .cta .btn.primary { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 .cta .btn.ghost { background: transparent; color: var(--paper); border-color: color-mix(in srgb, var(--paper) 50%, transparent); }
 .allgood { margin-top: 22px; padding: 16px; border-radius: var(--radius); background: var(--ok-wash); color: var(--ok); font-weight: 600; }
-.signup { margin-top: 26px; padding: 22px; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--radius); display: grid; gap: 10px; }
-.signup form { display: grid; gap: 8px; }
-.signup label { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
-.signup input[type="email"] { flex: 1 1 240px; min-width: 0; font: inherit; font-size: 15px; color: var(--ink); background: var(--paper); border: 1px solid var(--rule-strong); border-radius: var(--radius); padding: 10px 12px; }
-.signup .consent { display: flex; gap: 8px; align-items: center; font-weight: 400; }
-.signup .fine { font-size: 12.5px; color: var(--ink-soft); }
 footer.foot { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 13px; color: var(--ink-soft); }
 @media (prefers-reduced-motion: reduce) { .bar > span { transition: none; } }
 </style>
@@ -173,17 +167,6 @@ footer.foot { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--r
     <p class="muted" style="margin-top:4px">Ranked by what a customer or auditor is most likely to ask for. Red items are the gaps most likely to stall a customer review.</p>
     <div class="gaps" id="gapList"></div>
 
-    <div class="signup" id="signupBox" hidden>
-      <h2>Get practical AI governance notes</h2>
-      <p class="muted">Short notes for small security and compliance teams: new questions showing up in customer questionnaires, regulatory changes worth knowing about, and new templates. Sent occasionally. Unsubscribe any time.</p>
-      <form id="mcForm" novalidate>
-        <label for="mcEmail">Work email</label>
-        <div class="row"><input type="email" id="mcEmail" autocomplete="email" placeholder="you@company.com" required><button class="btn primary" type="submit" id="mcBtn">Sign up</button></div>
-        <label class="consent"><input type="checkbox" id="mcShare" checked> Include my score and level, so the notes fit where I am</label>
-      </form>
-      <p class="status-line" id="mcStatus" aria-live="polite"></p>
-      <p class="fine">Only your email, and your score and level if ticked, go to our email provider (Mailchimp). Your answers stay in your browser. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>
-    </div>
 
     <div class="cta">
       <span class="eyebrow" style="color:inherit;opacity:.8">Close the gaps in about 30 days</span>

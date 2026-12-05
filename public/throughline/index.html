@@ -387,7 +387,7 @@ footer.site { border-top: 1px solid var(--rule); padding-block: 28px 40px; font-
             <p class="status-line" id="wlStatus" aria-live="polite"></p>
             <p class="fine">We send your email to Mailchimp for this list only. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>
           </form>
-          <a class="btn waitlist-fallback" href="/" target="_blank" rel="noopener" hidden>Contact us to join the waitlist</a>
+          <a class="btn waitlist-fallback" href="/contact/?topic=throughline&amp;from=/throughline/" hidden>Ask to be told when it launches</a>
         </div>
       </div>
       <p class="note">An optional annual update plan covers new versions of NIST AI RMF, ISO/IEC 42001 guidance and the AI laws in the kit.</p>
@@ -430,7 +430,7 @@ footer.site { border-top: 1px solid var(--rule); padding-block: 28px 40px; font-
   var SCORECARD_URL = "/tools/ai-governance-readiness-scorecard.html";
   var $ = function (id) { return document.getElementById(id); };
   document.querySelectorAll("a.score").forEach(function (a) { a.href = SCORECARD_URL + "?utm_source=throughline-page"; a.target = "_blank"; a.rel = "noopener"; });
-  document.querySelectorAll("a.buy-real").forEach(function (a) { if (BUY_URL) { a.href = BUY_URL; } else { a.href = "#pricing"; a.title = "Checkout link coming soon"; } });
+  document.querySelectorAll("a.buy-real").forEach(function (a) { if (BUY_URL) { a.href = BUY_URL; } else { a.href = "/contact/?topic=throughline&from=/throughline/"; a.textContent = a.textContent.replace(/^Buy\b/, "Request"); } });
   // ---------- Mailchimp signup ----------
   // Paste the form action URL from Mailchimp: Audience > Signup forms > Embedded forms > copy the URL in action="...".
   var MC_ACTION = "";

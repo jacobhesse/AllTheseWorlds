@@ -10,11 +10,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact – All These Worlds</title>
-<meta name="description" content="Get in touch with All These Worlds about consulting, courses or anything on the site." />
+<meta name="description" content="Contact Jacob Hesse at All These Worlds about security and compliance consulting, project delivery, teaching, Throughline or anything on the site." />
 <link rel="icon" href="/wp-content/uploads/2025/11/cropped-0_3-25456-no-background.png">
 <link rel="stylesheet" href="/assets/theme.css">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="canonical" href="https://alltheseworlds.us/contact/" />
+<link rel="stylesheet" href="/assets/atw.css">
+<link rel="stylesheet" href="/assets/consulting.css">
+<style>
+.cx .hero h1{max-width:none}
+.cx .contact{margin-top:8px}
+.cx .alt{margin-top:22px;display:grid;gap:12px}
+.cx .alt a{display:flex;gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.cx .alt a:hover{border-color:var(--accent)}
+.cx .alt .icon{width:26px;height:26px;flex:none;color:var(--teal)}
+.cx .alt small{display:block;color:var(--faint);font-size:13px}
+@media (max-width:760px){.cx .contact form{order:-1}.cx .contact h2{margin-top:12px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ContactPage","url":"https://alltheseworlds.us/contact/","name":"Contact All These Worlds",
+ "mainEntity":{"@type":"Organization","name":"All These Worlds Are Yours, LLC","url":"https://alltheseworlds.us/",
+  "contactPoint":{"@type":"ContactPoint","contactType":"customer service","email":"jacob.hesse@alltheseworlds.us"}}}
+</script>
 </head>
 <body>
 <a class="skip-link screen-reader-text" href="#wp--skip-link--target">Skip to content</a>
@@ -22,11 +39,63 @@
 <!-- site-header -->
 <div data-atw-topbar style="height:52px"></div>
 <!-- /site-header -->
-<div class="entry-content alignfull wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained">
-<h1>Contact</h1>
-<p>The best way to reach me is on <a href="https://www.linkedin.com/in/jacob-hesse/">LinkedIn</a>.</p>
-<!-- Add an email link or a Formspree form here if you want one. -->
-</div>
+<main class="cx" id="wp--skip-link--target">
+  <section class="hero" style="margin-top:0">
+    <span class="eyebrow">Contact</span>
+    <h1>Get in touch</h1>
+    <p class="lede">Consulting, a kit or product question, teaching, or something you read here. Pick a topic so your message reaches me with the right context. I read every message myself and reply personally.</p>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h" style="margin-top:24px">
+    <div class="contact">
+      <div>
+        <h2 id="contact-h">Other ways to reach me</h2>
+        <div class="alt">
+          <a href="mailto:jacob.hesse@alltheseworlds.us?subject=Hello%20from%20alltheseworlds.us"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-talk"/></svg><span>jacob.hesse@alltheseworlds.us<small>Email directly</small></span></a>
+          <a href="https://www.linkedin.com/in/jacob-hesse/" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-partner"/></svg><span>LinkedIn<small>Connect or send a message</small></span></a>
+          <a href="/consulting/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-shield"/></svg><span>See how I work<small>Consulting offers and current availability</small></span></a>
+        </div>
+      </div>
+      <form action="https://formspree.io/f/mlgrevgd" method="POST" id="contact-form">
+        <input type="hidden" name="_subject" id="cf-subject" value="Website contact (alltheseworlds.us/contact)" />
+        <input type="hidden" name="page" id="cf-page" value="/contact/" />
+        <div class="row2">
+          <div><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" required /></div>
+          <div><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required /></div>
+        </div>
+        <div><label for="cf-company">Company (optional)</label><input id="cf-company" name="company" autocomplete="organization" /></div>
+        <div><label for="cf-topic">Topic</label>
+          <select id="cf-topic" name="topic">
+            <option value="consulting">Consulting: general</option>
+            <option value="vciso">Fractional CISO / vCISO</option>
+            <option value="soc2">SOC 2 readiness</option>
+            <option value="iso">ISO 27001 readiness</option>
+            <option value="hipaa">HIPAA compliance or the HIPAA kit</option>
+            <option value="ai">AI governance</option>
+            <option value="throughline">Throughline (reserve a spot or ask a question)</option>
+            <option value="pm">Project delivery or digital transformation</option>
+            <option value="teaching">Teaching, speaking or collaboration</option>
+            <option value="space">Space and astronomy articles</option>
+            <option value="other" selected>Something else</option>
+          </select>
+        </div>
+        <div><label for="cf-message">Message</label><textarea id="cf-message" name="message" rows="6" required placeholder="What’s going on, and how can I help?"></textarea></div>
+        <button type="submit">Send message</button>
+        <p class="note">Your message goes to Jacob through Formspree, our form provider. See the <a href="/privacy/">privacy policy</a>.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  var sel=document.getElementById("cf-topic"),subj=document.getElementById("cf-subject"),page=document.getElementById("cf-page");
+  var q=new URLSearchParams(location.search),t=q.get("topic"),from=q.get("from");
+  if(t&&sel.querySelector('option[value="'+t.replace(/[^a-z0-9-]/gi,"")+'"]'))sel.value=t;
+  if(from&&/^\/[a-z0-9\/-]*$/i.test(from))page.value=from;
+  function set(){subj.value=sel.options[sel.selectedIndex].text.split(" (")[0]+" (alltheseworlds.us"+page.value+")";}
+  sel.addEventListener("change",set);set();
+})();
+</script>
 <!-- site-footer -->
 <footer class="wp-block-template-part">
 <div class="wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--50)">
