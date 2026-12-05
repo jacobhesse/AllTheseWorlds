@@ -59,30 +59,37 @@
   </header>
 
   <div class="art-body">
+    <aside class="toc" aria-label="On this page">
+      <b>On this page</b>
+      <ol><li><a href="#the-practical-difference">The practical difference</a></li><li><a href="#when-iso-27001-is-usually-the-right-move">When ISO 27001 is usually the right move</a></li><li><a href="#when-soc-2-is-usually-the-right-move">When SOC 2 is usually the right move</a></li><li><a href="#decision-matrix-choose-based-on-what-your-customers-will-act">Decision matrix: choose based on what your customers will actually accept</a></li><li><a href="#the-path-i-recommend-for-most-growing-companies">The path I recommend for most growing companies</a></li><li><a href="#quick-guidance">Quick guidance</a></li><li><a href="#common-misconceptions">Common misconceptions</a></li><li><a href="#what-done-looks-like">What “done” looks like</a></li></ol>
+      <a class="toc-cta" href="/soc-2/">See the SOC 2 path →</a>
+    </aside>
     <article class="prose">
 <h2 id="the-practical-difference">The practical difference</h2>
 <p>Think of <strong>ISO 27001</strong> as an independently certified full information security management system (ISMS): a structured, auditable program for managing risk, improving controls, and continuously operating security as a business capability. Think of <strong>SOC 2</strong> as an assurance report focused on how your controls perform against specific Trust Services Criteria (most commonly Security, often with Availability, Confidentiality, and others).</p>
 <p>If you want a durable compliance backbone that can support multiple frameworks, ISO 27001 tends to be the better long-game. If you need a fast, customer-recognized assurance artifact in North American SaaS procurement cycles, SOC 2 is often the shortest path.</p>
 <h2 id="when-iso-27001-is-usually-the-right-move">When ISO 27001 is usually the right move</h2>
-<p>ISO 27001 is typically the right choice when you want a globally recognized certification, you need to build a repeatable security program, or you expect to layer additional requirements later (privacy, vendor risk, sector-specific controls). It is also a strong fit when leadership wants security to be governed like operations: defined roles, measured objectives, internal audits, management reviews, and continuous improvement.</p>Best for: long-term governance Global recognition Scales across frameworks
+<p>ISO 27001 is typically the right choice when you want a globally recognized certification, you need to build a repeatable security program, or you expect to layer additional requirements later (privacy, vendor risk, sector-specific controls). It is also a strong fit when leadership wants security to be governed like operations: defined roles, measured objectives, internal audits, management reviews, and continuous improvement.</p>
+<span class="pill">Best for: long-term governance</span> <span class="pill">Global recognition</span> <span class="pill">Scales across frameworks</span>
 <h2 id="when-soc-2-is-usually-the-right-move">When SOC 2 is usually the right move</h2>
-<p>SOC 2 is typically the right choice when your buyers, partners, or enterprise prospects explicitly request a SOC 2 report, or when your company’s commercial motion is heavily US-centric and driven by security questionnaires. SOC 2 is also common when you want an assurance deliverable that maps cleanly into vendor risk workflows and can be produced as Type I (design) and later Type II (operating effectiveness).</p>Best for: US enterprise procurement Vendor due diligence SaaS credibility signal
+<p>SOC 2 is typically the right choice when your buyers, partners, or enterprise prospects explicitly request a SOC 2 report, or when your company’s commercial motion is heavily US-centric and driven by security questionnaires. SOC 2 is also common when you want an assurance deliverable that maps cleanly into vendor risk workflows and can be produced as Type I (design) and later Type II (operating effectiveness).</p>
+<span class="pill">Best for: US enterprise procurement</span> <span class="pill">Vendor due diligence</span> <span class="pill">SaaS credibility signal</span>
 <h2 id="decision-matrix-choose-based-on-what-your-customers-will-act">Decision matrix: choose based on what your customers will actually accept</h2>
-<table>
+<table class="stack">
 <thead>
 <tr><th>Situation</th> <th>Best default</th> <th>Why this tends to work</th>
 </tr>
 </thead>
 <tbody>
-<tr><td>Your enterprise prospects are explicitly asking for a SOC 2 report</td> <td> SOC 2 first </td> <td>It directly satisfies a common procurement checkbox without needing extra translation.</td>
+<tr><td data-label="Situation">Your enterprise prospects are explicitly asking for a SOC 2 report</td> <td data-label="Best default"> <span class="pill warn">SOC 2 first</span> </td> <td data-label="Why this tends to work">It directly satisfies a common procurement checkbox without needing extra translation.</td>
 </tr>
-<tr><td>You need a globally understood security credential across regions and industries</td> <td> ISO 27001 </td> <td>ISO certification is widely recognized and positions security as an operating system, not a one-off report.</td>
+<tr><td data-label="Situation">You need a globally understood security credential across regions and industries</td> <td data-label="Best default"> <span class="pill ok">ISO 27001</span> </td> <td data-label="Why this tends to work">ISO certification is widely recognized and positions security as an operating system, not a one-off report.</td>
 </tr>
-<tr><td>You want a compliance foundation that can expand into multiple frameworks over time</td> <td> ISO 27001 </td> <td>An ISMS can become the governance layer that makes additional attestations cheaper and faster later.</td>
+<tr><td data-label="Situation">You want a compliance foundation that can expand into multiple frameworks over time</td> <td data-label="Best default"> <span class="pill ok">ISO 27001</span> </td> <td data-label="Why this tends to work">An ISMS can become the governance layer that makes additional attestations cheaper and faster later.</td>
 </tr>
-<tr><td>You’re a SaaS vendor selling mostly in North America and facing heavy vendor questionnaires</td> <td> SOC 2 first </td> <td>SOC 2 often reduces friction in security reviews because customers know how to interpret it.</td>
+<tr><td data-label="Situation">You’re a SaaS vendor selling mostly in North America and facing heavy vendor questionnaires</td> <td data-label="Best default"> <span class="pill warn">SOC 2 first</span> </td> <td data-label="Why this tends to work">SOC 2 often reduces friction in security reviews because customers know how to interpret it.</td>
 </tr>
-<tr><td>You want the “best of both worlds” without doing double work</td> <td> ISO-led, SOC-mapped </td> <td>Build an ISO-style program and map controls to SOC 2 criteria so the second effort becomes incremental.</td>
+<tr><td data-label="Situation">You want the “best of both worlds” without doing double work</td> <td data-label="Best default"> <span class="pill ok">ISO-led, SOC-mapped</span> </td> <td data-label="Why this tends to work">Build an ISO-style program and map controls to SOC 2 criteria so the second effort becomes incremental.</td>
 </tr>
 </tbody>
 </table>
@@ -94,14 +101,10 @@
 <h2 id="common-misconceptions">Common misconceptions</h2>
 <p>A frequent mistake is treating these as mutually exclusive. They are not. The real question is sequencing and design: whether you are building controls in a way that can be evidenced repeatedly without heroics, and whether your governance model is mature enough to keep controls operating when priorities shift.</p>
 <h2 id="what-done-looks-like">What “done” looks like</h2>
-<p>A credible outcome is not just passing an audit. It is having security controls that are easy to evidence, consistently followed, and owned by the business—so the next customer security review is a routine process, not an emergency.</p><a href="/contact/">Book a readiness call</a> <a href="/iso-27001-readiness/">Explore ISO 27001 help</a> <a href="/vciso/">Virtual CISO services</a>
+<p>A credible outcome is not just passing an audit. It is having security controls that are easy to evidence, consistently followed, and owned by the business—so the next customer security review is a routine process, not an emergency.</p>
+<p class="link-row"><a href="/contact/">Book a readiness call</a> <a href="/iso-27001-readiness/">Explore ISO 27001 help</a> <a href="/vciso/">Virtual CISO services</a></p>
 <p>Disclaimer: This page provides general information and is not legal advice. Requirements and buyer expectations vary by industry, data types, and contract terms.</p>
     </article>
-    <aside class="toc" aria-label="On this page">
-      <b>On this page</b>
-      <ol><li><a href="#the-practical-difference">The practical difference</a></li><li><a href="#when-iso-27001-is-usually-the-right-move">When ISO 27001 is usually the right move</a></li><li><a href="#when-soc-2-is-usually-the-right-move">When SOC 2 is usually the right move</a></li><li><a href="#decision-matrix-choose-based-on-what-your-customers-will-act">Decision matrix: choose based on what your customers will actually accept</a></li><li><a href="#the-path-i-recommend-for-most-growing-companies">The path I recommend for most growing companies</a></li><li><a href="#quick-guidance">Quick guidance</a></li><li><a href="#common-misconceptions">Common misconceptions</a></li><li><a href="#what-done-looks-like">What “done” looks like</a></li></ol>
-      <a class="toc-cta" href="/soc-2/">See the SOC 2 path →</a>
-    </aside>
   </div>
 
   <div class="author">

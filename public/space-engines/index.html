@@ -14,158 +14,122 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Specific Impulse, Exhaust Velocity (“Terminal Velocity”), and Commercial Readiness of Space Propulsion</title>
   <meta name="description" content="A structured, engineering-oriented overview of space propulsion types (chemical, electric, nuclear, and speculative concepts), with typical specific impulse (Isp), effective exhaust velocity, and a practical view of commercial viability." />
-  <style>
-    :root{
-      --bg:#0b1324;        /* deep navy */
-      --card:#0f1a33;      /* panel */
-      --card2:#0c162d;     /* darker panel */
-      --text:#e8eefc;      /* near-white */
-      --muted:#9bb0cf;     /* slate */
-      --line:#1f2c4d;      /* rule */
-      --accent:#6fd3c7;    /* teal */
-      --accent2:#7aa6ff;   /* blue */
-      --warn:#ffcc66;      /* amber */
-      --bad:#ff6b7a;       /* red */
-      --good:#63e6be;      /* green-ish */
+<link rel="canonical" href="https://alltheseworlds.us/space-engines/" />
+
+<link rel="stylesheet" href="/assets/atw.css">
+<style>
+.legacy{--bg:#0b1324;        
+      --card:#0f1a33;      
+      --card2:#0c162d;     
+      --text:#e8eefc;      
+      --muted:#9bb0cf;     
+      --line:#1f2c4d;      
+      --accent:#6fd3c7;    
+      --accent2:#7aa6ff;   
+      --warn:#ffcc66;      
+      --bad:#ff6b7a;       
+      --good:#63e6be;      
       --shadow: 0 18px 50px rgba(0,0,0,.35);
       --radius: 18px;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
-    }
-    html,body{height:100%;}
-    body{
-      margin:0;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";}
+.legacy,.legacy{height:100%;}
+.legacy{margin:0;
       font-family: var(--sans);
       color:var(--text);
       background:
         radial-gradient(1200px 700px at 18% 12%, rgba(111,211,199,.18), transparent 60%),
         radial-gradient(900px 600px at 78% 18%, rgba(122,166,255,.14), transparent 62%),
         linear-gradient(180deg, rgba(11,19,36,1), rgba(7,12,24,1));
-      line-height:1.45;
-    }
-    a{color:var(--accent); text-decoration:none;}
-    a:hover{text-decoration:underline;}
-    .wrap{max-width:1180px; margin:0 auto; padding:28px 18px 70px;}
-    header{
-      padding:18px 0 10px;
-      display:flex; gap:18px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;
-    }
-    h1{
-      margin:0;
+      line-height:1.45;}
+.legacy a{color:var(--accent); text-decoration:none;}
+.legacy a:hover{text-decoration:underline;}
+.legacy .wrap{max-width:1180px; margin:0 auto; padding:28px 18px 70px;}
+.legacy header{padding:18px 0 10px;
+      display:flex; gap:18px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;}
+.legacy h1{margin:0;
       font-size: clamp(1.55rem, 2.4vw, 2.25rem);
-      letter-spacing:.01em;
-    }
-    .lede{
-      margin:10px 0 0;
+      letter-spacing:.01em;}
+.legacy .lede{margin:10px 0 0;
       color:var(--muted);
       max-width: 88ch;
-      font-size:1.02rem;
-    }
-    .pillbar{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
-    .pill{
-      font-size:.86rem;
+      font-size:1.02rem;}
+.legacy .pillbar{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
+.legacy .pill{font-size:.86rem;
       border:1px solid rgba(148,163,184,.28);
       background: rgba(15,26,51,.55);
       padding:6px 10px;
       border-radius:999px;
       color:var(--muted);
-      backdrop-filter: blur(6px);
-    }
-    .grid{
-      display:grid;
+      backdrop-filter: blur(6px);}
+.legacy .grid{display:grid;
       grid-template-columns: 1.15fr .85fr;
       gap:16px;
-      margin-top:16px;
-    }
-    @media (max-width: 980px){
-      .grid{grid-template-columns: 1fr; }
-    }
-    .card{
-      background: linear-gradient(180deg, rgba(15,26,51,.88), rgba(12,22,45,.88));
+      margin-top:16px;}
+@media (max-width: 980px){.legacy .grid{grid-template-columns: 1fr;}}
+.legacy .card{background: linear-gradient(180deg, rgba(15,26,51,.88), rgba(12,22,45,.88));
       border:1px solid rgba(148,163,184,.18);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding:16px 16px 14px;
-    }
-    .card h2{margin:0 0 8px; font-size:1.12rem;}
-    .card p{margin:8px 0; color:var(--muted);}
-    .callout{
-      border-left:4px solid rgba(111,211,199,.7);
+      padding:16px 16px 14px;}
+.legacy .card h2{margin:0 0 8px; font-size:1.12rem;}
+.legacy .card p{margin:8px 0; color:var(--muted);}
+.legacy .callout{border-left:4px solid rgba(111,211,199,.7);
       padding:10px 12px;
       background: rgba(111,211,199,.06);
       border-radius: 12px;
-      margin-top:10px;
-    }
-    .callout strong{color:var(--text);}
-    .controls{
-      display:flex; flex-wrap:wrap; gap:10px;
+      margin-top:10px;}
+.legacy .callout strong{color:var(--text);}
+.legacy .controls{display:flex; flex-wrap:wrap; gap:10px;
       align-items:center;
-      margin:10px 0 2px;
-    }
-    .controls label{
-      display:flex; gap:8px; align-items:center;
+      margin:10px 0 2px;}
+.legacy .controls label{display:flex; gap:8px; align-items:center;
       font-size:.92rem; color:var(--muted);
       border:1px solid rgba(148,163,184,.18);
       background: rgba(15,26,51,.55);
       padding:8px 10px;
-      border-radius:12px;
-    }
-    select, input[type="search"]{
-      background: rgba(8,14,28,.85);
+      border-radius:12px;}
+.legacy select,.legacy input[type="search"]{background: rgba(8,14,28,.85);
       border:1px solid rgba(148,163,184,.22);
       color:var(--text);
       padding:8px 10px;
       border-radius:10px;
       outline:none;
-      min-width: 210px;
-    }
-    input[type="checkbox"]{transform: translateY(1px);}
-    .meta{
-      display:flex; gap:10px; flex-wrap:wrap;
+      min-width: 210px;}
+.legacy input[type="checkbox"]{transform: translateY(1px);}
+.legacy .meta{display:flex; gap:10px; flex-wrap:wrap;
       margin-top:10px;
       font-size:.9rem;
-      color:var(--muted);
-    }
-    .kpi{
-      display:flex; gap:12px; flex-wrap:wrap;
-      margin-top:10px;
-    }
-    .kpi .box{
-      flex:1 1 200px;
+      color:var(--muted);}
+.legacy .kpi{display:flex; gap:12px; flex-wrap:wrap;
+      margin-top:10px;}
+.legacy .kpi .box{flex:1 1 200px;
       border:1px solid rgba(148,163,184,.18);
       background: rgba(15,26,51,.35);
       border-radius: 14px;
-      padding:10px 12px;
-    }
-    .kpi .label{font-size:.82rem; color:var(--muted);}
-    .kpi .val{font-family: var(--mono); font-size:1.05rem; margin-top:4px;}
-    table{
-      width:100%;
+      padding:10px 12px;}
+.legacy .kpi .label{font-size:.82rem; color:var(--muted);}
+.legacy .kpi .val{font-family: var(--mono); font-size:1.05rem; margin-top:4px;}
+.legacy table{width:100%;
       border-collapse: collapse;
       margin-top: 10px;
       overflow:hidden;
       border-radius: 14px;
       border:1px solid rgba(148,163,184,.16);
-      background: rgba(10,18,36,.55);
-    }
-    th, td{
-      padding:10px 10px;
+      background: rgba(10,18,36,.55);}
+.legacy th,.legacy td{padding:10px 10px;
       border-bottom:1px solid rgba(148,163,184,.14);
       vertical-align:top;
-      font-size:.92rem;
-    }
-    th{
-      text-align:left;
+      font-size:.92rem;}
+.legacy th{text-align:left;
       color: rgba(232,238,252,.9);
       font-size:.86rem;
       letter-spacing:.03em;
       text-transform:uppercase;
-      background: rgba(15,26,51,.7);
-    }
-    tr:hover td{background: rgba(111,211,199,.05);}
-    .mono{font-family: var(--mono);}
-    .tag{
-      display:inline-block;
+      background: rgba(15,26,51,.7);}
+.legacy tr:hover td{background: rgba(111,211,199,.05);}
+.legacy .mono{font-family: var(--mono);}
+.legacy .tag{display:inline-block;
       padding:4px 8px;
       border-radius:999px;
       border:1px solid rgba(148,163,184,.18);
@@ -174,10 +138,8 @@
       font-size:.78rem;
       margin-right:6px;
       margin-top:4px;
-      white-space:nowrap;
-    }
-    .readiness{
-      display:inline-flex;
+      white-space:nowrap;}
+.legacy .readiness{display:inline-flex;
       align-items:center;
       gap:8px;
       padding:4px 10px;
@@ -186,21 +148,49 @@
       border:1px solid rgba(148,163,184,.18);
       background: rgba(15,26,51,.35);
       color: var(--muted);
-      white-space:nowrap;
-    }
-    .dot{width:9px; height:9px; border-radius:99px; background: rgba(155,176,207,.6);}
-    .r-commercial .dot{background: var(--good);}
-    .r-emerging .dot{background: var(--accent);}
-    .r-rd .dot{background: var(--warn);}
-    .r-spec .dot{background: var(--bad);}
-    .small{font-size:.88rem; color:var(--muted);}
-    footer{margin-top:20px; color:var(--muted); font-size:.9rem;}
-    .hr{height:1px; background: rgba(148,163,184,.16); margin:14px 0;}
-    .note{color:var(--muted); font-size:.9rem;}
-    .tight li{margin:6px 0;}
-    .sources li{margin:7px 0;}
-  </style>
-<link rel="canonical" href="https://alltheseworlds.us/space-engines/" />
+      white-space:nowrap;}
+.legacy .dot{width:9px; height:9px; border-radius:99px; background: rgba(155,176,207,.6);}
+.legacy .r-commercial .dot{background: var(--good);}
+.legacy .r-emerging .dot{background: var(--accent);}
+.legacy .r-rd .dot{background: var(--warn);}
+.legacy .r-spec .dot{background: var(--bad);}
+.legacy .small{font-size:.88rem; color:var(--muted);}
+.legacy footer{margin-top:20px; color:var(--muted); font-size:.9rem;}
+.legacy .hr{height:1px; background: rgba(148,163,184,.16); margin:14px 0;}
+.legacy .note{color:var(--muted); font-size:.9rem;}
+.legacy .tight li{margin:6px 0;}
+.legacy .sources li{margin:7px 0;}
+</style>
+<style>
+/* Legacy interactive content inside the article template */
+.atw .legacy{margin-top:40px;font-family:var(--atw-font);font-weight:450;background:transparent !important;min-height:0 !important;padding:0 !important}
+.atw .legacy .wrap{max-width:none !important;padding-left:0 !important;padding-right:0 !important}
+.atw .legacy input,.atw .legacy select{font-family:var(--atw-font)}
+.atw .legacy input[type=search]{background:var(--atw-panel-2) !important;color:var(--atw-ink) !important;border:1px solid var(--atw-line-strong) !important}
+.atw .legacy select{background:var(--atw-panel-2);color:var(--atw-ink);border:1px solid var(--atw-line-strong);border-radius:10px;padding:8px 12px;min-height:40px}
+.atw .legacy table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.atw .legacy a{overflow-wrap:anywhere}
+.atw .legacy *{min-width:0}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Space Propulsion: Specific Impulse, “Terminal Velocity,” and Commercial Viability",
+  "description": "“Specific impulse” (Isp) is the standard efficiency metric for rocket engines and in-space thrusters. Many people say “terminal velocity,” but in propulsion engineering the engine property you usually mean is effective exhaust velocity (vₑ), which is directly related to Isp.",
+  "url": "https://alltheseworlds.us/space-engines/",
+  "author": {
+    "@type": "Person",
+    "name": "Jacob Hesse",
+    "url": "https://alltheseworlds.us/consulting/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "All These Worlds Are Yours, LLC",
+    "url": "https://alltheseworlds.us/"
+  }
+}
+</script>
 </head>
 <body>
 <a class="skip-link screen-reader-text" href="#wp--skip-link--target">Skip to content</a>
@@ -208,16 +198,27 @@
 <!-- site-header -->
 <div data-atw-topbar style="height:52px"></div>
 <!-- /site-header -->
-<div class="entry-content alignfull wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained">
+<main class="atw article" id="wp--skip-link--target">
+
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/space/">Space &amp; Astrophysics</a></nav>
+
+  <header class="art-head">
+    <svg class="icon lg" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-rocket"/></svg>
+    <div>
+      <span class="eyebrow">Space · Reference</span>
+      <h1>Space Propulsion: Specific Impulse, “Terminal Velocity,” and Commercial Viability</h1>
+      <p class="dek">“Specific impulse” (Isp) is the standard efficiency metric for rocket engines and in-space thrusters. Many people say “terminal velocity,” but in propulsion engineering the engine property you usually mean is effective exhaust velocity (vₑ), which is directly related to Isp.</p>
+      <div class="byline"><span>By <strong>Jacob Hesse</strong></span><span class="dot" aria-hidden="true"></span><span>8 min read</span></div>
+    </div>
+  </header>
+
+  <div class="legacy">
+
 <div class="wrap">
   <header>
     <div>
-      <h1>Space Propulsion: Specific Impulse, “Terminal Velocity,” and Commercial Viability</h1>
-      <p class="lede">
-        “Specific impulse” (<span class="mono">Isp</span>) is the standard efficiency metric for rocket engines and in-space thrusters.
-        Many people say “terminal velocity,” but in propulsion engineering the engine property you usually mean is
-        <strong>effective exhaust velocity</strong> (<span class="mono">vₑ</span>), which is directly related to <span class="mono">Isp</span>.
-      </p>
+      
+      
       <div class="pillbar">
         <span class="pill">Isp → vₑ via vₑ = Isp · g₀</span>
         <span class="pill">High Isp ≠ “better” for launch; thrust-to-weight matters</span>
@@ -733,7 +734,49 @@
     apply();
   })();
 </script>
-</div>
+
+  </div>
+
+  <div class="author">
+    <div class="av" aria-hidden="true">JH</div>
+    <div><b>Jacob Hesse</b>
+      <p>Founder of All These Worlds. Writes about spaceflight, stars and other worlds, and builds free courses in aerospace engineering. <a href="/courses/">See the courses</a>.</p>
+    </div>
+  </div>
+
+  <section class="next" aria-labelledby="next-h">
+    <h2 id="next-h" class="eyebrow" style="margin-bottom:14px">Keep going</h2>
+    <div class="offer">
+      <svg class="icon lg" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-rocket"/></svg>
+      <div><span class="k">Go deeper, for free</span><h3>Aerospace engineering courses</h3><p>Four free, self-paced, university-level courses: calculus, chemistry, physics and an introduction to aerospace engineering.</p></div>
+      <a class="btn primary" href="/courses/">Explore the courses</a>
+    </div>
+    <div class="related">
+      <h2>Related reading</h2>
+      <div class="cards">
+      <a class="card" href="/lets-go-to-mars/">
+        <div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-guide"/></svg><span class="tag guide">4 min</span></div>
+        <h3>Let’s go to Mars: Hohmann transfers, worked</h3>
+        <p>Worked examples of Earth–Mars Hohmann transfers: transfer time, orbital speeds, delta-v and the launch phase angle for…</p>
+        <span class="go">Read more →</span>
+      </a>
+      <a class="card" href="/stellar-classes/">
+        <div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-guide"/></svg><span class="tag guide">4 min</span></div>
+        <h3>Stellar and sub-stellar classes</h3>
+        <p>A practical reference for stellar spectral classes (O, B, A, F, G, K, M) and sub-stellar classes (L, T, Y): what they are…</p>
+        <span class="go">Read more →</span>
+      </a>
+      <a class="card" href="/stellar-classification/">
+        <div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-guide"/></svg><span class="tag guide">2 min</span></div>
+        <h3>Stellar classification: the tidy letters that hide a spark</h3>
+        <p>Stellar classification is one of those ideas that quietly hides a spark.</p>
+        <span class="go">Read more →</span>
+      </a>
+      </div>
+    </div>
+  </section>
+
+</main>
 <!-- site-footer -->
 <footer class="wp-block-template-part">
 <div class="wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--50)">

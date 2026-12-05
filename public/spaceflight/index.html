@@ -86,6 +86,11 @@
   </header>
 
   <div class="art-body">
+    <aside class="toc" aria-label="On this page">
+      <b>On this page</b>
+      <ol><li><a href="#contents">Contents</a></li><li><a href="#1-foundations-units-constants">1) Foundations, Units, &amp; Constants</a></li><li><a href="#2-two-body-motion-kepler-orbits">2) Two-Body Motion &amp; Kepler Orbits</a></li><li><a href="#3-orbital-elements-key-equations">3) Orbital Elements &amp; Key Equations</a></li><li><a href="#4-maneuvers-transfers-v">4) Maneuvers &amp; Transfers (Δv)</a></li><li><a href="#5-rocket-propulsion-the-rocket-equation">5) Rocket Propulsion &amp; the Rocket Equation</a></li><li><a href="#6-attitude-dynamics-control-basics">6) Attitude Dynamics &amp; Control Basics</a></li><li><a href="#7-reentry-heating-intro-level">7) Reentry &amp; Heating (Intro Level)</a></li><li><a href="#8-references-free-learning-material">8) References &amp; Free Learning Material</a></li></ol>
+      <a class="toc-cta" href="/courses/">Free aerospace courses →</a>
+    </aside>
     <article class="prose">
 <p>Orbits</p>
 <p>Δv &#038; Transfers</p>
@@ -94,14 +99,17 @@
 <p>Reentry</p>
 <h2 id="contents">Contents</h2>
 <h2 id="1-foundations-units-constants">1) Foundations, Units, &amp; Constants</h2>
-<p>Most intro spaceflight analysis starts with the <strong>two-body approximation</strong> (spacecraft mass negligible compared to the central body, only gravity acts), then adds perturbations (J2, drag, third-body, SRP) and operational effects.</p><strong>Core variables</strong>
+<p>Most intro spaceflight analysis starts with the <strong>two-body approximation</strong> (spacecraft mass negligible compared to the central body, only gravity acts), then adds perturbations (J2, drag, third-body, SRP) and operational effects.</p>
+<p><strong>Core variables</strong></p>
 <p>r = position magnitude from central body center (m)<br> v = inertial speed (m/s)<br> μ = GM = standard gravitational parameter (m³/s²)<br> a = semi-major axis (m)<br> e = eccentricity (-)<br> i = inclination (rad or deg)<br> Ω = RAAN (rad or deg)<br> ω = argument of periapsis (rad or deg)<br> ν = true anomaly (rad or deg)<br> h = specific angular momentum magnitude (m²/s)<br> ε = specific orbital energy (J/kg)</p>
 <p><strong>Rocket/propulsion variables</strong></p>
 <p>T = thrust (N)<br> ṁ = propellant mass flow rate (kg/s)<br> Isp = specific impulse (s)<br> ve = effective exhaust velocity (m/s) = g0·Isp<br> m0 = initial mass (kg)<br> mf = final mass (kg)</p>
 <details> <summary>Common unit pitfalls (worth teaching explicitly)</summary>
-<p>(1) Keep angles consistent (rad vs deg). (2) Use consistent distance units (m vs km) when using μ. (3) Remember that Isp in seconds implies ve = g0·Isp. (4) Δv budgets are usually in m/s.</p></details>
+<p>(1) Keep angles consistent (rad vs deg). (2) Use consistent distance units (m vs km) when using μ. (3) Remember that Isp in seconds implies ve = g0·Isp. (4) Δv budgets are usually in m/s.</p>
+</details>
 <h2 id="2-two-body-motion-kepler-orbits">2) Two-Body Motion &amp; Kepler Orbits</h2>
-<h3>Newton’s law of gravitation → central-force acceleration</h3>a⃗ = &#8211; μ r⃗ / r³
+<h3>Newton’s law of gravitation → central-force acceleration</h3>
+<p>a⃗ = &#8211; μ r⃗ / r³</p>
 <h3>Kepler’s laws (conceptual anchors)</h3>
 <ul>
 <li>Orbits are conic sections with the central body at a focus (ellipse for bound orbits).</li>
@@ -109,41 +117,63 @@
 <li>Period relates to semi-major axis (for bound orbits).</li>
 </ul>
 <h2 id="3-orbital-elements-key-equations">3) Orbital Elements &amp; Key Equations</h2>
-<h3>Vis-viva equation (speed on a conic)</h3>v² = μ ( 2/r − 1/a )
-<h3>Specific orbital energy</h3>ε = v²/2 − μ/r = − μ/(2a)
-<h3>Specific angular momentum</h3>h = | r⃗ × v⃗ |<br> For conics: h² = μ a (1 − e²)
-<h3>Orbital period (elliptic)</h3>n = √( μ / a³ ) (mean motion, rad/s)<br> P = 2π / n = 2π √( a³ / μ )
-<h3>Periapsis / apoapsis radii</h3>rp = a(1 − e)<br> ra = a(1 + e)
-<h3>Flight path angle (common maneuver geometry)</h3>tan(γ) = (e sinν) / (1 + e cosν)
+<h3>Vis-viva equation (speed on a conic)</h3>
+<p>v² = μ ( 2/r − 1/a )</p>
+<h3>Specific orbital energy</h3>
+<p>ε = v²/2 − μ/r = − μ/(2a)</p>
+<h3>Specific angular momentum</h3>
+<p>h = | r⃗ × v⃗ |<br> For conics: h² = μ a (1 − e²)</p>
+<h3>Orbital period (elliptic)</h3>
+<p>n = √( μ / a³ ) (mean motion, rad/s)<br> P = 2π / n = 2π √( a³ / μ )</p>
+<h3>Periapsis / apoapsis radii</h3>
+<p>rp = a(1 − e)<br> ra = a(1 + e)</p>
+<h3>Flight path angle (common maneuver geometry)</h3>
+<p>tan(γ) = (e sinν) / (1 + e cosν)</p>
 <p>In many intro courses, you compute v at periapsis/apoapsis with vis-viva, then compute impulsive Δv for burns at those points.</p>
 <h2 id="4-maneuvers-transfers-v">4) Maneuvers &amp; Transfers (Δv)</h2>
 <p>Δv budgeting treats burns as either <strong>impulsive</strong> (instantaneous velocity change) or <strong>finite</strong> (burn over time). Intro courses typically emphasize impulsive transfers because the math is clean and surprisingly predictive.</p>
-<h3>Hohmann transfer (coplanar, circular-to-circular)</h3>a_t = (r1 + r2)/2<br> v1 = √(μ/r1), v2 = √(μ/r2)<br> v_p (transfer at r1) = √( μ(2/r1 − 1/a_t) )<br> v_a (transfer at r2) = √( μ(2/r2 − 1/a_t) )<br> Δv1 = v_p − v1<br> Δv2 = v2 − v_a<br> Δv_total = |Δv1| + |Δv2|
-<h3>Transfer time (half an ellipse)</h3>t_H = π √( a_t³ / μ )
-<h3>Plane change (simple approximation)</h3>Δv_plane ≈ 2 v sin(Δi/2)
-<p>This is why plane changes are usually done where orbital speed is low (near apoapsis) when possible.</p><details> <summary>Rendezvous: why it’s harder than “meet me there”</summary>
-<p>Rendezvous requires matching <strong>position</strong> and <strong>velocity</strong> in the same orbital frame at the same time. It’s fundamentally a phasing problem (timing and relative motion), not just a “go to that point” problem.</p></details>
+<h3>Hohmann transfer (coplanar, circular-to-circular)</h3>
+<p>a_t = (r1 + r2)/2<br> v1 = √(μ/r1), v2 = √(μ/r2)<br> v_p (transfer at r1) = √( μ(2/r1 − 1/a_t) )<br> v_a (transfer at r2) = √( μ(2/r2 − 1/a_t) )<br> Δv1 = v_p − v1<br> Δv2 = v2 − v_a<br> Δv_total = |Δv1| + |Δv2|</p>
+<h3>Transfer time (half an ellipse)</h3>
+<p>t_H = π √( a_t³ / μ )</p>
+<h3>Plane change (simple approximation)</h3>
+<p>Δv_plane ≈ 2 v sin(Δi/2)</p>
+<p>This is why plane changes are usually done where orbital speed is low (near apoapsis) when possible.</p>
+<details> <summary>Rendezvous: why it’s harder than “meet me there”</summary>
+<p>Rendezvous requires matching <strong>position</strong> and <strong>velocity</strong> in the same orbital frame at the same time. It’s fundamentally a phasing problem (timing and relative motion), not just a “go to that point” problem.</p>
+</details>
 <h2 id="5-rocket-propulsion-the-rocket-equation">5) Rocket Propulsion &amp; the Rocket Equation</h2>
-<h3>Thrust (momentum + pressure term)</h3>T = ṁ ve + (pe − p0) Ae
+<h3>Thrust (momentum + pressure term)</h3>
+<p>T = ṁ ve + (pe − p0) Ae</p>
 <p>Here ve is effective exhaust velocity, pe is exit pressure, p0 ambient pressure, and Ae nozzle exit area.</p>
-<h3>Specific impulse (Isp) relationship</h3>ve = g0 · Isp
-<h3>Tsiolkovsky rocket equation (idealized impulsive Δv)</h3>Δv = ve ln(m0/mf) = g0 Isp ln(m0/mf)
-<h3>Mass ratio and propellant fraction</h3>Mass ratio: MR = m0/mf<br> Propellant fraction (simple): (m0 − mf)/m0
+<h3>Specific impulse (Isp) relationship</h3>
+<p>ve = g0 · Isp</p>
+<h3>Tsiolkovsky rocket equation (idealized impulsive Δv)</h3>
+<p>Δv = ve ln(m0/mf) = g0 Isp ln(m0/mf)</p>
+<h3>Mass ratio and propellant fraction</h3>
+<p>Mass ratio: MR = m0/mf<br> Propellant fraction (simple): (m0 − mf)/m0</p>
 <details> <summary>Staging (why it exists)</summary>
-<p>The rocket equation rewards shedding dead mass. Dropping empty tanks/engines increases the effective mass ratio for the remaining stages, improving Δv for a given Isp.</p></details>
+<p>The rocket equation rewards shedding dead mass. Dropping empty tanks/engines increases the effective mass ratio for the remaining stages, improving Δv for a given Isp.</p>
+</details>
 <h2 id="6-attitude-dynamics-control-basics">6) Attitude Dynamics &amp; Control Basics</h2>
 <h3>Attitude kinematics (concept)</h3>
 <p>Attitude describes orientation of the spacecraft body frame relative to an inertial or orbital frame. Intro courses often cover Euler angles conceptually and introduce quaternions as a singularity-free representation.</p>
-<h3>Rigid-body rotational dynamics (principal axes form)</h3>I1 ω̇1 + (I3 − I2) ω2 ω3 = τ1<br> I2 ω̇2 + (I1 − I3) ω3 ω1 = τ2<br> I3 ω̇3 + (I2 − I1) ω1 ω2 = τ3
+<h3>Rigid-body rotational dynamics (principal axes form)</h3>
+<p>I1 ω̇1 + (I3 − I2) ω2 ω3 = τ1<br> I2 ω̇2 + (I1 − I3) ω3 ω1 = τ2<br> I3 ω̇3 + (I2 − I1) ω1 ω2 = τ3</p>
 <p>I1, I2, I3 are principal moments of inertia, ω is body angular rate, and τ is applied control torque (reaction wheels, thrusters, magnetic torquers).</p>
-<h3>Gravity-gradient torque (conceptual form)</h3>τ_gg ∝ (3μ/r³) (I_max − I_min) sin(2θ)
+<h3>Gravity-gradient torque (conceptual form)</h3>
+<p>τ_gg ∝ (3μ/r³) (I_max − I_min) sin(2θ)</p>
 <p>Many intro courses focus on “what creates torque” and “how controllers generate torque,” without requiring full control design.</p>
 <h2 id="7-reentry-heating-intro-level">7) Reentry &amp; Heating (Intro Level)</h2>
 <p>Reentry is about trading orbital energy for atmospheric heating and deceleration while staying within thermal and structural limits. Full modeling is complex; intro courses often use scaling relations and qualitative regimes.</p>
-<h3>Ballistic coefficient (how “hard” you punch through the air)</h3>β = m / (CD A)
-<h3>Convective heating scaling (rule-of-thumb form)</h3>q̇ ∝ √(ρ/Rn) · v³
-<p>q̇ is heat rate, ρ is atmospheric density, Rn is nose radius, v is velocity. (The exact constants depend on the chosen correlation/model.)</p><details> <summary>Why reentry gets hot</summary>
-<p>The dominant story is kinetic energy + compression and viscous dissipation in shocked flow. Thermal protection systems manage that heat via ablation, radiation, conduction, and controlled surface temperatures.</p></details>
+<h3>Ballistic coefficient (how “hard” you punch through the air)</h3>
+<p>β = m / (CD A)</p>
+<h3>Convective heating scaling (rule-of-thumb form)</h3>
+<p>q̇ ∝ √(ρ/Rn) · v³</p>
+<p>q̇ is heat rate, ρ is atmospheric density, Rn is nose radius, v is velocity. (The exact constants depend on the chosen correlation/model.)</p>
+<details> <summary>Why reentry gets hot</summary>
+<p>The dominant story is kinetic energy + compression and viscous dissipation in shocked flow. Thermal protection systems manage that heat via ablation, radiation, conduction, and controlled surface temperatures.</p>
+</details>
 <h2 id="8-references-free-learning-material">8) References &amp; Free Learning Material</h2>
 <p>Authoritative links you can cite or use as primary study sources:</p>
 <h3>NASA (spaceflight fundamentals)</h3>
@@ -165,11 +195,6 @@
 <li><a href="https://cmp.felk.cvut.cz/~kukelova/pajdla/Bate%2C%20Mueller%2C%20and%20White%20-%20Fundamentals%20of%20Astrodynamics.pdf" target="_blank" rel="noopener"> Bate, Mueller, &#038; White — Fundamentals of Astrodynamics (PDF) </a></li>
 </ul>
     </article>
-    <aside class="toc" aria-label="On this page">
-      <b>On this page</b>
-      <ol><li><a href="#contents">Contents</a></li><li><a href="#1-foundations-units-constants">1) Foundations, Units, &amp; Constants</a></li><li><a href="#2-two-body-motion-kepler-orbits">2) Two-Body Motion &amp; Kepler Orbits</a></li><li><a href="#3-orbital-elements-key-equations">3) Orbital Elements &amp; Key Equations</a></li><li><a href="#4-maneuvers-transfers-v">4) Maneuvers &amp; Transfers (Δv)</a></li><li><a href="#5-rocket-propulsion-the-rocket-equation">5) Rocket Propulsion &amp; the Rocket Equation</a></li><li><a href="#6-attitude-dynamics-control-basics">6) Attitude Dynamics &amp; Control Basics</a></li><li><a href="#7-reentry-heating-intro-level">7) Reentry &amp; Heating (Intro Level)</a></li><li><a href="#8-references-free-learning-material">8) References &amp; Free Learning Material</a></li></ol>
-      <a class="toc-cta" href="/courses/">Free aerospace courses →</a>
-    </aside>
   </div>
 
   <div class="author">

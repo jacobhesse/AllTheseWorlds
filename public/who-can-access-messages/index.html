@@ -59,6 +59,11 @@
   </header>
 
   <div class="art-body">
+    <aside class="toc" aria-label="On this page">
+      <b>On this page</b>
+      <ol><li><a href="#the-answer-in-plain-english">The answer in plain English</a></li><li><a href="#how-access-actually-happens-it-s-not-usually-your-boss">How access actually happens (it’s not usually “your boss”)</a></li><li><a href="#email-vs-slack-vs-teams-what-s-different">Email vs Slack vs Teams: what’s different?</a></li><li><a href="#but-i-deleted-it-does-that-matter">“But I deleted it.” Does that matter?</a></li><li><a href="#what-usually-triggers-message-review">What usually triggers message review</a></li><li><a href="#how-to-protect-yourself-without-being-paranoid">How to protect yourself (without being paranoid)</a></li><li><a href="#faq">FAQ</a></li><li><a href="#why-companies-retain-access">Why companies retain access</a></li><li><a href="#what-good-looks-like">What “good” looks like</a></li><li><a href="#if-you-re-a-business-owner">If you’re a business owner</a></li></ol>
+      <a class="toc-cta" href="/vciso/">See vCISO packages →</a>
+    </aside>
     <article class="prose">
 <h2 id="the-answer-in-plain-english">The answer in plain English</h2>
 <p><strong>Usually, yes.</strong> Employers can often access business communications in corporate email, Slack, Microsoft Teams, and other collaboration tools. The details vary by country, state, and policy, but the underlying principle is consistent: the organization owns and administers the systems, and those systems keep data for operational, security, and legal reasons.</p>
@@ -75,19 +80,19 @@
 <p>Think of corporate messaging like corporate badge access logs: nobody reviews them every day, but they can be pulled when something important happens.</p>
 <h2 id="email-vs-slack-vs-teams-what-s-different">Email vs Slack vs Teams: what’s different?</h2>
 <p>The tools differ in interface and culture, but from a governance standpoint they share the same reality: administrative control, retention settings, and export paths exist.</p>
-<table>
+<table class="stack">
 <thead>
 <tr><th>Platform</th> <th>What employees assume</th> <th>What’s more accurate</th>
 </tr>
 </thead>
 <tbody>
-<tr><td>Email</td> <td>“It’s official and archived.”</td> <td>Correct. Email is usually the easiest to retain, search, and produce for legal needs.</td>
+<tr><td data-label="Platform">Email</td> <td data-label="What employees assume">“It’s official and archived.”</td> <td data-label="What’s more accurate">Correct. Email is usually the easiest to retain, search, and produce for legal needs.</td>
 </tr>
-<tr><td>Slack</td> <td>“DMs are private; channels are not.”</td> <td>Channels and DMs can be retained and exported depending on plan, configuration, and admin processes.</td>
+<tr><td data-label="Platform">Slack</td> <td data-label="What employees assume">“DMs are private; channels are not.”</td> <td data-label="What’s more accurate">Channels and DMs can be retained and exported depending on plan, configuration, and admin processes.</td>
 </tr>
-<tr><td>Microsoft Teams</td> <td>“It’s chat, so it disappears.”</td> <td>Teams chats and messages often tie into Microsoft 365 retention and eDiscovery workflows.</td>
+<tr><td data-label="Platform">Microsoft Teams</td> <td data-label="What employees assume">“It’s chat, so it disappears.”</td> <td data-label="What’s more accurate">Teams chats and messages often tie into Microsoft 365 retention and eDiscovery workflows.</td>
 </tr>
-<tr><td>Other tools (Google Chat, Zoom chat, etc.)</td> <td>“It’s informal, so it’s not recorded.”</td> <td>Many tools have admin consoles, logging, and retention controls—even if they aren’t used well.</td>
+<tr><td data-label="Platform">Other tools (Google Chat, Zoom chat, etc.)</td> <td data-label="What employees assume">“It’s informal, so it’s not recorded.”</td> <td data-label="What’s more accurate">Many tools have admin consoles, logging, and retention controls—even if they aren’t used well.</td>
 </tr>
 </tbody>
 </table>
@@ -118,31 +123,35 @@
 <li>Do not use “ephemeral” features as a strategy. They reduce casual visibility, not necessarily organizational access.</li>
 <li>When in doubt, read your company’s <strong>Acceptable Use</strong>, <strong>Monitoring</strong>, and <strong>Retention</strong> policies.</li>
 </ul>
-<h2 id="faq">FAQ</h2><details> <summary>Can my manager request access to my messages?</summary>
-<p>In many organizations, a manager cannot directly access messages on demand. Requests often route through HR, legal, or IT, and should require a documented reason. In less mature environments, controls may be looser. Either way, the organization generally retains administrative authority over its systems.</p></details> <details> <summary>Are “private channels” in Slack actually private?</summary>
-<p>“Private” usually means “restricted membership,” not “invisible to the organization.” Depending on configuration, retention, and administrative processes, content may still be retrievable for investigations or legal response.</p></details> <details> <summary>What about personal devices with work apps installed?</summary>
-<p>This is where it gets nuanced. Many organizations use Mobile Device Management (MDM) or containerization to separate corporate data from personal data. The organization may control (or wipe) the corporate container while leaving personal content alone. Exact capabilities depend on the device management approach and applicable law.</p></details> <details> <summary>Does encryption prevent employers from reading messages?</summary>
-<p>Encryption protects data in transit and at rest, but administrators often have lawful methods to export or access content through the platform’s tools. Encryption is not the same as a “cannot access” guarantee.</p></details>
+<h2 id="faq">FAQ</h2>
+<details> <summary>Can my manager request access to my messages?</summary>
+<p>In many organizations, a manager cannot directly access messages on demand. Requests often route through HR, legal, or IT, and should require a documented reason. In less mature environments, controls may be looser. Either way, the organization generally retains administrative authority over its systems.</p>
+</details>
+<details> <summary>Are “private channels” in Slack actually private?</summary>
+<p>“Private” usually means “restricted membership,” not “invisible to the organization.” Depending on configuration, retention, and administrative processes, content may still be retrievable for investigations or legal response.</p>
+</details>
+<details> <summary>What about personal devices with work apps installed?</summary>
+<p>This is where it gets nuanced. Many organizations use Mobile Device Management (MDM) or containerization to separate corporate data from personal data. The organization may control (or wipe) the corporate container while leaving personal content alone. Exact capabilities depend on the device management approach and applicable law.</p>
+</details>
+<details> <summary>Does encryption prevent employers from reading messages?</summary>
+<p>Encryption protects data in transit and at rest, but administrators often have lawful methods to export or access content through the platform’s tools. Encryption is not the same as a “cannot access” guarantee.</p>
+</details>
 <h2 id="why-companies-retain-access">Why companies retain access</h2>
 <p>Organizations are expected to protect customers, respond to legal obligations, and investigate security incidents. Those responsibilities are hard to meet if corporate communications are treated as untouchable private property.</p>
 <h2 id="what-good-looks-like">What “good” looks like</h2>
 <p>A mature environment balances access with safeguards:</p>
 <ul>
-<li>Policy clarity Employees are told what is monitored, retained, and why.</li>
-<li>Approvals Access requires documented business justification.</li>
-<li>Audit logs Access is logged and reviewable.</li>
-<li>Least privilege Not everyone can export or search content.</li>
+<li><span class="pill ok">Policy clarity</span> Employees are told what is monitored, retained, and why.</li>
+<li><span class="pill warn">Approvals</span> Access requires documented business justification.</li>
+<li><span class="pill ok">Audit logs</span> Access is logged and reviewable.</li>
+<li><span class="pill">Least privilege</span> Not everyone can export or search content.</li>
 </ul>
 <h2 id="if-you-re-a-business-owner">If you’re a business owner</h2>
-<p>If your policies are vague, you create risk on both sides: employees assume privacy that may not exist, and leaders make ad-hoc access decisions without a defensible process. A clean governance model reduces conflict and improves trust.</p><a href="/contact/">Discuss governance</a> <a href="/vciso/">Virtual CISO</a> <a href="/iso-27001-readiness/">ISO 27001</a>
+<p>If your policies are vague, you create risk on both sides: employees assume privacy that may not exist, and leaders make ad-hoc access decisions without a defensible process. A clean governance model reduces conflict and improves trust.</p>
+<p class="link-row"><a href="/contact/">Discuss governance</a> <a href="/vciso/">Virtual CISO</a> <a href="/iso-27001-readiness/">ISO 27001</a></p>
 <p>Common deliverable: acceptable use + monitoring language + retention rules + a documented access approval workflow.</p>
 <p>Disclaimer: This page provides general information and is not legal advice. Workplace monitoring and access rules vary by jurisdiction, industry, contracts, and company policy. If you need legal guidance for your situation, consult qualified counsel.</p>
     </article>
-    <aside class="toc" aria-label="On this page">
-      <b>On this page</b>
-      <ol><li><a href="#the-answer-in-plain-english">The answer in plain English</a></li><li><a href="#how-access-actually-happens-it-s-not-usually-your-boss">How access actually happens (it’s not usually “your boss”)</a></li><li><a href="#email-vs-slack-vs-teams-what-s-different">Email vs Slack vs Teams: what’s different?</a></li><li><a href="#but-i-deleted-it-does-that-matter">“But I deleted it.” Does that matter?</a></li><li><a href="#what-usually-triggers-message-review">What usually triggers message review</a></li><li><a href="#how-to-protect-yourself-without-being-paranoid">How to protect yourself (without being paranoid)</a></li><li><a href="#faq">FAQ</a></li><li><a href="#why-companies-retain-access">Why companies retain access</a></li><li><a href="#what-good-looks-like">What “good” looks like</a></li><li><a href="#if-you-re-a-business-owner">If you’re a business owner</a></li></ol>
-      <a class="toc-cta" href="/vciso/">See vCISO packages →</a>
-    </aside>
   </div>
 
   <div class="author">

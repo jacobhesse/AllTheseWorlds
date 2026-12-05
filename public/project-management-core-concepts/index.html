@@ -84,6 +84,11 @@
   </header>
 
   <div class="art-body">
+    <aside class="toc" aria-label="On this page">
+      <b>On this page</b>
+      <ol><li><a href="#contents">Contents</a></li><li><a href="#1-foundations-baselines">1) Foundations &amp; Baselines</a></li><li><a href="#2-scope-wbs-estimating">2) Scope, WBS, &amp; Estimating</a></li><li><a href="#3-scheduling-cpm-critical-path-float">3) Scheduling: CPM (Critical Path) &amp; Float</a></li><li><a href="#4-uncertainty-pert-probabilistic-thinking">4) Uncertainty: PERT &amp; Probabilistic Thinking</a></li><li><a href="#5-cost-control-earned-value-management-evm">5) Cost Control: Earned Value Management (EVM)</a></li><li><a href="#6-risk-emv-expected-loss-prioritization">6) Risk: EMV, Expected Loss, Prioritization</a></li><li><a href="#7-communications-stakeholders">7) Communications &amp; Stakeholders</a></li><li><a href="#8-resources-capacity">8) Resources &amp; Capacity</a></li><li><a href="#9-agile-lean-metrics-flow">9) Agile/Lean Metrics &amp; Flow</a></li><li><a href="#10-references-free-material">10) References &amp; Free Material</a></li></ol>
+      <a class="toc-cta" href="/project-management/">Project management services →</a>
+    </aside>
     <article class="prose">
 <p>Scope &#038; WBS</p>
 <p>CPM / PERT</p>
@@ -94,25 +99,27 @@
 <h2 id="1-foundations-baselines">1) Foundations &amp; Baselines</h2>
 <p>Core idea: project control is baseline management. You define what “success” means, you set baselines, you measure deviation, and you decide when/what to change (governance).</p>
 <h3>Constraints and the performance model</h3>
-<table>
+<table class="stack">
 <thead>
 <tr><th>Constraint</th><th>Operational meaning</th>
 </tr>
 </thead>
 <tbody>
-<tr><td><strong>Scope</strong></td><td>What is included/excluded; acceptance criteria; WBS boundaries.</td>
+<tr><td data-label="Constraint"><strong>Scope</strong></td><td data-label="Operational meaning">What is included/excluded; acceptance criteria; WBS boundaries.</td>
 </tr>
-<tr><td><strong>Schedule</strong></td><td>When outputs are delivered; dependencies; critical path and float.</td>
+<tr><td data-label="Constraint"><strong>Schedule</strong></td><td data-label="Operational meaning">When outputs are delivered; dependencies; critical path and float.</td>
 </tr>
-<tr><td><strong>Cost</strong></td><td>Budget and funding; burn; forecasts; procurement commitments.</td>
+<tr><td data-label="Constraint"><strong>Cost</strong></td><td data-label="Operational meaning">Budget and funding; burn; forecasts; procurement commitments.</td>
 </tr>
-<tr><td><strong>Quality</strong></td><td>Fitness for use; defect rates; verification/validation plan.</td>
+<tr><td data-label="Constraint"><strong>Quality</strong></td><td data-label="Operational meaning">Fitness for use; defect rates; verification/validation plan.</td>
 </tr>
-<tr><td><strong>Risk</strong></td><td>Uncertainty that matters; threats/opportunities; reserves.</td>
+<tr><td data-label="Constraint"><strong>Risk</strong></td><td data-label="Operational meaning">Uncertainty that matters; threats/opportunities; reserves.</td>
 </tr>
 </tbody>
-</table><details> <summary>Baseline types (exam-friendly)</summary>
-<p>Scope baseline (scope statement + WBS + WBS dictionary), schedule baseline (approved model + dates), and cost baseline (time-phased budget). Change control governs modifications to these baselines.</p></details>
+</table>
+<details> <summary>Baseline types (exam-friendly)</summary>
+<p>Scope baseline (scope statement + WBS + WBS dictionary), schedule baseline (approved model + dates), and cost baseline (time-phased budget). Change control governs modifications to these baselines.</p>
+</details>
 <h2 id="2-scope-wbs-estimating">2) Scope, WBS, &amp; Estimating</h2>
 <p>The Work Breakdown Structure (WBS) is the backbone of predictive planning: it decomposes deliverables into manageable work packages that can be estimated, assigned, scheduled, and controlled.</p>
 <h3>Estimation accuracy concepts</h3>
@@ -121,51 +128,73 @@
 <li><strong>Parametric</strong>: uses rates (e.g., cost per unit) and drivers.</li>
 <li><strong>Bottom-up</strong>: slower, often more accurate when decomposition is strong.</li>
 </ul>
-<h3>Common “back-of-the-napkin” formulas</h3>Effort (person-hours) = Work quantity / Productivity rate<br> Cost = Effort × Labor rate + Materials + Other direct costs
+<h3>Common “back-of-the-napkin” formulas</h3>
+<p>Effort (person-hours) = Work quantity / Productivity rate<br> Cost = Effort × Labor rate + Materials + Other direct costs</p>
 <p>If your scope/WBS is wrong, your schedule and cost math will be precise but irrelevant. Most real project failures start upstream in scope clarity and assumptions.</p>
 <h2 id="3-scheduling-cpm-critical-path-float">3) Scheduling: CPM (Critical Path) &amp; Float</h2>
 <h3>Core CPM logic</h3>
 <p>CPM computes earliest and latest times across a dependency network. The <strong>critical path</strong> is the longest-duration path (zero total float) that determines the minimum project duration.</p>
-<h3>Forward pass (earliest times)</h3>ES(activity) = max{ EF(predecessors) }<br> EF(activity) = ES(activity) + Duration(activity)
-<h3>Backward pass (latest times)</h3>LF(activity) = min{ LS(successors) }<br> LS(activity) = LF(activity) − Duration(activity)
-<h3>Float (slack)</h3>Total Float (TF) = LS − ES = LF − EF
+<h3>Forward pass (earliest times)</h3>
+<p>ES(activity) = max{ EF(predecessors) }<br> EF(activity) = ES(activity) + Duration(activity)</p>
+<h3>Backward pass (latest times)</h3>
+<p>LF(activity) = min{ LS(successors) }<br> LS(activity) = LF(activity) − Duration(activity)</p>
+<h3>Float (slack)</h3>
+<p>Total Float (TF) = LS − ES = LF − EF</p>
 <details> <summary>Why CPM matters beyond exams</summary>
-<p>CPM is the foundation for schedule risk analysis, change impact analysis, critical chain discussions, and credible execution forecasts. Even agile programs often maintain a dependency network at the feature/release level.</p></details>
+<p>CPM is the foundation for schedule risk analysis, change impact analysis, critical chain discussions, and credible execution forecasts. Even agile programs often maintain a dependency network at the feature/release level.</p>
+</details>
 <h2 id="4-uncertainty-pert-probabilistic-thinking">4) Uncertainty: PERT &amp; Probabilistic Thinking</h2>
 <p>PERT addresses uncertain durations by using three-point estimates and computing an expected value and variance. (This is a simplification, but it’s a standard intro tool.)</p>
-<h3>PERT expected duration</h3>Expected time (te) = (O + 4M + P) / 6<br> O = optimistic, M = most likely, P = pessimistic
-<h3>PERT activity variance (classic)</h3>Variance (σ²) = ((P − O) / 6)²<br> Standard deviation (σ) = (P − O) / 6
+<h3>PERT expected duration</h3>
+<p>Expected time (te) = (O + 4M + P) / 6<br> O = optimistic, M = most likely, P = pessimistic</p>
+<h3>PERT activity variance (classic)</h3>
+<p>Variance (σ²) = ((P − O) / 6)²<br> Standard deviation (σ) = (P − O) / 6</p>
 <p>Modern practice often uses Monte Carlo schedule risk analysis rather than “pure PERT,” but PERT teaches the key mental model: uncertainty is quantifiable and must be budgeted.</p>
 <h2 id="5-cost-control-earned-value-management-evm">5) Cost Control: Earned Value Management (EVM)</h2>
 <p>EVM integrates scope, schedule, and cost by comparing what you planned to do (PV), what you actually accomplished (EV), and what you spent (AC).</p>
-<h3>Core EVM variables</h3>PV (Planned Value) = budgeted cost of work scheduled<br> EV (Earned Value) = budgeted cost of work performed<br> AC (Actual Cost) = actual cost of work performed
-<h3>Variances</h3>CV (Cost Variance) = EV − AC<br> SV (Schedule Variance) = EV − PV
-<h3>Performance indices</h3>CPI (Cost Performance Index) = EV / AC<br> SPI (Schedule Performance Index) = EV / PV
-<h3>Forecasting</h3>BAC = Budget at Completion<br> EAC (simple) = BAC / CPI<br> ETC = EAC − AC<br> VAC = BAC − EAC
-<h3>To-Complete Performance Index (TCPI)</h3>TCPI (to meet BAC) = (BAC − EV) / (BAC − AC)<br> TCPI (to meet EAC) = (BAC − EV) / (EAC − AC)
+<h3>Core EVM variables</h3>
+<p>PV (Planned Value) = budgeted cost of work scheduled<br> EV (Earned Value) = budgeted cost of work performed<br> AC (Actual Cost) = actual cost of work performed</p>
+<h3>Variances</h3>
+<p>CV (Cost Variance) = EV − AC<br> SV (Schedule Variance) = EV − PV</p>
+<h3>Performance indices</h3>
+<p>CPI (Cost Performance Index) = EV / AC<br> SPI (Schedule Performance Index) = EV / PV</p>
+<h3>Forecasting</h3>
+<p>BAC = Budget at Completion<br> EAC (simple) = BAC / CPI<br> ETC = EAC − AC<br> VAC = BAC − EAC</p>
+<h3>To-Complete Performance Index (TCPI)</h3>
+<p>TCPI (to meet BAC) = (BAC − EV) / (BAC − AC)<br> TCPI (to meet EAC) = (BAC − EV) / (EAC − AC)</p>
 <details> <summary>Interpretation shortcuts</summary>
-<p>CPI &lt; 1 → over budget for earned progress. SPI &lt; 1 → behind schedule (in EV terms). Variances can be negative/positive; indices give normalized “how bad/how good.”</p></details>
+<p>CPI &lt; 1 → over budget for earned progress. SPI &lt; 1 → behind schedule (in EV terms). Variances can be negative/positive; indices give normalized “how bad/how good.”</p>
+</details>
 <h2 id="6-risk-emv-expected-loss-prioritization">6) Risk: EMV, Expected Loss, Prioritization</h2>
 <p>Risk management formalizes uncertainty: identify, analyze (qual + quant), plan responses, monitor. Intro courses typically emphasize probability–impact thinking and decision analysis basics.</p>
-<h3>Expected Monetary Value (EMV)</h3>EMV = Σ (Probability_i × Impact_i)
-<h3>Risk exposure (simple)</h3>Risk Exposure = Probability × Consequence
+<h3>Expected Monetary Value (EMV)</h3>
+<p>EMV = Σ (Probability_i × Impact_i)</p>
+<h3>Risk exposure (simple)</h3>
+<p>Risk Exposure = Probability × Consequence</p>
 <details> <summary>Decision tree expected value</summary>
 <p>Expected value at a decision node = max/min over alternatives of Σ (p × outcome)</p>
-<p>Often used for make/buy decisions, response options, and evaluating whether mitigation cost is justified by expected loss reduction.</p></details>
+<p>Often used for make/buy decisions, response options, and evaluating whether mitigation cost is justified by expected loss reduction.</p>
+</details>
 <h2 id="7-communications-stakeholders">7) Communications &amp; Stakeholders</h2>
 <p>Projects fail socially before they fail mathematically. Stakeholder alignment, decision rights, and information cadence are control mechanisms.</p>
-<h3>Communication channels (classic exam formula)</h3>Channels = n(n − 1) / 2
+<h3>Communication channels (classic exam formula)</h3>
+<p>Channels = n(n − 1) / 2</p>
 <p>Where <strong>n</strong> is the number of stakeholders/participants in a communication network. This models why coordination cost rises nonlinearly with team size.</p>
 <h2 id="8-resources-capacity">8) Resources &amp; Capacity</h2>
 <p>Resource planning translates scope into staffing, equipment, and constraints. The math is often simple; the challenge is constraints and contention.</p>
-<h3>Utilization and capacity (simple)</h3>Utilization = Busy time / Available time<br> Capacity (per period) = Available hours × Productivity rate
+<h3>Utilization and capacity (simple)</h3>
+<p>Utilization = Busy time / Available time<br> Capacity (per period) = Available hours × Productivity rate</p>
 <details> <summary>Why “100% utilization” breaks projects</summary>
-<p>High utilization reduces flexibility, increases queueing delays, and amplifies variability. Many modern PMO operating models intentionally hold capacity buffers.</p></details>
+<p>High utilization reduces flexibility, increases queueing delays, and amplifies variability. Many modern PMO operating models intentionally hold capacity buffers.</p>
+</details>
 <h2 id="9-agile-lean-metrics-flow">9) Agile/Lean Metrics &amp; Flow</h2>
 <p>Modern courses increasingly include agile and hybrid delivery. While agile de-emphasizes upfront deterministic baselines, it still uses rigorous measurement—especially flow metrics.</p>
-<h3>Velocity (team-specific)</h3>Velocity = Story points completed per iteration
-<h3>Flow metrics</h3>Throughput = Items completed per unit time<br> Cycle Time = Time from start to finish for an item<br> Lead Time = Time from request to delivery
-<h3>Little’s Law (useful in Kanban/flow contexts)</h3>WIP = Throughput × Cycle Time
+<h3>Velocity (team-specific)</h3>
+<p>Velocity = Story points completed per iteration</p>
+<h3>Flow metrics</h3>
+<p>Throughput = Items completed per unit time<br> Cycle Time = Time from start to finish for an item<br> Lead Time = Time from request to delivery</p>
+<h3>Little’s Law (useful in Kanban/flow contexts)</h3>
+<p>WIP = Throughput × Cycle Time</p>
 <p>If you control WIP, you can often control cycle time. This is one of the most practical “formulas” in modern delivery management.</p>
 <h2 id="10-references-free-material">10) References &amp; Free Material</h2>
 <p>Authoritative sources you can cite and link in course work or professional documentation:</p>
@@ -188,11 +217,6 @@
 <li><a href="https://ntrs.nasa.gov/api/citations/20220009501/downloads/PM%20Handbook_June%202024.pdf" target="_blank" rel="noopener"> NASA — Space Flight Program and Project Management Handbook (PDF) </a></li>
 </ul>
     </article>
-    <aside class="toc" aria-label="On this page">
-      <b>On this page</b>
-      <ol><li><a href="#contents">Contents</a></li><li><a href="#1-foundations-baselines">1) Foundations &amp; Baselines</a></li><li><a href="#2-scope-wbs-estimating">2) Scope, WBS, &amp; Estimating</a></li><li><a href="#3-scheduling-cpm-critical-path-float">3) Scheduling: CPM (Critical Path) &amp; Float</a></li><li><a href="#4-uncertainty-pert-probabilistic-thinking">4) Uncertainty: PERT &amp; Probabilistic Thinking</a></li><li><a href="#5-cost-control-earned-value-management-evm">5) Cost Control: Earned Value Management (EVM)</a></li><li><a href="#6-risk-emv-expected-loss-prioritization">6) Risk: EMV, Expected Loss, Prioritization</a></li><li><a href="#7-communications-stakeholders">7) Communications &amp; Stakeholders</a></li><li><a href="#8-resources-capacity">8) Resources &amp; Capacity</a></li><li><a href="#9-agile-lean-metrics-flow">9) Agile/Lean Metrics &amp; Flow</a></li><li><a href="#10-references-free-material">10) References &amp; Free Material</a></li></ol>
-      <a class="toc-cta" href="/project-management/">Project management services →</a>
-    </aside>
   </div>
 
   <div class="author">

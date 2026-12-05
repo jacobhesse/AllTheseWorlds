@@ -59,134 +59,168 @@
   </header>
 
   <div class="art-body">
+    <aside class="toc" aria-label="On this page">
+      <b>On this page</b>
+      <ol><li><a href="#integration-forecasting">Integration &amp; Forecasting</a></li><li><a href="#schedule-management">Schedule Management</a></li><li><a href="#cost-management">Cost Management</a></li><li><a href="#earned-value-management-evm">Earned Value Management (EVM)</a></li><li><a href="#resource-management">Resource Management</a></li><li><a href="#quality-management">Quality Management</a></li><li><a href="#communications-management">Communications Management</a></li><li><a href="#procurement-management">Procurement Management</a></li><li><a href="#risk-management">Risk Management</a></li></ol>
+      <a class="toc-cta" href="/project-management/">Project management services →</a>
+    </aside>
     <article class="prose">
 <p><strong>How to use this page</strong></p>
-<p>Start with the domain you are working in, then use the formula cards to interpret performance, estimate outcomes, or quantify tradeoffs.</p><strong>Important caveat</strong>
-<p>Not every project uses every formula. Agile, hybrid, and operational environments may rely on only a subset of these metrics.</p><strong>Best-known family</strong>
+<p>Start with the domain you are working in, then use the formula cards to interpret performance, estimate outcomes, or quantify tradeoffs.</p>
+<p><strong>Important caveat</strong></p>
+<p>Not every project uses every formula. Agile, hybrid, and operational environments may rely on only a subset of these metrics.</p>
+<p><strong>Best-known family</strong></p>
 <p>Earned Value Management formulas are the most standardized and are especially common in formal project controls.</p>
 <h2 id="integration-forecasting">Integration &#038; Forecasting</h2>
 <p>These formulas support high-level estimation, planning consolidation, and predictive thinking across the project.</p>
-<h3>Three-Point Estimate</h3>Expected Duration or Cost = (O + 4M + P) / 6
+<h3>Three-Point Estimate</h3>
+<p>Expected Duration or Cost = (O + 4M + P) / 6</p>
 <p><strong>Meaning:</strong> Uses optimistic (O), most likely (M), and pessimistic (P) estimates to reduce the risk of relying on a single-point estimate.</p>
 <p><strong>Use:</strong> Early planning, uncertainty modeling, and more realistic task or cost estimating.</p>
-<h3>Standard Deviation (PERT)</h3>SD = (P &#8211; O) / 6
+<h3>Standard Deviation (PERT)</h3>
+<p>SD = (P &#8211; O) / 6</p>
 <p><strong>Meaning:</strong> Measures uncertainty around a three-point estimate.</p>
 <p><strong>Use:</strong> Helps assess how much variability may exist in a task estimate.</p>
-<h3>Variance (PERT)</h3>Variance = ((P &#8211; O) / 6)<sup>2</sup>
+<h3>Variance (PERT)</h3>
+<p>Variance = ((P &#8211; O) / 6)<sup>2</sup></p>
 <p><strong>Meaning:</strong> Quantifies the spread of possible outcomes around an expected estimate.</p>
 <p><strong>Use:</strong> Useful for schedule probability analysis and uncertainty modeling.</p>
 <h2 id="schedule-management">Schedule Management</h2>
 <p>These formulas help determine task timing, sequencing impact, and schedule performance.</p>
-<h3>Total Float</h3>Total Float = LS &#8211; ES or LF &#8211; EF
+<h3>Total Float</h3>
+<p>Total Float = LS &#8211; ES or LF &#8211; EF</p>
 <p><strong>Meaning:</strong> The amount of time an activity can be delayed without delaying the project finish date.</p>
 <p><strong>Use:</strong> Critical path analysis and identifying schedule flexibility.</p>
-<h3>Free Float</h3>Free Float = ES of Successor &#8211; EF of Activity
+<h3>Free Float</h3>
+<p>Free Float = ES of Successor &#8211; EF of Activity</p>
 <p><strong>Meaning:</strong> The amount of time an activity can slip without delaying the early start of the next activity.</p>
 <p><strong>Use:</strong> Evaluating local schedule slack between linked tasks.</p>
-<h3>Schedule Variance (SV)</h3>SV = EV &#8211; PV
+<h3>Schedule Variance (SV)</h3>
+<p>SV = EV &#8211; PV</p>
 <p><strong>Meaning:</strong> Shows whether work is ahead of or behind the approved schedule baseline in value terms.</p>
 <p><strong>Use:</strong> A positive result indicates ahead of schedule; negative indicates behind.</p>
-<h3>Schedule Performance Index (SPI)</h3>SPI = EV / PV
+<h3>Schedule Performance Index (SPI)</h3>
+<p>SPI = EV / PV</p>
 <p><strong>Meaning:</strong> Measures schedule efficiency.</p>
 <p><strong>Use:</strong> An SPI above 1.0 is favorable; below 1.0 means the project is progressing more slowly than planned.</p>
-<h3>Critical Path Duration</h3>Project Duration = Sum of Durations on the Critical Path
+<h3>Critical Path Duration</h3>
+<p>Project Duration = Sum of Durations on the Critical Path</p>
 <p><strong>Meaning:</strong> The shortest possible completion time for the project given current logic and durations.</p>
 <p><strong>Use:</strong> Core scheduling and compression analysis.</p>
 <h2 id="cost-management">Cost Management</h2>
 <p>These formulas support budgeting, financial tracking, and cost efficiency assessment.</p>
-<h3>Cost Variance (CV)</h3>CV = EV &#8211; AC
+<h3>Cost Variance (CV)</h3>
+<p>CV = EV &#8211; AC</p>
 <p><strong>Meaning:</strong> Shows whether the project is under or over budget.</p>
 <p><strong>Use:</strong> Positive means under budget; negative means over budget.</p>
-<h3>Cost Performance Index (CPI)</h3>CPI = EV / AC
+<h3>Cost Performance Index (CPI)</h3>
+<p>CPI = EV / AC</p>
 <p><strong>Meaning:</strong> Measures cost efficiency for the work completed.</p>
 <p><strong>Use:</strong> CPI above 1.0 is favorable; below 1.0 indicates poor cost performance.</p>
-<h3>Cost Baseline</h3>Cost Baseline = Project Budget &#8211; Management Reserve
+<h3>Cost Baseline</h3>
+<p>Cost Baseline = Project Budget &#8211; Management Reserve</p>
 <p><strong>Meaning:</strong> The approved time-phased budget used for performance measurement.</p>
 <p><strong>Use:</strong> Tracks controlled project spending against an approved baseline.</p>
-<h3>Budget at Completion (BAC)</h3>BAC = Total Planned Budget for the Project
+<h3>Budget at Completion (BAC)</h3>
+<p>BAC = Total Planned Budget for the Project</p>
 <p><strong>Meaning:</strong> The total authorized budget for the full scope of work.</p>
 <p><strong>Use:</strong> Reference point for forecasting final project cost.</p>
 <h2 id="earned-value-management-evm">Earned Value Management (EVM)</h2>
 <p>EVM integrates scope, schedule, and cost into one performance control system. These are among the most important project control formulas.</p>
-<h3>Planned Value (PV)</h3>PV = Authorized Budget Assigned to Scheduled Work
+<h3>Planned Value (PV)</h3>
+<p>PV = Authorized Budget Assigned to Scheduled Work</p>
 <p><strong>Meaning:</strong> The value of work that should have been completed by a point in time.</p>
 <p><strong>Use:</strong> Baseline reference for schedule and cost analysis.</p>
-<h3>Earned Value (EV)</h3>EV = % Complete × BAC
+<h3>Earned Value (EV)</h3>
+<p>EV = % Complete × BAC</p>
 <p><strong>Meaning:</strong> The budgeted value of the work actually completed.</p>
 <p><strong>Use:</strong> Central metric for comparing actual progress with plan.</p>
-<h3>Actual Cost (AC)</h3>AC = Real Cost Incurred for Completed Work
+<h3>Actual Cost (AC)</h3>
+<p>AC = Real Cost Incurred for Completed Work</p>
 <p><strong>Meaning:</strong> The amount actually spent for the work performed.</p>
 <p><strong>Use:</strong> Combined with EV and PV to assess performance.</p>
-<h3>Estimate at Completion (EAC) — Typical</h3>EAC = BAC / CPI
+<h3>Estimate at Completion (EAC) — Typical</h3>
+<p>EAC = BAC / CPI</p>
 <p><strong>Meaning:</strong> Forecasts total project cost if current cost efficiency continues.</p>
 <p><strong>Use:</strong> Common when present performance is expected to persist.</p>
-<h3>Estimate at Completion (EAC) — Re-estimate</h3>EAC = AC + Bottom-Up ETC
+<h3>Estimate at Completion (EAC) — Re-estimate</h3>
+<p>EAC = AC + Bottom-Up ETC</p>
 <p><strong>Meaning:</strong> Forecasts total cost based on actuals so far plus a new estimate for remaining work.</p>
 <p><strong>Use:</strong> Best when the original assumptions are no longer valid.</p>
-<h3>Estimate to Complete (ETC)</h3>ETC = EAC &#8211; AC
+<h3>Estimate to Complete (ETC)</h3>
+<p>ETC = EAC &#8211; AC</p>
 <p><strong>Meaning:</strong> Expected additional cost needed to finish the project.</p>
 <p><strong>Use:</strong> Helps determine remaining funding requirement.</p>
-<h3>Variance at Completion (VAC)</h3>VAC = BAC &#8211; EAC
+<h3>Variance at Completion (VAC)</h3>
+<p>VAC = BAC &#8211; EAC</p>
 <p><strong>Meaning:</strong> Forecasts expected budget surplus or deficit at project completion.</p>
 <p><strong>Use:</strong> Positive is favorable; negative suggests an overrun.</p>
-<h3>To-Complete Performance Index (TCPI)</h3>TCPI = (BAC &#8211; EV) / (BAC &#8211; AC)
+<h3>To-Complete Performance Index (TCPI)</h3>
+<p>TCPI = (BAC &#8211; EV) / (BAC &#8211; AC)</p>
 <p><strong>Meaning:</strong> Indicates the cost performance needed on the remaining work to meet the original budget.</p>
 <p><strong>Use:</strong> A value significantly above 1.0 may indicate the target budget is unrealistic.</p>
 <h3>EVM Interpretation Guide</h3>
 <p><strong>CPI &gt; 1:</strong> spending efficiently. <strong>CPI &lt; 1:</strong> spending inefficiently. <strong>SPI &gt; 1:</strong> progressing faster than planned. <strong>SPI &lt; 1:</strong> progressing slower than planned.</p>
 <h2 id="resource-management">Resource Management</h2>
 <p>These formulas help estimate staffing effort, duration, and utilization.</p>
-<h3>Productivity Rate</h3>Productivity = Output / Input
+<h3>Productivity Rate</h3>
+<p>Productivity = Output / Input</p>
 <p><strong>Meaning:</strong> Measures how much deliverable output is produced per unit of effort or time.</p>
 <p><strong>Use:</strong> Resource planning, benchmarking, and operational improvement.</p>
-<h3>Planned Resource Utilization</h3>Utilization % = (Actual Time Used / Available Time) × 100
+<h3>Planned Resource Utilization</h3>
+<p>Utilization % = (Actual Time Used / Available Time) × 100</p>
 <p><strong>Meaning:</strong> Indicates how fully a resource is being used.</p>
 <p><strong>Use:</strong> Capacity planning and workload balancing.</p>
-<h3>Effort-Based Duration Estimate</h3>Duration = Total Effort / Number of Resources
+<h3>Effort-Based Duration Estimate</h3>
+<p>Duration = Total Effort / Number of Resources</p>
 <p><strong>Meaning:</strong> Estimates task duration based on required work and available staffing.</p>
 <p><strong>Use:</strong> Quick planning approximation, assuming work can be divided efficiently.</p>
 <h2 id="quality-management">Quality Management</h2>
 <p>These formulas support defect tracking, process capability, and the economics of quality.</p>
-<h3>Cost of Quality (CoQ)</h3>CoQ = Cost of Conformance + Cost of Nonconformance
+<h3>Cost of Quality (CoQ)</h3>
+<p>CoQ = Cost of Conformance + Cost of Nonconformance</p>
 <p><strong>Meaning:</strong> Represents the total cost of preventing, detecting, and correcting poor quality.</p>
 <p><strong>Use:</strong> Balancing prevention investment against failure costs.</p>
-<h3>Defect Density</h3>Defect Density = Number of Defects / Size of Deliverable
+<h3>Defect Density</h3>
+<p>Defect Density = Number of Defects / Size of Deliverable</p>
 <p><strong>Meaning:</strong> Measures defects relative to the size of what was produced.</p>
 <p><strong>Use:</strong> Software, engineering, and quality benchmarking contexts.</p>
-<h3>Process Yield</h3>Yield % = (Good Units / Total Units) × 100
+<h3>Process Yield</h3>
+<p>Yield % = (Good Units / Total Units) × 100</p>
 <p><strong>Meaning:</strong> Shows the percentage of outputs that meet requirements.</p>
 <p><strong>Use:</strong> Evaluating process consistency and quality performance.</p>
 <h2 id="communications-management">Communications Management</h2>
 <p>The classic project communications formula estimates possible communication channels among stakeholders or team members.</p>
-<h3>Communication Channels</h3>Channels = n(n &#8211; 1) / 2
+<h3>Communication Channels</h3>
+<p>Channels = n(n &#8211; 1) / 2</p>
 <p><strong>Meaning:</strong> Calculates the number of possible one-to-one communication paths in a group of size <strong>n</strong>.</p>
 <p><strong>Use:</strong> Shows how communication complexity increases as teams grow.</p>
 <h2 id="procurement-management">Procurement Management</h2>
 <p>These formulas are commonly used in buy-versus-build and contract-related analysis.</p>
-<h3>Point of Total Assumption (PTA)</h3>PTA = ((Ceiling Price &#8211; Target Price) / Buyer&#8217;s Share Ratio) + Target Cost
+<h3>Point of Total Assumption (PTA)</h3>
+<p>PTA = ((Ceiling Price &#8211; Target Price) / Buyer&#8217;s Share Ratio) + Target Cost</p>
 <p><strong>Meaning:</strong> In certain incentive contracts, this identifies the cost point where the seller begins assuming all additional costs.</p>
 <p><strong>Use:</strong> Contract risk analysis in procurement-heavy environments.</p>
-<h3>Make-or-Buy Comparison</h3>Choose the Option with the Lower Total Relevant Cost
+<h3>Make-or-Buy Comparison</h3>
+<p>Choose the Option with the Lower Total Relevant Cost</p>
 <p><strong>Meaning:</strong> Compares internal production cost with external procurement cost.</p>
 <p><strong>Use:</strong> Vendor decision-making and sourcing strategy.</p>
 <h2 id="risk-management">Risk Management</h2>
 <p>These formulas help quantify uncertainty and support contingency thinking.</p>
-<h3>Expected Monetary Value (EMV)</h3>EMV = Probability × Impact
+<h3>Expected Monetary Value (EMV)</h3>
+<p>EMV = Probability × Impact</p>
 <p><strong>Meaning:</strong> Calculates the average expected financial effect of a risk event.</p>
 <p><strong>Use:</strong> Risk prioritization, contingency reserves, and decision tree analysis.</p>
-<h3>Risk Exposure</h3>Risk Exposure = Probability × Loss
+<h3>Risk Exposure</h3>
+<p>Risk Exposure = Probability × Loss</p>
 <p><strong>Meaning:</strong> Similar to EMV, often used more generally to express the size of a threat.</p>
 <p><strong>Use:</strong> Ranking risks by severity and estimating financial significance.</p>
-<h3>Decision Tree Expected Value</h3>Expected Value = Σ (Outcome Value × Outcome Probability)
+<h3>Decision Tree Expected Value</h3>
+<p>Expected Value = Σ (Outcome Value × Outcome Probability)</p>
 <p><strong>Meaning:</strong> Aggregates weighted outcomes across decision branches.</p>
 <p><strong>Use:</strong> Structured decision analysis under uncertainty.</p>
 <p>This reference page focuses on the formulas most commonly encountered in project management training, planning, and control work. In practice, organizations often adapt or supplement these with internal metrics, agile flow measures, service delivery KPIs, and portfolio-level financial models.</p>
     </article>
-    <aside class="toc" aria-label="On this page">
-      <b>On this page</b>
-      <ol><li><a href="#integration-forecasting">Integration &amp; Forecasting</a></li><li><a href="#schedule-management">Schedule Management</a></li><li><a href="#cost-management">Cost Management</a></li><li><a href="#earned-value-management-evm">Earned Value Management (EVM)</a></li><li><a href="#resource-management">Resource Management</a></li><li><a href="#quality-management">Quality Management</a></li><li><a href="#communications-management">Communications Management</a></li><li><a href="#procurement-management">Procurement Management</a></li><li><a href="#risk-management">Risk Management</a></li></ol>
-      <a class="toc-cta" href="/project-management/">Project management services →</a>
-    </aside>
   </div>
 
   <div class="author">

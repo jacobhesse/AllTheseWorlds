@@ -14,6 +14,121 @@
 <link rel="stylesheet" href="/assets/theme.css">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="canonical" href="https://alltheseworlds.us/nist-800/" />
+
+<link rel="stylesheet" href="/assets/atw.css">
+<style>
+.legacy{--bg:#f6f8fb;
+      --card:#ffffff;
+      --ink:#142033;
+      --muted:#4a5a75;
+      --accent:#6b5cff; 
+      --accent-2:#8a5cf6; 
+      --ring: rgba(107,92,255,.35);
+      --shadow: 0 10px 30px rgba(20,32,51,.08);
+      --radius: 18px;}
+.legacy *{box-sizing:border-box}
+.legacy,.legacy{height:100%}
+.legacy{margin:0; font:16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink); background:var(--bg);}
+.legacy a{color:var(--accent); text-decoration:none}
+.legacy a:hover{text-decoration:underline}
+.legacy .wrap{max-width:1400px; margin:0 auto; padding:32px 20px}
+.legacy header{background: radial-gradient(1400px 400px at 10% -10%, rgba(107,92,255,.18), transparent 60%),
+                  radial-gradient(900px 360px at 90% -20%, rgba(138,92,246,.18), transparent 60%),
+                  linear-gradient(180deg,#0e1320 0%,#121a2e 100%);
+      color:#eaf0ff; padding:68px 0 54px; position:relative; overflow:hidden;}
+.legacy header .wrap{position:relative}
+.legacy .brand{display:flex; gap:12px; align-items:center; margin-bottom:18px; opacity:.95}
+.legacy .brand .logo{width:28px; height:28px; display:grid; place-items:center; background:linear-gradient(135deg,var(--accent),var(--accent-2)); border-radius:50%; box-shadow:0 4px 16px rgba(107,92,255,.45)}
+.legacy .brand .logo svg{width:16px; height:16px; color:white}
+.legacy h1{margin:0 0 10px; font-size:40px; letter-spacing:.3px}
+.legacy .subtitle{max-width:850px; color:#c8d3ff}
+.legacy .toolbar{margin-top:22px; display:flex; gap:14px; flex-wrap:wrap}
+.legacy .tag{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background:rgba(255,255,255,.1); color:#e8ebff; border:1px solid rgba(255,255,255,.08)}
+.legacy .search{margin-top:-28px}
+.legacy .search .bar{display:flex; gap:12px; align-items:center; background:var(--card); border-radius:999px; padding:12px 16px; box-shadow:var(--shadow); border:1px solid #e8eefc}
+.legacy .search input{flex:1; border:0; outline:0; font-size:16px; background:transparent; color:var(--ink)}
+.legacy .search .hint{color:var(--muted); font-size:13px}
+.legacy section{margin:36px 0}
+.legacy h2{font-size:26px; margin:8px 0 14px}
+.legacy p.lead{font-size:18px; color:var(--muted)}
+.legacy .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:18px}
+.legacy .card{grid-column:span 12; background:var(--card); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); border:1px solid #ecf0fb}
+@media (min-width:760px){.legacy .card.span-6{grid-column:span 6}}
+@media (min-width:1024px){.legacy .card.span-4{grid-column:span 4}}
+.legacy .card .hd{display:flex; align-items:center; gap:12px}
+.legacy .pill{display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:999px; background:rgba(107,92,255,.12); color:#3a2fb1; border:1px solid rgba(107,92,255,.22); font-weight:600; letter-spacing:.2px}
+.legacy .small{font-size:13px; color:var(--muted)}
+.legacy details{border-radius:14px; border:1px solid #e8eefc; background:#fbfcff}
+.legacy details+details{margin-top:10px}
+.legacy details[open]{box-shadow:0 10px 22px rgba(20,32,51,.05)}
+.legacy summary{list-style:none; cursor:pointer; padding:14px 16px; font-weight:600}
+.legacy summary::-webkit-details-marker{display:none}
+.legacy .summary-row{display:flex; justify-content:space-between; gap:18px; align-items:center}
+.legacy .badge{font-size:12px; font-weight:700; letter-spacing:.28px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:white; padding:6px 10px; border-radius:999px}
+.legacy .meta{display:flex; gap:10px; color:var(--muted); font-size:13px}
+.legacy .meta .dot{width:4px; height:4px; background:#c5cfe7; border-radius:50%; align-self:center}
+.legacy .body{padding:0 16px 16px; color:#2a3550}
+.legacy .body p{margin:10px 0}
+.legacy .callout{background:linear-gradient(135deg, rgba(107,92,255,.06), rgba(138,92,246,.06)); border:1px solid #e7e7fb; padding:14px; border-radius:12px}
+.legacy .callout strong{color:#2a2b6d}
+.legacy .footer{margin:40px 0 80px; color:var(--muted); font-size:14px}
+.legacy .footer a{color:var(--muted)}
+.legacy .kicker{font-size:13px; letter-spacing:.24px; text-transform:uppercase; color:#5b6c8c}
+.legacy .opinion{border-left:3px solid var(--accent); padding-left:12px}
+.legacy .atglance{display:grid; grid-template-columns:repeat(12,1fr); gap:16px}
+.legacy .atglance .mini{grid-column:span 12; padding:16px; border:1px dashed #dae3f7; background:#fff; border-radius:14px}
+@media(min-width:760px){.legacy .atglance .mini{grid-column:span 6}}
+@media(min-width:1024px){.legacy .atglance .mini{grid-column:span 4}}
+.legacy .mini h3{margin:.2rem 0 .4rem; font-size:18px}
+.legacy .mini p{margin:0; color:var(--muted)}
+.legacy .mini .tiny{font-size:12px; color:#7383a4}
+</style>
+<style>
+/* Legacy interactive content inside the article template */
+.atw .legacy{margin-top:40px;font-family:var(--atw-font);font-weight:450;background:transparent !important;min-height:0 !important;padding:0 !important}
+.atw .legacy .wrap{max-width:none !important;padding-left:0 !important;padding-right:0 !important}
+.atw .legacy input,.atw .legacy select{font-family:var(--atw-font)}
+.atw .legacy input[type=search]{background:var(--atw-panel-2) !important;color:var(--atw-ink) !important;border:1px solid var(--atw-line-strong) !important}
+.atw .legacy select{background:var(--atw-panel-2);color:var(--atw-ink);border:1px solid var(--atw-line-strong);border-radius:10px;padding:8px 12px;min-height:40px}
+.atw .legacy table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.atw .legacy a{overflow-wrap:anywhere}
+.atw .legacy *{min-width:0}
+</style>
+<style>
+.atw .legacy{--bg:transparent;--card:var(--atw-panel);--ink:var(--atw-ink);--muted:var(--atw-muted);--shadow:none;color:var(--atw-ink-2)}
+.atw .legacy .card,.atw .legacy .bar,.atw .legacy details,.atw .legacy .mini{border-color:var(--atw-line) !important;background:var(--atw-panel) !important}
+.atw .legacy details{background:var(--atw-panel-2) !important}
+.atw .legacy summary,.atw .legacy h2,.atw .legacy h3{color:var(--atw-ink)}
+.atw .legacy .search{margin-top:24px}
+.atw .legacy .search input{background:transparent;border:0;color:var(--atw-ink);font-size:17px;outline:none;width:100%}
+.atw .legacy .toolbar{margin-top:8px}
+.atw .legacy .search .bar input#q{background:transparent !important;border:0 !important;color:var(--atw-ink) !important}
+.atw .legacy .pill{color:var(--atw-violet) !important;background:rgba(196,176,255,.1) !important;border-color:#5b4b86 !important;white-space:nowrap}
+.atw .legacy .hd{flex-wrap:wrap}
+.atw .legacy .callout{color:var(--atw-ink-2) !important;border-color:var(--atw-line) !important;background:rgba(126,224,207,.06) !important;opacity:1 !important}
+.atw .legacy .callout strong{color:var(--atw-teal) !important}
+.atw .legacy .small{color:var(--atw-muted) !important}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "NIST SP 800 — What It Is and How to Use It",
+  "description": "The NIST 800 series is the U.S. government’s most widely adopted body of cybersecurity guidance. Below you’ll find crisp summaries of the publications that matter most, who they’re for, what artifacts to produce, and blunt guidance on when each actually moves the needle.",
+  "url": "https://alltheseworlds.us/nist-800/",
+  "author": {
+    "@type": "Person",
+    "name": "Jacob Hesse",
+    "url": "https://alltheseworlds.us/consulting/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "All These Worlds Are Yours, LLC",
+    "url": "https://alltheseworlds.us/"
+  }
+}
+</script>
 </head>
 <body>
 <a class="skip-link screen-reader-text" href="#wp--skip-link--target">Skip to content</a>
@@ -21,130 +136,38 @@
 <!-- site-header -->
 <div data-atw-topbar style="height:52px"></div>
 <!-- /site-header -->
-<div class="entry-content alignfull wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained">
-<div class="wp-block-group alignwide has-global-padding is-layout-constrained wp-block-group-is-layout-constrained">
-<meta charset="utf-8">
+<main class="atw article" id="wp--skip-link--target">
 
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/compliance/">Compliance &amp; Information Security</a></nav>
 
-
-<title>NIST SP 800 Series — Plain‑English Guide | All These Worlds Consulting</title>
-</div>
-
-
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-
-
-<meta name="description" content="A practical, plain‑English overview of the NIST Special Publication 800 series with summaries, who each guideline is for, and what artifacts teams should produce.">
-
-
-
-<style>
-    :root{
-      --bg:#f6f8fb;
-      --card:#ffffff;
-      --ink:#142033;
-      --muted:#4a5a75;
-      --accent:#6b5cff; /* brand indigo */
-      --accent-2:#8a5cf6; /* violet */
-      --ring: rgba(107,92,255,.35);
-      --shadow: 0 10px 30px rgba(20,32,51,.08);
-      --radius: 18px;
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0; font:16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-      color:var(--ink); background:var(--bg);
-    }
-    a{color:var(--accent); text-decoration:none}
-    a:hover{text-decoration:underline}
-
-    .wrap{max-width:1400px; margin:0 auto; padding:32px 20px}
-    header{
-      background: radial-gradient(1400px 400px at 10% -10%, rgba(107,92,255,.18), transparent 60%),
-                  radial-gradient(900px 360px at 90% -20%, rgba(138,92,246,.18), transparent 60%),
-                  linear-gradient(180deg,#0e1320 0%,#121a2e 100%);
-      color:#eaf0ff; padding:68px 0 54px; position:relative; overflow:hidden;
-    }
-    header .wrap{position:relative}
-    .brand{display:flex; gap:12px; align-items:center; margin-bottom:18px; opacity:.95}
-    .brand .logo{width:28px; height:28px; display:grid; place-items:center; background:linear-gradient(135deg,var(--accent),var(--accent-2)); border-radius:50%; box-shadow:0 4px 16px rgba(107,92,255,.45)}
-    .brand .logo svg{width:16px; height:16px; color:white}
-    h1{margin:0 0 10px; font-size:40px; letter-spacing:.3px}
-    .subtitle{max-width:850px; color:#c8d3ff}
-    .toolbar{margin-top:22px; display:flex; gap:14px; flex-wrap:wrap}
-    .tag{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background:rgba(255,255,255,.1); color:#e8ebff; border:1px solid rgba(255,255,255,.08)}
-
-    /* search */
-    .search{margin-top:-28px}
-    .search .bar{display:flex; gap:12px; align-items:center; background:var(--card); border-radius:999px; padding:12px 16px; box-shadow:var(--shadow); border:1px solid #e8eefc}
-    .search input{flex:1; border:0; outline:0; font-size:16px; background:transparent; color:var(--ink)}
-    .search .hint{color:var(--muted); font-size:13px}
-
-    /* sections */
-    section{margin:36px 0}
-    h2{font-size:26px; margin:8px 0 14px}
-    p.lead{font-size:18px; color:var(--muted)}
-
-    .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:18px}
-    .card{grid-column:span 12; background:var(--card); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); border:1px solid #ecf0fb}
-    @media (min-width:760px){.card.span-6{grid-column:span 6}}
-    @media (min-width:1024px){.card.span-4{grid-column:span 4}}
-
-    .card .hd{display:flex; align-items:center; gap:12px}
-    .pill{display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:999px; background:rgba(107,92,255,.12); color:#3a2fb1; border:1px solid rgba(107,92,255,.22); font-weight:600; letter-spacing:.2px}
-    .small{font-size:13px; color:var(--muted)}
-
-    details{border-radius:14px; border:1px solid #e8eefc; background:#fbfcff}
-    details+details{margin-top:10px}
-    details[open]{box-shadow:0 10px 22px rgba(20,32,51,.05)}
-    summary{list-style:none; cursor:pointer; padding:14px 16px; font-weight:600}
-    summary::-webkit-details-marker{display:none}
-    .summary-row{display:flex; justify-content:space-between; gap:18px; align-items:center}
-    .badge{font-size:12px; font-weight:700; letter-spacing:.28px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:white; padding:6px 10px; border-radius:999px}
-    .meta{display:flex; gap:10px; color:var(--muted); font-size:13px}
-    .meta .dot{width:4px; height:4px; background:#c5cfe7; border-radius:50%; align-self:center}
-    .body{padding:0 16px 16px; color:#2a3550}
-    .body p{margin:10px 0}
-    .callout{background:linear-gradient(135deg, rgba(107,92,255,.06), rgba(138,92,246,.06)); border:1px solid #e7e7fb; padding:14px; border-radius:12px}
-    .callout strong{color:#2a2b6d}
-
-    .footer{margin:40px 0 80px; color:var(--muted); font-size:14px}
-    .footer a{color:var(--muted)}
-    .kicker{font-size:13px; letter-spacing:.24px; text-transform:uppercase; color:#5b6c8c}
-    .opinion{border-left:3px solid var(--accent); padding-left:12px}
-
-    .atglance{display:grid; grid-template-columns:repeat(12,1fr); gap:16px}
-    .atglance .mini{grid-column:span 12; padding:16px; border:1px dashed #dae3f7; background:#fff; border-radius:14px}
-    @media(min-width:760px){.atglance .mini{grid-column:span 6}}
-    @media(min-width:1024px){.atglance .mini{grid-column:span 4}}
-    .mini h3{margin:.2rem 0 .4rem; font-size:18px}
-    .mini p{margin:0; color:var(--muted)}
-    .mini .tiny{font-size:12px; color:#7383a4}
-  </style>
-
-
-
-<header>
-    <div class="wrap">
-      <div class="brand">
-        <div class="logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2l2.5 6.8L22 10l-6.2 4.6L17.6 22 12 17.9 6.4 22l1.8-7.4L2 10l7.5-1.2L12 2z"></path>
-          </svg>
-        </div>
-        <div class="kicker">All These Worlds Consulting</div>
-      </div>
+  <header class="art-head">
+    <svg class="icon lg" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-guide"/></svg>
+    <div>
+      <span class="eyebrow">Security · Reference</span>
       <h1>NIST SP 800 — What It Is and How to Use It</h1>
-      <p class="subtitle">The NIST 800 series is the U.S. government’s most widely adopted body of cybersecurity guidance. Below you’ll find crisp summaries of the publications that matter most, who they’re for, what artifacts to produce, and blunt guidance on when each actually moves the needle.</p>
-      <div class="toolbar">
+      <p class="dek">The NIST 800 series is the U.S. government’s most widely adopted body of cybersecurity guidance. Below you’ll find crisp summaries of the publications that matter most, who they’re for, what artifacts to produce, and blunt guidance on when each actually moves the needle.</p>
+      <div class="byline"><span>By <strong>Jacob Hesse</strong>, CISM, PMP</span><span class="dot" aria-hidden="true"></span><span>6 min read</span></div>
+    </div>
+  </header>
+
+  <div class="legacy">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="toolbar">
         <span class="tag">Last refreshed: <strong>September&nbsp;3,&nbsp;2025</strong></span>
         <span class="tag">Mapped to: RMF • CSF&nbsp;2.0 • CUI</span>
       </div>
-    </div>
-  </header>
 
 
 
@@ -460,7 +483,49 @@
       });
     }
   </script>
-</div>
+
+  </div>
+
+  <div class="author">
+    <div class="av" aria-hidden="true">JH</div>
+    <div><b>Jacob Hesse</b> · CISM, ISO 27001 Lead Implementer, PMP
+      <p>Founder of All These Worlds Consulting. Twenty years running delivery, operations and security governance for services and software companies. <a href="/consulting/">Work with me</a>.</p>
+    </div>
+  </div>
+
+  <section class="next" aria-labelledby="next-h">
+    <h2 id="next-h" class="eyebrow" style="margin-bottom:14px">Keep going</h2>
+    <div class="offer">
+      <svg class="icon lg" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-shield"/></svg>
+      <div><span class="k">Security leadership, without a full-time hire</span><h3>vCISO services</h3><p>A roadmap, governance and decisions you can defend, on a monthly retainer from $2,500.</p></div>
+      <a class="btn primary" href="/vciso/">See vCISO packages</a>
+    </div>
+    <div class="related">
+      <h2>Related reading</h2>
+      <div class="cards">
+      <a class="card" href="/why-most-soc-2-projects-become-documentation-theater/">
+        <div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-compliance"/></svg><span class="tag guide">8 min</span></div>
+        <h3>Why most SOC 2 projects become documentation theater</h3>
+        <p>An engaging, thought-provoking article exploring why many SOC 2 projects devolve into documentation theater and what serious…</p>
+        <span class="go">Read more →</span>
+      </a>
+      <a class="card" href="/ai-governance/">
+        <div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-ai"/></svg><span class="tag guide">5 min</span></div>
+        <h3>What belongs in an AI governance policy</h3>
+        <p>A practical guide to what companies should include in an AI governance policy, including risk management, oversight…</p>
+        <span class="go">Read more →</span>
+      </a>
+      <a class="card" href="/iso-vs-soc-2/">
+        <div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-triage"/></svg><span class="tag guide">3 min</span></div>
+        <h3>ISO 27001 vs SOC 2: which do you need?</h3>
+        <p>ISO 27001 vs SOC 2: which one do you need? How the two differ in audience, scope, cost and evidence, and how to choose based…</p>
+        <span class="go">Read more →</span>
+      </a>
+      </div>
+    </div>
+  </section>
+
+</main>
 <!-- site-footer -->
 <footer class="wp-block-template-part">
 <div class="wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--50)">

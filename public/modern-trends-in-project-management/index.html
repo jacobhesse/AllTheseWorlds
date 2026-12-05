@@ -59,16 +59,23 @@
   </header>
 
   <div class="art-body">
+    <aside class="toc" aria-label="On this page">
+      <b>On this page</b>
+      <ol><li><a href="#1-the-shift-from-artifact-management-to-control-systems">1) The shift: from artifact management to control systems</a></li><li><a href="#what-ai-is-actually-doing-in-pm-tools">What AI is actually doing in PM tools</a></li><li><a href="#2-the-modern-pm-toolkit-practices-that-control-cost-timeline">2) The modern PM toolkit: practices that control cost, timeline, and outcomes</a></li><li><a href="#3-concrete-examples-modern-pm-in-real-tooling">3) Concrete examples: “modern PM” in real tooling</a></li><li><a href="#4-a-practical-implementation-model-what-to-build-first">4) A practical implementation model (what to build first)</a></li><li><a href="#5-the-core-idea-pm-as-an-outcome-and-uncertainty-manager">5) The core idea: PM as an “outcome and uncertainty manager”</a></li><li><a href="#references-cited-sources">References Cited sources</a></li></ol>
+      <a class="toc-cta" href="/project-management/">Project management services →</a>
+    </aside>
     <article class="prose">
-<p>Outcome-based control AI copilots &#038; automation Predictive risk sensing Flow &#038; throughput Cost-to-value governance Scenario planning</p>
+<span class="pill">Outcome-based control</span> <span class="pill">AI copilots &#038; automation</span> <span class="pill">Predictive risk sensing</span> <span class="pill">Flow &#038; throughput</span> <span class="pill">Cost-to-value governance</span> <span class="pill">Scenario planning</span>
 <h2 id="1-the-shift-from-artifact-management-to-control-systems">1) The shift: from artifact management to <em>control systems</em></h2>
-<p>Traditional project management often over-invests in artifacts (plans, spreadsheets, status decks) and under-invests in measurement, decision-making, and feedback loops. Modern PM practice looks more like an applied control system: <strong>define outcomes</strong>, <strong>instrument reality</strong>, <strong>close the loop</strong>.</p><strong>Old model:</strong>
+<p>Traditional project management often over-invests in artifacts (plans, spreadsheets, status decks) and under-invests in measurement, decision-making, and feedback loops. Modern PM practice looks more like an applied control system: <strong>define outcomes</strong>, <strong>instrument reality</strong>, <strong>close the loop</strong>.</p>
+<p><strong>Old model:</strong></p>
 <ul>
 <li>Success = plan compliance</li>
 <li>Lagging indicators (weekly status)</li>
 <li>Manual coordination and narrative reporting</li>
 <li>Cost visibility late in the cycle</li>
-</ul><strong>Modern model:</strong>
+</ul>
+<p><strong>Modern model:</strong></p>
 <ul>
 <li>Success = outcomes delivered (value + constraints)</li>
 <li>Leading indicators (flow, risk, cost burn vs value)</li>
@@ -82,7 +89,8 @@
 <li><strong>Copilot-style planning</strong> inside work management tools (e.g., Microsoft Planner/Project experiences).<sup>[3]</sup></li>
 <li><strong>AI work breakdown</strong> and task drafting in Jira/Atlassian Intelligence features.<sup>[4]</sup></li>
 <li><strong>Enterprise search + agents</strong> that can retrieve and act across work items (emerging “agentic” patterns).<sup>[5]</sup></li>
-</ul><strong>Important boundary:</strong>
+</ul>
+<p><strong>Important boundary:</strong></p>
 <p>Don’t treat GenAI output as “truth.” Use it to accelerate synthesis, propose options, and surface anomalies—then anchor decisions in verified data and explicit tradeoffs. Enterprise adoption efforts increasingly emphasize governance, metrics, and operational redesign around AI deployments.<sup>[6]</sup></p>
 <h2 id="2-the-modern-pm-toolkit-practices-that-control-cost-timeline">2) The modern PM toolkit: practices that control cost, timeline, and outcomes</h2>
 <p>Below are practices that move PM from administration to operational control. In strong implementations, AI isn’t “a feature”; it’s embedded inside a measurement-and-decision architecture.</p>
@@ -104,12 +112,14 @@
 <li><strong>Scenario planning:</strong> “If we constrain cost by X, what happens to timeline?”—and vice versa.</li>
 <li><strong>Rolling-wave planning:</strong> detail near-term work; maintain coarse-grain options for the horizon to preserve adaptability.</li>
 </ul>
-<h3>D. AI-enabled execution (where PMs gain leverage)</h3><strong>AI for synthesis and coherence</strong>
+<h3>D. AI-enabled execution (where PMs gain leverage)</h3>
+<p><strong>AI for synthesis and coherence</strong></p>
 <ul>
 <li>Convert meeting transcripts into decisions/risks/actions and update the backlog</li>
 <li>Generate status narratives from real telemetry (flow + cost + risk)</li>
 <li>Create stakeholder-specific briefs (“exec view” vs “delivery view”)</li>
-</ul><strong>AI for optimization and early warning</strong>
+</ul>
+<p><strong>AI for optimization and early warning</strong></p>
 <ul>
 <li>Predict schedule slip from historical cycle times and dependency patterns</li>
 <li>Flag anomalous cost trends (cloud spend spikes, vendor overrun signals)</li>
@@ -150,7 +160,8 @@
 <li>Auto-generate status from telemetry (and link evidence)</li>
 <li>Use AI for anomaly detection and “why might this slip?” hypotheses</li>
 <li>Automate rote workflows (intake triage, updates, reminders)</li>
-</ul><strong>Guardrails you need on day one</strong>
+</ul>
+<p><strong>Guardrails you need on day one</strong></p>
 <ul>
 <li><strong>Source of truth:</strong> AI can summarize; systems of record must validate.</li>
 <li><strong>Auditability:</strong> decisions, assumptions, and changes are logged.</li>
@@ -159,9 +170,10 @@
 <p>Organizational AI value tends to require workflow redesign, governance, and metrics—not “bolt-on” adoption.<sup>[6]</sup></p>
 <h2 id="5-the-core-idea-pm-as-an-outcome-and-uncertainty-manager">5) The core idea: PM as an “outcome and uncertainty manager”</h2>
 <p>If you strip away the tools, modern PM is the discipline of managing <strong>uncertainty</strong> toward <strong>outcomes</strong>: reducing variance, shortening feedback loops, and forcing tradeoffs into the open early—before cost and time are irrecoverable.</p>
-<p>AI helps because it compresses the cost of synthesis and pattern detection across large volumes of project signals (work items, communications, financials, telemetry). But the “win condition” is still managerial: <strong>better decisions, earlier</strong>.</p><strong>A simple litmus test:</strong>
+<p>AI helps because it compresses the cost of synthesis and pattern detection across large volumes of project signals (work items, communications, financials, telemetry). But the “win condition” is still managerial: <strong>better decisions, earlier</strong>.</p>
+<p><strong>A simple litmus test:</strong></p>
 <p>If your AI usage mainly produces prettier status updates, you are modernizing the reporting layer. If it measurably improves forecast accuracy, reduces cycle time, and lowers cost variance, you are modernizing project control.</p>
-<h2 id="references-cited-sources">References Cited sources</h2>
+<h2 id="references-cited-sources">References <span class="pill">Cited sources</span></h2>
 <ol>
 <li><a href="https://www.pmi.org/learning/thought-leadership/shaping-the-future-of-project-management-with-ai" target="_blank" rel="noopener"> PMI — Shaping the Future of Project Management With AI </a></li>
 <li><a href="https://www.capterra.com/resources/2025-pm-software-trends/" target="_blank" rel="noopener"> Capterra — AI in Project Management: 2025 Software Trends Report </a></li>
@@ -175,11 +187,6 @@
 </ol>
 <p>Note: Vendor feature sets change quickly. Treat tool capabilities as moving targets, and validate the exact functions available in your tenant/version. Use AI primarily to accelerate sensing, synthesis, and decision support—then bind actions to auditable systems of record.</p>
     </article>
-    <aside class="toc" aria-label="On this page">
-      <b>On this page</b>
-      <ol><li><a href="#1-the-shift-from-artifact-management-to-control-systems">1) The shift: from artifact management to control systems</a></li><li><a href="#what-ai-is-actually-doing-in-pm-tools">What AI is actually doing in PM tools</a></li><li><a href="#2-the-modern-pm-toolkit-practices-that-control-cost-timeline">2) The modern PM toolkit: practices that control cost, timeline, and outcomes</a></li><li><a href="#3-concrete-examples-modern-pm-in-real-tooling">3) Concrete examples: “modern PM” in real tooling</a></li><li><a href="#4-a-practical-implementation-model-what-to-build-first">4) A practical implementation model (what to build first)</a></li><li><a href="#5-the-core-idea-pm-as-an-outcome-and-uncertainty-manager">5) The core idea: PM as an “outcome and uncertainty manager”</a></li><li><a href="#references-cited-sources">References Cited sources</a></li></ol>
-      <a class="toc-cta" href="/project-management/">Project management services →</a>
-    </aside>
   </div>
 
   <div class="author">

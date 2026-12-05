@@ -34,7 +34,7 @@ class Clean(HTMLParser):
 
     def __init__(self):
         super().__init__(convert_charrefs=False)
-        self.out, self.skip = [], 0
+        self.out, self.skip, self.spans = [], 0, []
 
     def handle_starttag(self, tag, attrs):
         if tag in DROP_WITH_CONTENT:
@@ -46,7 +46,14 @@ class Clean(HTMLParser):
             if tag in BREAKS:
                 self.out.append("\x02")
             elif tag == "span":
-                self.out.append(" ")
+                cls = dict(attrs).get("class", "") or ""
+                if re.search(r"badge|pill|(^|[\s-])tag($|\s)|chip", cls):
+                    tone = "ok" if re.search(r"\bok\b|good|success", cls) else "warn" if re.search(r"\bwarn", cls) else ""
+                    self.out.append(' <span class="pill%s">' % (" " + tone if tone else ""))
+                    self.spans.append(True)
+                else:
+                    self.out.append(" ")
+                    self.spans.append(False)
             return
         a = dict(attrs)
         if tag == "img":
@@ -76,7 +83,8 @@ class Clean(HTMLParser):
         if not self.skip and tag in BREAKS:
             self.out.append("\x02")
         elif not self.skip and tag == "span":
-            self.out.append(" ")
+            kept = self.spans.pop() if self.spans else False
+            self.out.append("</span> " if kept else " ")
         if not self.skip and tag in KEEP and tag not in ("br", "img"):
             self.out.append("</%s>" % tag)
 
@@ -115,6 +123,30 @@ def clean(fragment):
 def slugify(text):
     t = re.sub(r"<[^>]+>", "", html.unescape(text)).lower()
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:60]
+
+
+def label_tables(prose):
+    """Give each table cell its column heading, so tables can stack into cards on phones."""
+    def fix(m):
+        t = m.group(0)
+        heads = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", h))).strip() for h in re.findall(r"<th[^>]*>(.*?)</th>", t, re.S)]
+        if len(heads) < 2:
+            return t
+        t = t.replace("<table>", '<table class="stack">', 1)
+
+        def row(rm):
+            i = [0]
+
+            def cell(cm):
+                k = i[0]
+                i[0] += 1
+                return '<td data-label="%s"%s>' % (html.escape(heads[k] if k < len(heads) else "", quote=True), cm.group(1))
+            return re.sub(r"<td([^>]*)>", cell, rm.group(0))
+        parts = t.split("</thead>", 1)
+        if len(parts) == 2:
+            return parts[0] + "</thead>" + re.sub(r"<tr>.*?</tr>", row, parts[1], flags=re.S)
+        return re.sub(r"<tr>.*?</tr>", row, t, flags=re.S)
+    return re.sub(r"<table>.*?</table>", fix, prose, flags=re.S)
 
 
 def add_ids(prose):
@@ -161,6 +193,7 @@ def auto_extract(body):
     if pm and len(re.sub(r"<[^>]+>", "", pm.group(1))) <= 360:
         dek = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html.unescape(pm.group(1)))).strip()
         rest = rest[pm.end():]
+    rest = re.sub(r"(</(?:p|ul|ol|table|h2|h3|h4|details|blockquote|figure|pre|dl)>)[ \t]*(?=\S)", r"\1\n", rest)
     lines = []
     for line in rest.split("\n"):
         t = line.strip()
@@ -173,7 +206,8 @@ def auto_extract(body):
     for src, name in WP_TO_WEB.items():
         lines = [l.replace(src, "__WEB__" + name) for l in lines]
     prose = "\n".join(lines) + "\n"
-    prose = re.sub(r'src="[^"]*__WEB__([a-z0-9-]+)"', r'src="/assets/img/\1.jpg"', prose)
+    prose = re.sub(r"<p>((?:\s*<a [^>]*>[^<]*</a>\s*){2,})</p>", r'<p class="link-row">\1</p>', prose)
+    prose = re.sub(r'src="[^"]*__WEB__([a-z0-9-]+)"', r'src="/assets/img/\1.jpg?v=2"', prose)
     return title, dek, prose
 
 
@@ -206,6 +240,7 @@ def build(cfg, old):
     if cfg.get("note_from"):
         nm = re.search(cfg["note_from"], body, re.S)
         note = '<p class="note">%s</p>\n' % re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", nm.group(1))).strip()
+    prose = label_tables(prose)
     prose, toc = add_ids(prose)
 
     words = len(re.findall(r"[A-Za-z0-9’']+", re.sub(r"<[^>]+>", " ", keypoints + prose)))
@@ -243,13 +278,13 @@ def build(cfg, old):
   </header>
 
   <div class="art-body">
-    <article class="prose">
-{keypoints}{prose}{note}    </article>
     <aside class="toc" aria-label="On this page">
       <b>On this page</b>
       <ol>{toc_html}</ol>
       <a class="toc-cta" href="{o["href"]}">{html.escape(o["toc"])} →</a>
     </aside>
+    <article class="prose">
+{keypoints}{prose}{note}    </article>
   </div>
 
   <div class="author">

@@ -23,8 +23,11 @@ def icon(name, cls="icon"):
     return '<svg class="%s" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-%s"/></svg>' % (cls, name)
 
 
+IMG_V = "2"  # bump when images in public/assets/img are regenerated, so browsers fetch new files
+
+
 def img(name, alt=""):
-    return '<img class="media" src="/assets/img/%s.jpg" alt="%s" loading="lazy" decoding="async" width="800" height="450">' % (name, E(alt))
+    return '<img class="media" src="/assets/img/%s.jpg?v=%s" alt="%s" loading="lazy" decoding="async" width="800" height="450">' % (name, IMG_V, E(alt))
 
 
 def card(c):
@@ -105,7 +108,7 @@ def build(cfg, old):
     elif h["style"] == "photo":
         hero = '  <header class="hero-photo" style="background-image:url(/assets/img/%s.jpg)">\n      %s\n  </header>\n' % (h["img"], text)
     else:
-        hero = ('  <header class="hero-split">\n    <div>\n      %s\n    </div>\n    <img src="/assets/img/%s.jpg" alt="%s" width="1000" height="1000">\n  </header>\n'
+        hero = ('  <header class="hero-split">\n    <div>\n      %s\n    </div>\n    <img src="/assets/img/%s.jpg?v=2" alt="%s" width="1000" height="1000">\n  </header>\n'
                 % (text, h["img"], E(h.get("alt", ""))))
     st = cfg["start"]
     start = ('  <section class="section" id="start" aria-labelledby="start-h">\n    <div class="section-head"><div><h2 id="start-h">%s</h2><p>%s</p></div></div>\n'
@@ -126,7 +129,7 @@ def build(cfg, old):
     if 'rel="canonical"' not in head:
         head += '<link rel="canonical" href="https://alltheseworlds.us/%s/" />\n' % cfg["slug"]
     head = re.sub(r'\s*<meta property="og:image"[^>]*>', "", head)
-    head += '<meta property="og:image" content="https://alltheseworlds.us/assets/img/%s.jpg" />\n' % cfg["og_image"]
+    head += '<meta property="og:image" content="https://alltheseworlds.us/assets/img/%s.jpg?v=2" />\n' % cfg["og_image"]
     a = old.index("<!-- site-header -->")
     bh = old.index("<!-- /site-header -->") + len("<!-- /site-header -->")
     f = old.index("<!-- site-footer -->")
