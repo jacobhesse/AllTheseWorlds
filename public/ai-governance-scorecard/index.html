@@ -87,6 +87,11 @@ a { color: var(--accent); }
 .submit { margin-top: 26px; display: grid; gap: 10px; }
 .status-line { font-size: 13.5px; min-height: 1.4em; }
 .status-line.ok { color: var(--ok); } .status-line.warn { color: var(--warn); }
+.signup { margin-top: 26px; padding: 22px; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--radius); display: grid; gap: 10px; }
+.signup form { display: grid; gap: 8px; }
+.signup label { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.signup input[type="email"] { flex: 1 1 240px; min-width: 0; font: inherit; font-size: 15px; color: var(--ink); background: var(--paper); border: 1px solid var(--rule-strong); border-radius: var(--radius); padding: 10px 12px; }
+.signup .fine { font-size: 12.5px; color: var(--ink-soft); }
 
 /* results */
 .score { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px 28px; align-items: center; padding: 24px; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--radius); margin-top: 22px; }
@@ -166,6 +171,38 @@ footer.foot { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--r
     <h2 style="margin-top:30px">What to fix first</h2>
     <p class="muted" style="margin-top:4px">Ranked by what a customer or auditor is most likely to ask for. Red items are the gaps most likely to stall a customer review.</p>
     <div class="gaps" id="gapList"></div>
+
+    <div class="signup" id="signupBox">
+      <h2>Get practical AI governance notes</h2>
+      <p class="muted">Short notes for small security and compliance teams: new questions showing up in customer questionnaires, regulatory changes worth knowing about, and new templates. Sent occasionally. Unsubscribe any time.</p>
+      <form id="nlForm" novalidate>
+        <label for="nlEmail">Work email</label>
+        <div class="row"><input type="email" id="nlEmail" autocomplete="email" placeholder="you@company.com" required><button class="btn primary" type="submit" id="nlBtn">Sign up</button></div>
+      </form>
+      <p class="status-line" id="nlStatus" aria-live="polite"></p>
+      <p class="fine">Only your email goes to Brevo, our email provider, and you will get one email to confirm. Your answers stay in your browser. <a href="/privacy/#email-lists" target="_blank" rel="noopener">Privacy policy</a></p>
+    </div>
+    <script>
+    (function () {
+      // Brevo form for the "AI governance notes" list (double opt-in).
+      var ACTION = "https://14abd40b.sibforms.com/serve/MUIFAMgpW9U0D7ocE3NGHYE3TQ2KeeRs_u8VRwQrNK-66SnaMys09gVHKrfM8FSGcXDCLe7eA-e3aFJBz8-Fs5HhaTTJVgOEY9RK628Q4n_gMSawlmldIORXRSnuLpJg99ZkFPVT1jxDX6iyEp6ODilEJABBYIaOAi-dAEE77_E7dTJ15Z05WZ3KsUM-SPnbMdaIKnFcE2ir57l4tA==";
+      var f = document.getElementById("nlForm"), inp = document.getElementById("nlEmail"), btn = document.getElementById("nlBtn"), st = document.getElementById("nlStatus");
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var email = inp.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { st.className = "status-line warn"; st.textContent = "Enter a valid email address."; inp.focus(); return; }
+        var fd = new FormData(); fd.append("EMAIL", email); fd.append("email_address_check", ""); fd.append("locale", "en");
+        var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
+        btn.disabled = true; st.className = "status-line"; st.textContent = "Signing you up...";
+        fetch(ACTION + "?isAjax=1", { method: "POST", body: fd, signal: ctl ? ctl.signal : undefined })
+          .then(function (r) { return r.json(); })
+          .then(function (j) { if (!(j && j.success)) throw 0; clearTimeout(timer); btn.disabled = false;
+            st.className = "status-line ok"; st.textContent = "Almost done: check your inbox and click the confirmation link."; inp.value = "";
+            if (window.atwConsent && window.atwConsent.lead) window.atwConsent.lead("signup", "ai-governance-notes"); })
+          .catch(function () { clearTimeout(timer); btn.disabled = false; st.className = "status-line warn"; st.textContent = "We could not reach the signup service. Try again in a moment."; });
+      });
+    })();
+    </script>
 
 
     <div class="cta">
@@ -308,10 +345,29 @@ footer.foot { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--r
     var r = results.last; if (!r) return "";
     var esc = function (v) { return String(v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
     var rows = QS.map(function (q) { return "<tr><td>" + esc(q.id) + "</td><td>" + esc(q.text) + "</td><td><strong>" + esc(answers[q.id] || "Not answered") + "</strong></td><td>" + (answers[q.id] === "Yes" ? "" : esc(q.fix)) + "</td></tr>"; }).join("");
-    return "<head><meta charset=\"utf-8\"><title>AI governance readiness results</title><style>body{font-family:Arial,sans-serif;color:#1f2a44;margin:32px;max-width:960px;font-size:13px}h1{font-size:22px}table{border-collapse:collapse;width:100%;margin-top:12px}td,th{border:1px solid #c9ced6;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f2f4f7}p{color:#4a5468}</style></head><body>" +
+    return "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>AI governance readiness results</title><style>body{font-family:Arial,sans-serif;color:#1f2a44;margin:32px;max-width:960px;font-size:13px}h1{font-size:22px}table{border-collapse:collapse;width:100%;margin-top:12px}td,th{border:1px solid #c9ced6;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f2f4f7}p{color:#4a5468}</style></head><body>" +
       "<h1>AI governance readiness: " + r.score + " out of 100 (" + esc(r.level.name) + ")</h1><p>" + esc(r.level.text) + "</p><p>Generated " + new Date().toISOString().slice(0, 10) + ". Self-assessment for planning; not an audit, legal advice or certification.</p>" +
       "<table><tr><th>ID</th><th>Question</th><th>Your answer</th><th>What to do</th></tr>" + rows + "</table>" +
-      "<p>Throughline AI governance kit: " + esc(PRODUCT_URL) + " · All These Worlds Are Yours LLC</p>
+      "<p>Throughline AI governance kit: " + esc(PRODUCT_URL) + " · All These Worlds Are Yours LLC</p><\/body><\/html>";
+  }
+  async function saveFile(name, data) {
+    var s = $("dlStatus");
+    if (window.claude && window.claude.use) {
+      var dl = null; try { dl = await window.claude.use("downloads"); } catch (e) { dl = null; }
+      if (dl) { try { await dl.save({ filename: name, data: data }); s.textContent = "Saved " + name + "."; } catch (err) { s.textContent = err && err.code === "declined" ? "Download cancelled." : "This preview could not save the file."; } return; }
+    }
+    try { var url = URL.createObjectURL(new Blob([data], { type: "text/html;charset=utf-8" })); var a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 2000); s.textContent = "Downloaded " + name + "."; }
+    catch (e) { s.textContent = "Your browser blocked the download."; }
+  }
+
+  $("ctaLink").href = PRODUCT_URL + "?utm_source=scorecard&utm_medium=web&utm_campaign=launch";
+  $("seeScore").addEventListener("click", results);
+  $("tryExample").addEventListener("click", function () { answers = Object.assign({}, EXAMPLE); save(); renderQuiz(); $("quizStatus").className = "status-line"; $("quizStatus").textContent = "Example answers filled in for a typical 30-person SaaS company. Change any of them, then see the score."; });
+  $("retake").addEventListener("click", function () { $("results").hidden = true; $("quiz").hidden = false; results.confirmed = false; $("seeScore").textContent = "See my score"; renderQuiz(); window.scrollTo(0, 0); });
+  $("dlReport").addEventListener("click", function () { saveFile("ai-governance-readiness-results.html", report()); });
+  renderQuiz();
+})();
+</script>
 </div>
 <!-- site-footer -->
 <footer class="wp-block-template-part">
