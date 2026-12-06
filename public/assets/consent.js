@@ -148,7 +148,8 @@
 
   window.atwConsent = {
     open: function () { showBanner(true); },
-    status: function () { return getChoice() || (loaded ? 'default-on' : 'none'); }
+    status: function () { return getChoice() || (loaded ? 'default-on' : 'none'); },
+    lead: function (type, detail) { trackLead(type, detail); }
   };
   document.addEventListener('click', function (e) {
     var path = e.composedPath ? e.composedPath() : [e.target];

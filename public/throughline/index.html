@@ -385,7 +385,7 @@ footer.site { border-top: 1px solid var(--rule); padding-block: 28px 40px; font-
             <label for="wlEmail">Get an email when it launches</label>
             <div class="row"><input type="email" id="wlEmail" autocomplete="email" placeholder="you@company.com" required><button class="btn" type="submit" id="wlBtn">Join the waitlist</button></div>
             <p class="status-line" id="wlStatus" aria-live="polite"></p>
-            <p class="fine">We send your email to Mailchimp for this list only. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>
+            <p class="fine">We send your email to Brevo, our email provider, for this list only. You will get one email to confirm. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>
           </form>
           <a class="btn waitlist-fallback" href="/contact/?topic=throughline&amp;from=/throughline/" hidden>Ask to be told when it launches</a>
         </div>
@@ -427,45 +427,39 @@ footer.site { border-top: 1px solid var(--rule); padding-block: 28px 40px; font-
   "use strict";
   // Set these before upload.
   var BUY_URL = "";          // checkout link for Starter
-  var SCORECARD_URL = "/tools/ai-governance-readiness-scorecard.html";
+  var SCORECARD_URL = "/ai-governance-scorecard/";
   var $ = function (id) { return document.getElementById(id); };
   document.querySelectorAll("a.score").forEach(function (a) { a.href = SCORECARD_URL + "?utm_source=throughline-page"; a.target = "_blank"; a.rel = "noopener"; });
   document.querySelectorAll("a.buy-real").forEach(function (a) { if (BUY_URL) { a.href = BUY_URL; } else { a.href = "/contact/?topic=throughline&from=/throughline/"; a.textContent = a.textContent.replace(/^Buy\b/, "Request"); } });
-  // ---------- Mailchimp signup ----------
-  // Paste the form action URL from Mailchimp: Audience > Signup forms > Embedded forms > copy the URL in action="...".
-  var MC_ACTION = "";
-  // Optional audience fields (merge tags). Create them in Mailchimp first, or set any to "" to skip it.
-  var MC_FIELDS = { score: "SCORE", level: "LEVEL", source: "SOURCE" };
-  function mcInPreview() { return !!(window.claude && window.claude.use); }
-  function mcSubscribe(email, extra, done) {
-    if (mcInPreview()) return done("error", "This is a preview. Signup works once the page is on your website.");
-    var m = /^https:\/\/[a-z0-9.-]+\.list-manage\.com\/subscribe\/post\?u=([a-f0-9]+)&(?:amp;)?id=([a-f0-9]+)/i.exec(MC_ACTION.trim());
-    if (!m) return done("error", "Signup is not set up yet.");
-    var cb = "mcCallback" + Date.now(), s = document.createElement("script"), finished = false;
-    var params = new URLSearchParams();
-    params.set("u", m[1]); params.set("id", m[2]); params.set("EMAIL", email);
-    Object.keys(extra).forEach(function (k) { if (k && extra[k] !== undefined && extra[k] !== "") params.set(k, String(extra[k])); });
-    params.set("b_" + m[1] + "_" + m[2], ""); params.set("c", cb);
-    var timer = setTimeout(function () { finish("error", "We could not reach the signup service. Try again in a moment."); }, 10000);
-    function finish(kind, msg) { if (finished) return; finished = true; clearTimeout(timer); try { delete window[cb]; } catch (e) { window[cb] = undefined; } s.remove(); done(kind, msg); }
-    window[cb] = function (r) {
-      var msg = String((r && r.msg) || "").replace(/<[^>]*>/g, "").replace(/^\d+\s*-\s*/, "").trim();
-      finish(r && r.result === "success" ? "success" : "error", msg || (r && r.result === "success" ? "Check your inbox to confirm your subscription." : "Something went wrong. Please check the address and try again."));
-    };
-    s.onerror = function () { finish("error", "We could not reach the signup service. Try again in a moment."); };
-    s.src = MC_ACTION.trim().split("?")[0].replace("/subscribe/post", "/subscribe/post-json") + "?" + params.toString();
-    document.body.appendChild(s);
+  // ---------- Brevo signup (Throughline Certification Prep waitlist, double opt-in) ----------
+  // Form action URL from Brevo: Forms > the waitlist form > Share > Embed HTML > action="...".
+  var BREVO_ACTION = "https://14abd40b.sibforms.com/serve/MUIFANmnEGEdpZj5X90yV9zNFH1EBqSIZTI91BHFQPP-rXZ_p5nTl_Xz_4h0wMFgd_TnEvDlNuqCdf12UO0oPySAjYJ6Jy2rI-DEcXO8jG9olECeMSLXoqHCpODb6U2jVO7eaf7R8ORH2gfcaUJZii-u9rUMNDF7kdO0_RnqD4vZqFW5s9ZKPL0J7oq_8oZGaJQwDiOuWqWSgsKY3w==";
+  function wlValid(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email); }
+  function brevoSubscribe(email, done) {
+    var fd = new FormData();
+    fd.append("EMAIL", email); fd.append("email_address_check", ""); fd.append("locale", "en");
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
+    fetch(BREVO_ACTION + "?isAjax=1", { method: "POST", body: fd, signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { clearTimeout(timer); done(j && j.success ? "success" : "error"); })
+      .catch(function () { clearTimeout(timer); done("error"); });
   }
-  function mcValid(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email); }
-
-  if (!(MC_ACTION.trim() || mcInPreview())) { $("wlForm").hidden = true; document.querySelector(".waitlist-fallback").hidden = false; }
+  if (!BREVO_ACTION) { $("wlForm").hidden = true; document.querySelector(".waitlist-fallback").hidden = false; }
   $("wlForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var email = $("wlEmail").value.trim(), st = $("wlStatus");
-    if (!mcValid(email)) { st.className = "status-line warn"; st.textContent = "Enter a valid email address."; $("wlEmail").focus(); return; }
-    var extra = {}; if (MC_FIELDS.source) extra[MC_FIELDS.source] = "waitlist-cert-prep";
+    if (!wlValid(email)) { st.className = "status-line warn"; st.textContent = "Enter a valid email address."; $("wlEmail").focus(); return; }
     $("wlBtn").disabled = true; st.className = "status-line"; st.textContent = "Adding you to the waitlist...";
-    mcSubscribe(email, extra, function (kind, msg) { $("wlBtn").disabled = false; st.className = "status-line " + (kind === "success" ? "ok" : "warn"); st.textContent = msg; if (kind === "success") $("wlEmail").value = ""; });
+    brevoSubscribe(email, function (kind) {
+      $("wlBtn").disabled = false;
+      if (kind === "success") {
+        st.className = "status-line ok"; st.textContent = "Almost done: check your inbox and click the confirmation link to join the waitlist."; $("wlEmail").value = "";
+        if (window.atwConsent && window.atwConsent.lead) window.atwConsent.lead("signup", "throughline-waitlist");
+      } else {
+        st.className = "status-line warn"; st.textContent = "We could not reach the signup service. Try again in a moment, or use the contact form.";
+      }
+    });
   });
 })();
 </script>
