@@ -117,7 +117,8 @@ def build(cfg, old):
     band = ('  <aside class="band" aria-labelledby="band-h">\n    <div><h2 id="band-h">%s</h2><p>%s</p></div>\n    <div class="btns"><a class="btn primary" href="%s">%s</a></div>\n  </aside>\n'
             % (E(b["title"]), E(b["text"]), b["href"], E(b["cta"])))
     lib = library(cfg["library"]) if cfg.get("library") else ""
-    main = ('<main class="atw" id="wp--skip-link--target">\n\n' + hero + "\n" + start + lib + "".join(section(s) for s in cfg.get("sections", [])) + band + "\n</main>\n")
+    stars = '<canvas class="atw-stars" aria-hidden="true"></canvas>\n' if h.get("stars") else ""
+    main = (stars + '<main class="atw" id="wp--skip-link--target">\n\n' + hero + "\n" + start + lib + "".join(section(s) for s in cfg.get("sections", [])) + band + "\n</main>\n")
 
     head = old[:old.index("</head>")]
     head = re.sub(r"\s*<style[^>]*>.*?</style>", "", head, flags=re.S)
@@ -126,6 +127,8 @@ def build(cfg, old):
     head = re.sub(r'<meta name="description" content="[^"]*"\s*/?>', '<meta name="description" content="%s" />' % E(cfg["description"]), head)
     if "atw.css" not in head:
         head += '\n<link rel="stylesheet" href="/assets/atw.css">\n'
+    if h.get("stars") and "starfield.js" not in head:
+        head += '<script src="/assets/starfield.js" defer></script>\n'
     if 'rel="canonical"' not in head:
         head += '<link rel="canonical" href="https://alltheseworlds.us/%s/" />\n' % cfg["slug"]
     head = re.sub(r'\s*<meta property="og:image"[^>]*>', "", head)
@@ -285,7 +288,7 @@ HUBS = {
         "slug": "", "path": "", "og_image": "mars-lander",
         "title": "All These Worlds | Security, Compliance, Projects & Space",
         "description": "Consulting, free courses and writing from Jacob Hesse: security and compliance, AI governance, project delivery, digital transformation and space science.",
-        "hero": {"style": "art", "art": HOME_ART, "eyebrow": "All These Worlds",
+        "hero": {"style": "art", "art": HOME_ART, "stars": True, "eyebrow": "All These Worlds",
                  "title": "Ideas, tools and help for the worlds you’re building.",
                  "lede": "Security, compliance and AI governance for growing companies. Project delivery that lands. Free courses and writing on everything from earned value to Mars transfers.",
                  "buttons": [("Work with me", "/consulting/"), ("Browse the library", "/blog/")]},
