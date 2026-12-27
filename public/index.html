@@ -106,6 +106,68 @@
     </div>
   </section>
 
+  <section class="newsletter" aria-labelledby="newsletter-h">
+    <div>
+      <span class="q">Practical notes</span>
+      <h2 id="newsletter-h">For teams making difficult work governable</h2>
+      <p>Short, useful notes on compliance, AI governance, project delivery, and the decisions that connect them.</p>
+    </div>
+    <form id="newsletter-form" novalidate>
+      <label for="newsletter-email">Work email</label>
+      <div class="newsletter-row">
+        <input type="email" id="newsletter-email" name="email" autocomplete="email" placeholder="you@company.com" required>
+        <button class="btn primary" type="submit" id="newsletter-button">Sign up</button>
+      </div>
+      <p class="newsletter-status" id="newsletter-status" aria-live="polite"></p>
+      <p class="newsletter-fine">Sent occasionally. Only your email is collected; confirm by email to subscribe. <a href="/privacy/#email-lists">Privacy</a></p>
+    </form>
+  </section>
+  <script>
+  (function () {
+    var action = "https://14abd40b.sibforms.com/serve/MUIFAMgpW9U0D7ocE3NGHYE3TQ2KeeRs_u8VRwQrNK-66SnaMys09gVHKrfM8FSGcXDCLe7eA-e3aFJBz8-Fs5HhaTTJVgOEY9RK628Q4n_gMSawlmldIORXRSnuLpJg99ZkFPVT1jxDX6iyEp6ODilEJABBYIaOAi-dAEE77_E7dTJ15Z05WZ3KsUM-SPnbMdaIKnFcE2ir57l4tA==";
+    var form = document.getElementById("newsletter-form");
+    var email = document.getElementById("newsletter-email");
+    var button = document.getElementById("newsletter-button");
+    var status = document.getElementById("newsletter-status");
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var value = email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
+        status.className = "newsletter-status warn";
+        status.textContent = "Enter a valid email address.";
+        email.focus();
+        return;
+      }
+      var data = new FormData();
+      data.append("EMAIL", value);
+      data.append("email_address_check", "");
+      data.append("locale", "en");
+      var controller = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (controller) controller.abort(); }, 12000);
+      button.disabled = true;
+      status.className = "newsletter-status";
+      status.textContent = "Signing you up...";
+      fetch(action + "?isAjax=1", { method: "POST", body: data, signal: controller ? controller.signal : undefined })
+        .then(function (response) { return response.json(); })
+        .then(function (result) {
+          if (!(result && result.success)) throw new Error("Signup failed");
+          clearTimeout(timer);
+          button.disabled = false;
+          status.className = "newsletter-status ok";
+          status.textContent = "Almost done: check your inbox and confirm.";
+          email.value = "";
+          if (window.atwConsent && window.atwConsent.lead) window.atwConsent.lead("signup", "ai-governance-notes");
+        })
+        .catch(function () {
+          clearTimeout(timer);
+          button.disabled = false;
+          status.className = "newsletter-status warn";
+          status.textContent = "Could not reach the signup service. Try again in a moment.";
+        });
+    });
+  })();
+  </script>
+
   <aside class="band" aria-labelledby="band-h">
     <div><h2 id="band-h">Working on something hard?</h2><p>Whether it’s an audit deadline, AI questions in a security review or a project that has drifted, tell me where it stands. I’m taking on three new clients in the first quarter of 2027.</p></div>
     <div class="btns"><a class="btn primary" href="/consulting/#contact">Start a conversation</a></div>

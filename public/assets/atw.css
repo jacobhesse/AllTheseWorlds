@@ -119,6 +119,26 @@
 .atw .band h2{max-width:24ch}
 .atw .band p{margin:8px 0 0;max-width:56ch}
 
+.atw .newsletter{margin-top:84px;padding:36px;border-radius:22px;border:1px solid var(--atw-line);
+  background:radial-gradient(80% 140% at 0% 0%,rgba(126,224,207,.10),transparent 60%),var(--atw-panel);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.75fr);gap:36px;align-items:center}
+.atw .newsletter .q{display:block;margin-bottom:8px;color:var(--atw-teal);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.atw .newsletter h2{font-size:clamp(24px,3vw,32px)}
+.atw .newsletter p{margin:8px 0 0;color:var(--atw-muted)}
+.atw .newsletter form{min-width:0}
+.atw .newsletter label{display:block;margin-bottom:8px;color:var(--atw-ink);font-size:14px;font-weight:700}
+.atw .newsletter-row{display:flex;gap:10px}
+.atw .newsletter input{width:100%;min-width:0;height:48px;padding:0 14px;border:1px solid var(--atw-line-strong);border-radius:24px;background:var(--atw-bg);color:var(--atw-ink);font:16px var(--atw-font)}
+.atw .newsletter input:focus{outline:2px solid var(--atw-violet);outline-offset:2px}
+.atw .newsletter .btn{border:0;white-space:nowrap}
+.atw .newsletter-status{min-height:22px;margin:8px 0 0 !important;font-size:14px;color:var(--atw-muted)}
+.atw .newsletter-status.ok{color:var(--atw-teal)}
+.atw .newsletter-status.warn{color:var(--atw-gold)}
+.atw .newsletter-fine{font-size:12px;line-height:1.5}
+.atw .newsletter-fine a{color:var(--atw-violet)}
+.atw .newsletter button:disabled{cursor:wait;opacity:.7}
+@media (max-width:760px){.atw .newsletter{grid-template-columns:1fr}.atw .newsletter-row{flex-direction:column}.atw .newsletter .btn{width:100%}}
+
 /* Article text (for the article template that comes next) */
 .atw .prose{max-width:var(--atw-measure);font-size:19px;line-height:1.75;color:var(--atw-ink-2)}
 .atw .prose h2{margin:2em 0 .6em}
