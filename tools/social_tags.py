@@ -8,6 +8,8 @@ Keeps a page's own og:title / og:description if it has them; otherwise uses the
 import html, re, subprocess
 from pathlib import Path
 
+from share_cards import CARDS
+
 ROOT = Path(__file__).resolve().parent.parent / "public"
 SITE = "https://alltheseworlds.us"
 DEFAULT = "habitat-world"
@@ -39,6 +41,7 @@ PATHS = {  # full paths, for images outside assets/img
     "ai-use-controls-module": "/wp-content/uploads/2026/05/01_sales_page_hero_1600x900.png",
 }
 BY_PAGE = {slug: "/assets/img/%s.jpg" % img for img, slugs in IMAGES.items() for slug in slugs}
+BY_PAGE.update({slug: "/assets/og/%s.jpg" % slug for slug in CARDS})
 BY_PAGE.update(PATHS)
 
 BLOCK = re.compile(r"<!-- social-tags -->.*?<!-- /social-tags -->\n?", re.S)
