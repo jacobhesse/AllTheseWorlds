@@ -16,6 +16,7 @@ public/assets/site-nav.js ← the floating site menu (edit the menu links HERE, 
 partials/header.html  ← placeholder for the top strip (drawn by site-nav.js); old top bar saved in partials/header-old-topbar.html
 partials/footer.html  ← the site footer
 tools/apply_partials.py   ← copies the header/footer into every page after you edit them
+tools/social_tags.py      ← link-preview tags (title, text, image) on every page; re-run after adding a page
 tools/import_theme.py     ← one-time: captured theme CSS/header/footer from WordPress (already run)
 tools/import_wordpress.py ← one-time importer (already run; re-running overwrites pages)
 wp-export/            ← raw JSON pulled from the WordPress API (backup of the content)

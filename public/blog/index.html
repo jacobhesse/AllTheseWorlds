@@ -17,7 +17,19 @@
 <link rel="canonical" href="https://alltheseworlds.us/blog/" />
 
 <link rel="stylesheet" href="/assets/atw.css">
-<meta property="og:image" content="https://alltheseworlds.us/assets/img/star-classes.jpg?v=2" />
+<link rel="stylesheet" href="/assets/notes-signup.css">
+<script src="/assets/notes-signup.js" defer></script>
+<!-- social-tags -->
+<meta property="og:site_name" content="All These Worlds" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Articles &amp; Essays | All These Worlds" />
+<meta property="og:description" content="Every article on All These Worlds: security and AI governance, project management and leadership, digital transformation, and space science." />
+<meta property="og:url" content="https://alltheseworlds.us/blog/" />
+<meta property="og:image" content="https://alltheseworlds.us/assets/img/habitat-world.jpg" />
+<meta property="og:image:width" content="800" />
+<meta property="og:image:height" content="450" />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- /social-tags -->
 </head>
 <body>
 <a class="skip-link screen-reader-text" href="#wp--skip-link--target">Skip to content</a>
@@ -86,6 +98,19 @@
 function set(f){chips.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.f===f?'true':'false')});var k=0;cards.forEach(function(c){var on=f==='all'||c.dataset.cat===f;c.hidden=!on;if(on)k++});if(n)n.textContent=k+(k===1?' article':' articles');}
 chips.forEach(function(c){c.addEventListener('click',function(){set(c.dataset.f)})});set('all');})();
 </script>
+
+  <!-- notes-signup -->
+  <section class="notes" id="notes" aria-labelledby="notes-h">
+    <h2 id="notes-h">Get practical AI governance notes</h2>
+    <p>Short notes for small security and compliance teams: new questions showing up in customer questionnaires, regulatory changes worth knowing about, and new templates. Sent occasionally. Unsubscribe any time.</p>
+    <form id="notes-form" action="https://14abd40b.sibforms.com/serve/MUIFAMgpW9U0D7ocE3NGHYE3TQ2KeeRs_u8VRwQrNK-66SnaMys09gVHKrfM8FSGcXDCLe7eA-e3aFJBz8-Fs5HhaTTJVgOEY9RK628Q4n_gMSawlmldIORXRSnuLpJg99ZkFPVT1jxDX6iyEp6ODilEJABBYIaOAi-dAEE77_E7dTJ15Z05WZ3KsUM-SPnbMdaIKnFcE2ir57l4tA==" method="post">
+      <label for="notes-email">Work email</label>
+      <div class="row"><input type="email" id="notes-email" name="EMAIL" autocomplete="email" placeholder="you@company.com" required><button class="btn primary" type="submit">Sign up</button></div>
+    </form>
+    <p class="status" id="notes-status" aria-live="polite"></p>
+    <p class="fine">Only your email goes to Brevo, our email provider, and you will get one email to confirm. <a href="/privacy/#email-lists">Privacy policy</a></p>
+  </section>
+  <!-- /notes-signup -->
 
   <aside class="band" aria-labelledby="band-h">
     <div><h2 id="band-h">Reading about a problem you actually have?</h2><p>If an article describes something your team is dealing with, I can help with it directly: security, compliance, AI governance or delivery.</p></div>

@@ -1,0 +1,18 @@
+/* "AI governance notes" signup box. Uses the tokens in atw.css. */
+.atw .notes{margin-top:48px;padding:28px;border-radius:20px;border:1px solid var(--atw-line-strong);background:var(--atw-panel)}
+.atw .notes h2{font-size:26px;margin:0 0 8px}
+.atw .notes p{margin:0;max-width:68ch;color:var(--atw-ink-2)}
+.atw .notes form{margin-top:18px}
+.atw .notes label{display:block;margin-bottom:8px;font-size:15px;font-weight:600;color:var(--atw-ink)}
+.atw .notes .row{display:flex;flex-wrap:wrap;gap:12px}
+.atw .notes input[type=email]{flex:1 1 240px;max-width:420px;min-width:0;min-height:48px;box-sizing:border-box;padding:0 16px;font:inherit;font-size:16px;
+  color:var(--atw-ink)!important;background:var(--atw-bg)!important;border:1px solid var(--atw-line-strong)!important;border-radius:var(--atw-radius-sm)}
+.atw .notes input[type=email]::placeholder{color:var(--atw-muted);opacity:1}
+.atw .notes input[type=email]:focus-visible{outline:2px solid var(--atw-teal);outline-offset:2px}
+.atw .notes .btn{cursor:pointer;font-family:inherit;color:var(--atw-on-grad)!important}
+.atw .notes .btn[disabled]{opacity:.6;cursor:default}
+.atw .notes .status{margin-top:10px;font-size:15px}
+.atw .notes .status:empty{display:none}
+.atw .notes .status.ok{color:var(--atw-teal)}
+.atw .notes .status.warn{color:var(--atw-gold)}
+.atw .notes .fine{margin-top:14px;font-size:14px;color:var(--atw-muted)}
