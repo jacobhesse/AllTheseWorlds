@@ -46,7 +46,7 @@
       <span class="eyebrow">All These Worlds</span>
       <h1>Ideas, tools and help for the worlds you’re building.</h1>
       <p class="lede">Security, compliance and AI governance for growing companies. Project delivery that lands. Free courses and writing on everything from earned value to Mars transfers.</p>
-      <div class="btns"><a class="btn primary" href="/consulting/">Work with me</a><a class="btn" href="/blog/">Browse the library</a></div>
+      <div class="btns"><a class="btn primary" href="/consulting/">Work with me</a><span class="availability">Taking 3 new clients · Q1 2027</span><a class="btn" href="/blog/">Browse the library</a></div>
     </div>
     <div class="hero-art"><svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
         <defs><radialGradient id="hm-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7ee0cf" stop-opacity=".22"/><stop offset=".55" stop-color="#a99bff" stop-opacity=".16"/><stop offset="1" stop-color="#a99bff" stop-opacity="0"/></radialGradient></defs>
@@ -64,12 +64,20 @@
       </svg></div>
   </header>
 
+  <div class="trust-strip" aria-label="Areas of expertise">
+    <span>SOC 2</span>
+    <span>ISO 27001</span>
+    <span>AI governance</span>
+    <span>Fractional CISO</span>
+    <span>Project delivery</span>
+  </div>
+
   <section class="section" id="start" aria-labelledby="start-h">
-    <div class="section-head"><div><h2 id="start-h">Three ways in</h2><p>Pick the one that fits why you’re here.</p></div></div>
+    <div class="section-head"><div><h2 id="start-h">What are you working through?</h2><p>Start with the outcome you need.</p></div></div>
     <div class="features">
-      <a class="feature" href="/consulting/"><svg class="icon lg" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-shield"/></svg><span class="q">Work with me</span><h3>All These Worlds Consulting</h3><p>Fractional CISO, SOC 2 and ISO 27001 readiness, AI governance and project delivery. Taking three new clients in the first quarter of 2027.</p><span class="go">See the ways to work together →</span></a>
-      <a class="feature has-img" href="/courses/"><img class="media" src="/assets/img/rocket-launch.jpg?v=2" alt="A rocket climbing through clouds at sunrise" loading="lazy" decoding="async" width="800" height="450"><div class="body"><span class="q">Learn</span><h3>Free courses</h3><p>University-level aerospace engineering courses, a free AIGP foundations course, and courses in management and operations.</p><span class="go">Browse the courses →</span></div></a>
-      <a class="feature has-img" href="/blog/"><img class="media" src="/assets/img/star-classes.jpg?v=2" alt="Seven stars from blue O to red M" loading="lazy" decoding="async" width="800" height="450"><div class="body"><span class="q">Explore</span><h3>The library</h3><p>Articles and essays on security, AI, projects, transformation and space, with calculators and references.</p><span class="go">Start reading →</span></div></a>
+      <a class="feature" href="/consulting/#services"><svg class="icon lg" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-shield"/></svg><span class="q">Prepare and protect</span><h3>Make compliance and security usable</h3><p>SOC 2, ISO 27001, HIPAA, AI governance and fractional security leadership for growing technical teams.</p><span class="go">Explore consulting →</span></a>
+      <a class="feature" href="/project-management-3/"><svg class="icon lg" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-delivery"/></svg><span class="q">Deliver difficult work</span><h3>Turn stalled initiatives into progress</h3><p>Project kickstarts, fractional project leadership and digital transformation support with clear owners and decisions.</p><span class="go">See how delivery can land →</span></a>
+      <a class="feature has-img" href="/courses/"><img class="media" src="/assets/img/rocket-launch.jpg?v=2" alt="A rocket climbing through clouds at sunrise" loading="lazy" decoding="async" width="800" height="450"><div class="body"><span class="q">Learn and explore</span><h3>Build a deeper understanding</h3><p>Free aerospace, management and AI governance courses, plus tools, calculators and writing across systems and space.</p><span class="go">Browse resources →</span></div></a>
     </div>
   </section>
 
@@ -103,6 +111,68 @@
       <a class="card" href="/digital-transformation/"><div class="top"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-delivery"/></svg><span class="tag guide">Section</span></div><h3>Digital transformation</h3><p>Change readiness, why transformations fail and how to get it right.</p><span class="go">Explore →</span></a>
     </div>
   </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-h">
+    <div>
+      <span class="q">Practical notes</span>
+      <h2 id="newsletter-h">For teams making difficult work governable</h2>
+      <p>Short, useful notes on compliance, AI governance, project delivery, and the decisions that connect them.</p>
+    </div>
+    <form id="newsletter-form" novalidate>
+      <label for="newsletter-email">Work email</label>
+      <div class="newsletter-row">
+        <input type="email" id="newsletter-email" name="email" autocomplete="email" placeholder="you@company.com" required>
+        <button class="btn primary" type="submit" id="newsletter-button">Sign up</button>
+      </div>
+      <p class="newsletter-status" id="newsletter-status" aria-live="polite"></p>
+      <p class="newsletter-fine">Sent occasionally. Only your email is collected; confirm by email to subscribe. <a href="/privacy/#email-lists">Privacy</a></p>
+    </form>
+  </section>
+  <script>
+  (function () {
+    var action = "https://14abd40b.sibforms.com/serve/MUIFAMgpW9U0D7ocE3NGHYE3TQ2KeeRs_u8VRwQrNK-66SnaMys09gVHKrfM8FSGcXDCLe7eA-e3aFJBz8-Fs5HhaTTJVgOEY9RK628Q4n_gMSawlmldIORXRSnuLpJg99ZkFPVT1jxDX6iyEp6ODilEJABBYIaOAi-dAEE77_E7dTJ15Z05WZ3KsUM-SPnbMdaIKnFcE2ir57l4tA==";
+    var form = document.getElementById("newsletter-form");
+    var email = document.getElementById("newsletter-email");
+    var button = document.getElementById("newsletter-button");
+    var status = document.getElementById("newsletter-status");
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var value = email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
+        status.className = "newsletter-status warn";
+        status.textContent = "Enter a valid email address.";
+        email.focus();
+        return;
+      }
+      var data = new FormData();
+      data.append("EMAIL", value);
+      data.append("email_address_check", "");
+      data.append("locale", "en");
+      var controller = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (controller) controller.abort(); }, 12000);
+      button.disabled = true;
+      status.className = "newsletter-status";
+      status.textContent = "Signing you up...";
+      fetch(action + "?isAjax=1", { method: "POST", body: data, signal: controller ? controller.signal : undefined })
+        .then(function (response) { return response.json(); })
+        .then(function (result) {
+          if (!(result && result.success)) throw new Error("Signup failed");
+          clearTimeout(timer);
+          button.disabled = false;
+          status.className = "newsletter-status ok";
+          status.textContent = "Almost done: check your inbox and confirm.";
+          email.value = "";
+          if (window.atwConsent && window.atwConsent.lead) window.atwConsent.lead("signup", "ai-governance-notes");
+        })
+        .catch(function () {
+          clearTimeout(timer);
+          button.disabled = false;
+          status.className = "newsletter-status warn";
+          status.textContent = "Could not reach the signup service. Try again in a moment.";
+        });
+    });
+  })();
+  </script>
 
   <aside class="band" aria-labelledby="band-h">
     <div><h2 id="band-h">Working on something hard?</h2><p>Whether it’s an audit deadline, AI questions in a security review or a project that has drifted, tell me where it stands. I’m taking on three new clients in the first quarter of 2027.</p></div>

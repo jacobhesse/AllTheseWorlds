@@ -38,7 +38,9 @@
     { title: 'Compliance & Infosec', href: '/compliance/', links: [
       ['SOC 2 Path', '/soc-2/'],
       ['AI Governance', '/ai-governance/'],
-      ['AIGP Course (Free)', '/ai-line-of-sight/'],
+      ['AIGP Course', '/ai-line-of-sight/', 'Free'],
+      ['HIPAA Compliance Starter Kit', '/hipaa-kit/', 'Free'],
+      ['Fractional CISO Readiness Kit', '/fractional-ciso/', 'Free'],
       ['Throughline AI Governance Kit', '/throughline/'],
       ['AI Governance Scorecard', '/ai-governance-scorecard/'],
       ['Email Retention', '/how-long-will-they-keep-my-emails/'],
@@ -96,6 +98,7 @@
     'ul{list-style:none;margin:0;padding:0 0 8px}',
     'li a{display:block;padding:7px 18px 7px 30px;color:var(--muted);text-decoration:none}',
     'li a:hover{background:var(--bg2);color:var(--ink)}',
+    '.free-label{display:inline-flex;align-items:center;margin-left:7px;padding:2px 6px;border:1px solid #a8894a;border-radius:999px;color:#f5c86a;font-size:10px;font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:.04em}',
     'a[aria-current="page"]{color:var(--accent);font-weight:600}',
     '.extra{display:flex;gap:4px 16px;flex-wrap:wrap;padding:12px 18px 2px}',
     '.extra a{color:var(--muted);text-decoration:none;font-size:14px}',
@@ -141,8 +144,9 @@
 
   function build() {
     var here = norm(location.pathname);
-    function link(label, href) {
-      return '<a href="' + esc(href) + '"' + (norm(href) === here ? ' aria-current="page"' : '') + '>' + esc(label) + '</a>';
+    function link(label, href, badge) {
+      var badgeHtml = badge ? '<span class="free-label">' + esc(badge) + '</span>' : '';
+      return '<a href="' + esc(href) + '"' + (norm(href) === here ? ' aria-current="page"' : '') + '>' + esc(label) + badgeHtml + '</a>';
     }
     var html = '<div class="nav">' +
       '<button class="btn" type="button" aria-expanded="false" aria-controls="atw-panel">' + ICON_MENU + '<span>Menu</span></button>' +
@@ -154,7 +158,7 @@
       var items = (g.href ? [['Overview', g.href]] : []).concat(g.links);
       var inside = items.some(function (l) { return norm(l[1]) === here; });
       html += '<details data-section="' + esc(g.title) + '"' + (inside ? ' open' : '') + '><summary>' + esc(g.title) + '</summary><ul>' +
-        items.map(function (l) { return '<li>' + link(l[0], l[1]) + '</li>'; }).join('') + '</ul></details>';
+        items.map(function (l) { return '<li>' + link(l[0], l[1], l[2]) + '</li>'; }).join('') + '</ul></details>';
     });
     html += '<div class="extra">' + EXTRA.map(function (l) {
       var a = link(l[0], l[1]);
