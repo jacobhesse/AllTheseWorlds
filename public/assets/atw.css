@@ -128,9 +128,9 @@
 .atw .newsletter form{min-width:0}
 .atw .newsletter label{display:block;margin-bottom:8px;color:var(--atw-ink);font-size:14px;font-weight:700}
 .atw .newsletter-row{display:flex;gap:10px}
-.atw .newsletter input{width:100%;min-width:0;height:48px;padding:0 14px;border:1px solid var(--atw-line-strong);border-radius:24px;background:var(--atw-bg);color:var(--atw-ink);font:16px var(--atw-font)}
+.atw .newsletter input{width:100%;min-width:0;height:48px;padding:0 14px;border:1px solid var(--atw-line-strong);border-radius:24px;background:var(--atw-bg)!important;color:var(--atw-ink)!important;font:16px var(--atw-font)}
 .atw .newsletter input:focus{outline:2px solid var(--atw-violet);outline-offset:2px}
-.atw .newsletter .btn{border:0;white-space:nowrap}
+.atw .newsletter .btn{border:0;white-space:nowrap;cursor:pointer;color:var(--atw-on-grad)!important}
 .atw .newsletter-status{min-height:22px;margin:8px 0 0 !important;font-size:14px;color:var(--atw-muted)}
 .atw .newsletter-status.ok{color:var(--atw-teal)}
 .atw .newsletter-status.warn{color:var(--atw-gold)}
